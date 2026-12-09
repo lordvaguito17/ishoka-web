@@ -1,0 +1,14 @@
+---
+import CategoryView from '../components/CategoryView.astro';
+import { products } from '../data/content.js';
+import { LOCAL } from '../data/seo.js';
+export function getStaticPaths() { return LOCAL.map((l) => ({ params: { local: l.slug }, props: { l } })); }
+const { l } = Astro.props;
+const list = products.filter((p) => l.cats.includes(p.category) && p.price > 0);
+const seo = { ...l, faq: [
+  ['¿Dónde está el showroom de ISHOKA?', 'Nuestro showroom está en Monterrey, Nuevo León. Escríbenos y te compartimos la ubicación y horario para tu visita.'],
+  ['¿Entregan en el área metropolitana de Monterrey?', 'Sí, entregamos en Monterrey, San Pedro Garza García, San Nicolás, Guadalupe, Apodaca, Santa Catarina, Escobedo y García. Fuera de Nuevo León enviamos a todo México.'],
+  ['¿Atienden a arquitectos e instaladores?', 'Sí. Cotizamos por proyecto para arquitectos, interioristas, constructoras e instaladores, con precios por volumen.'],
+] };
+---
+<CategoryView current="" list={list} seo={seo} path={`/${l.slug}`} crumbs={[[l.h1, `/${l.slug}`]]} />

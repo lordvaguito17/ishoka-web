@@ -1,5 +1,6 @@
 ---
 import ProductCard from './ProductCard.astro';
+import { img, srcset } from '../data/content.js';
 // Igual que en Framer: una foto de ambiente en la columna central cada 9 piezas
 const { list, fillers = [], eager = 3 } = Astro.props;
 const items = [];
@@ -10,5 +11,5 @@ list.forEach((p, i) => {
 });
 ---
 <div class="pgrid">
-  {items.map((it) => it.filler ? <div class="cell filler"><img src={it.filler} alt="" loading="lazy" /></div> : <ProductCard p={it.p} eager={it.i < eager} />)}
+  {items.map((it) => it.filler ? <div class="cell filler" aria-hidden="true"><img src={img(it.filler, 800)} srcset={srcset(it.filler)} sizes="33vw" alt="" loading="lazy" decoding="async" /></div> : <ProductCard p={it.p} eager={it.i < eager} />)}
 </div>

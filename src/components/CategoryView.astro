@@ -1,0 +1,51 @@
+---
+// Lista grande de categorías + retícula + texto SEO y preguntas frecuentes al pie (mismo estilo que las páginas de texto)
+import Base from '../layouts/Base.astro';
+import ProductGrid from './ProductGrid.astro';
+import Icon from './Icon.astro';
+import Pill from './Pill.astro';
+import { categories } from '../data/content.js';
+const { current = 'all', list, seo, path, crumbs = [] } = Astro.props;
+const LINKS = {
+  'piedra-flexible': [['Piedra flexible en Monterrey', '/piedra-flexible-monterrey'], ['Cómo usar travertino en piedra flexible', '/news/case-study-soft-stone']],
+  charcoal: [['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey']],
+  pu: [['Guía de instalación de paneles PU', '/news/guia-de-instalacion-piedra-pu'], ['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey']],
+  aluminio: [['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey']],
+  acrilicos: [['Nuevos acrílicos translúcidos', '/news/nuevos-acrilicos']],
+  optico: [['Estudio de material: concreto óptico', '/news/case-study-bamboo-charcoal']],
+  all: [['Piedra flexible en Monterrey', '/piedra-flexible-monterrey'], ['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey']],
+  '': [['Ver toda la piedra flexible', '/store/piedra-flexible'], ['Ver todos los materiales', '/store/all'], ['Visitar el showroom', '/stockists']],
+};
+const links = LINKS[current] || [];
+const fillers = ['/img/QjZnt1DhOywrQwa4fIhL3BlhINw.webp', '/img/z9dG5NEMOdcn37ASjAHIHjULs.webp'];
+const url = (p) => new URL(p, Astro.site).toString();
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: seo.h1, description: seo.description, url: url(path),
+    mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/store/${p.slug}`), name: p.name })) } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Inicio', item: url('/') }, ...crumbs.map(([n, p]) => ({ name: n, item: url(p) }))].map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) },
+  ...(seo.faq?.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: seo.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
+];
+---
+<Base title={seo.title} description={seo.description} noindex={list.length === 0} jsonld={jsonld} image={list[0]?.images[0]}>
+  <h1 class="sr-only">{seo.h1}</h1>
+  <nav class="catbig" aria-label="Categorías">
+    <a href="/store/all" aria-current={current === 'all' ? 'page' : undefined}>Mostrar todo</a>
+    {categories.map((c) => <a href={`/store/${c.slug}`} class:list={{ off: c.count === 0 }} aria-current={current === c.slug ? 'page' : undefined}>{c.label}</a>)}
+  </nav>
+  {list.length ? <ProductGrid list={list} fillers={fillers} /> : <p class="cell" style="padding:60px 15px;text-align:center">Próximamente. <a href="/contact" style="text-decoration:underline">Escríbenos para cotizar.</a></p>}
+  <section class="reading" aria-labelledby="sobre">
+    <div class="side"></div>
+    <div class="mid">
+      <h2 id="sobre">{seo.h1}</h2>
+      {seo.intro.map((p) => <p>{p}</p>)}
+      {links.length > 0 && <div class="pills-row" style="justify-content:flex-start">{links.map(([t, h]) => <Pill href={h}>{t}</Pill>)}</div>}
+    </div>
+    <div class="side"></div>
+  </section>
+  {seo.faq?.length > 0 && (
+    <section class="faq" aria-label="Preguntas frecuentes">
+      <div class="bar"><h2 style="font-size:inherit">Preguntas frecuentes</h2></div>
+      {seo.faq.map(([q, a]) => <details><summary>{q}<Icon name="down" /></summary><div class="ans"><p>{a}</p></div></details>)}
+    </section>
+  )}
+</Base>

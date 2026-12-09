@@ -2,7 +2,7 @@
 import { NAV, FOOTER, SITE } from '../data/site.js';
 import Icon from '../components/Icon.astro';
 import '../styles/global.css';
-const { title, description, image = '/img/QjZnt1DhOywrQwa4fIhL3BlhINw.jpg', noindex = false, jsonld } = Astro.props;
+const { title, description, image = '/img/QjZnt1DhOywrQwa4fIhL3BlhINw.webp', noindex = false, jsonld } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
 const org = {
   '@context': 'https://schema.org', '@type': 'Store', name: 'ISHOKA', url: Astro.site?.toString(),
@@ -33,16 +33,17 @@ const org = {
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
 </head>
 <body>
+  <a class="skip" href="#main">Saltar al contenido</a>
   <header class="top">
-    <button class="link" data-menu-open aria-controls="menu">Menu</button>
+    <button class="link" data-menu-open aria-controls="menu" aria-expanded="false">Menu</button>
     <a href="/" class="logo" aria-label="ishōka, inicio">ishōka</a>
     <div class="top-r">
       <a href="/store/all" aria-label="Buscar materiales" class="search"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg></a>
-      <button class="link" data-cart-open>Carrito <span class="count" data-cart-count>0</span></button>
+      <button class="link" data-cart-open aria-controls="cart">Carrito <span class="count" data-cart-count>0</span></button>
     </div>
   </header>
 
-  <main><slot /></main>
+  <main id="main"><slot /></main>
 
   <footer class="foot">
     <div class="foot-news">
@@ -51,7 +52,7 @@ const org = {
         <input type="email" name="email" placeholder="Tu correo electrónico" required aria-label="Correo electrónico" />
         <button class="pill dark">Suscribirse <Icon name="right" /></button>
       </form>
-      <p class="sub-msg" data-newsletter-msg hidden>¡Gracias! Te escribiremos pronto.</p>
+      <p class="sub-msg" data-newsletter-msg role="status" hidden>¡Gracias! Te escribiremos pronto.</p>
     </div>
     <div class="foot-cols">
       <div class="cell">© {new Date().getFullYear()}ishōka</div>
@@ -61,15 +62,15 @@ const org = {
   </footer>
 
   <div class="scrim" data-scrim hidden></div>
-  <aside class="drawer left" id="menu" data-menu hidden aria-label="Menú">
+  <aside class="drawer left" id="menu" data-menu hidden aria-label="Menú" role="dialog" aria-modal="true">
     <div class="drawer-head"><span>Menu</span><button class="link" data-close>Cerrar</button></div>
     <nav class="drawer-nav">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
     <nav class="drawer-legal">{FOOTER.slice(0, 3).map((n) => <a href={n.href}>{n.label}</a>)}</nav>
   </aside>
-  <aside class="drawer right" data-cart-drawer hidden aria-label="Carrito">
+  <aside class="drawer right" id="cart" data-cart-drawer hidden aria-label="Carrito" role="dialog" aria-modal="true">
     <div class="drawer-head"><span>Carrito <span class="count" data-cart-count>0</span></span><button class="link" data-close>Cerrar</button></div>
     <ul class="lines" data-cart-lines></ul>
-    <p class="empty" data-cart-empty>Tu carrito está vacío.</p>
+    <p class="empty" data-cart-empty role="status">Tu carrito está vacío.</p>
     <p class="cart-note">Los impuestos y los gastos de envío se calculan al finalizar la compra. Los costes finales se mostrarán antes de la compra.</p>
     <div class="cart-total"><span>Total</span><span data-cart-subtotal>$0.00</span></div>
     <a class="checkout" data-cart-checkout href="#">Finalizar compra <Icon name="right" size={18} /></a>

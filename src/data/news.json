@@ -1,24 +1,24 @@
 [
  {
   "slug": "case-study-soft-stone",
-  "title": "Estudio de material: Travertino",
+  "title": "Estudio de material: travertino en piedra flexible",
   "date": "Mar 1, 2026",
   "category": "Nuevos productos",
-  "cover": "/img/5bki5BoVxBdp6n7lM91jdzzZBQw.png",
+  "cover": "/img/5bki5BoVxBdp6n7lM91jdzzZBQw.webp",
   "images": [
-   "/img/SCldyT83V3ORNlqwiQIaDOIVE.jpg",
-   "/img/RCKvi4VoMJMkWUWtLsuSbwk5tHQ.jpg"
+   "/img/SCldyT83V3ORNlqwiQIaDOIVE.webp",
+   "/img/RCKvi4VoMJMkWUWtLsuSbwk5tHQ.webp"
   ]
  },
  {
   "slug": "case-study-bamboo-charcoal",
-  "title": "Estudio de material: Cemento Optico",
+  "title": "Estudio de material: concreto óptico",
   "date": "Jan 2, 2026",
   "category": "Nuevos productos",
-  "cover": "/img/YwwnqSmW3AspHNJkMwDteyGqPY.png",
+  "cover": "/img/YwwnqSmW3AspHNJkMwDteyGqPY.webp",
   "images": [
-   "/img/NYZIDU3v1TrhPyl4EchxTjzKE.jpg",
-   "/img/wS1MmkeLXSOvwA4RjNx1MzUvk28.jpg"
+   "/img/NYZIDU3v1TrhPyl4EchxTjzKE.webp",
+   "/img/wS1MmkeLXSOvwA4RjNx1MzUvk28.webp"
   ]
  },
  {
@@ -26,43 +26,43 @@
   "title": "Tendencias en superficies y acabados",
   "date": "Jun 20, 2025",
   "category": "Nuevos productos",
-  "cover": "/img/XOlX48nc1sSLdj4JgOO1mIR4ZA.png",
+  "cover": "/img/XOlX48nc1sSLdj4JgOO1mIR4ZA.webp",
   "images": [
-   "/img/eFxC54cJ4Ug1PLyw0elLWPkSg.jpg",
-   "/img/G9tSfxe23eUngbWS0IO6xPOsU8.jpg"
+   "/img/eFxC54cJ4Ug1PLyw0elLWPkSg.webp",
+   "/img/G9tSfxe23eUngbWS0IO6xPOsU8.webp"
   ]
  },
  {
   "slug": "guia-de-instalacion-piedra-pu",
-  "title": "Guia de Instalacion Piedra PU",
+  "title": "Guía de instalación de paneles PU",
   "date": "Apr 23, 2025",
   "category": "Guias",
-  "cover": "/img/QDIp3dn4XlNdzihrpANQJYmdnI.jpg",
+  "cover": "/img/QDIp3dn4XlNdzihrpANQJYmdnI.webp",
   "images": [
-   "/img/F4yjWqmKwyImvSyUhKFs3tTjQ.jpg",
-   "/img/BWdqA1zHk5uHo9s6IkrqNvAV7g.jpg"
+   "/img/F4yjWqmKwyImvSyUhKFs3tTjQ.webp",
+   "/img/BWdqA1zHk5uHo9s6IkrqNvAV7g.webp"
   ]
  },
  {
   "slug": "nuevos-acrilicos",
-  "title": "Nuevos Acrilicos",
+  "title": "Nuevos acrílicos translúcidos",
   "date": "Mar 22, 2025",
   "category": "Nuevos productos",
-  "cover": "/img/qoJXfKxwyPcQjhN36YU2dDU9LT0.jpg",
+  "cover": "/img/qoJXfKxwyPcQjhN36YU2dDU9LT0.webp",
   "images": [
-   "/img/fh2ljWNwo57UG6imQJvyI9RuDvE.jpg",
-   "/img/PAw7rvExt4ajq3cpaEmZw2dpPNg.jpg"
+   "/img/fh2ljWNwo57UG6imQJvyI9RuDvE.webp",
+   "/img/PAw7rvExt4ajq3cpaEmZw2dpPNg.webp"
   ]
  },
  {
   "slug": "diseño-apartamento-01",
-  "title": "Diseño Apartamento 01",
+  "title": "Diseño de apartamento 01",
   "date": "Feb 27, 2025",
   "category": "Guias",
-  "cover": "/img/v4rn7JZF0XevM0BRhhlOkRDP0.jpg",
+  "cover": "/img/v4rn7JZF0XevM0BRhhlOkRDP0.webp",
   "images": [
-   "/img/GrLyh2de8UdvuK9JLV6zTyQJwg.jpg",
-   "/img/OpjdH8Km4iuk3mI6kag8dk5f5mA.jpg"
+   "/img/GrLyh2de8UdvuK9JLV6zTyQJwg.webp",
+   "/img/OpjdH8Km4iuk3mI6kag8dk5f5mA.webp"
   ]
  }
 ]

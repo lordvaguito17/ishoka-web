@@ -4,20 +4,39 @@ import PageHero from '../../components/PageHero.astro';
 import Pill from '../../components/Pill.astro';
 import Marquee from '../../components/Marquee.astro';
 import NewsCards from '../../components/NewsCards.astro';
-import { news } from '../../data/content.js';
+import ProductGrid from '../../components/ProductGrid.astro';
+import { news, products, img, srcset } from '../../data/content.js';
+import { ARTICLES } from '../../data/articles.js';
 export function getStaticPaths() { return news.map((n) => ({ params: { slug: n.slug }, props: { n } })); }
 const { n } = Astro.props;
+const a = ARTICLES[n.slug];
 const others = news.filter((x) => x.slug !== n.slug).slice(0, 3);
-// En Framer estos artículos tenían texto de relleno (Lorem Ipsum): se publican sin indexar hasta tener contenido real.
+const rel = products.filter((p) => a?.related.includes(p.category) && p.price > 0).slice(0, 3);
+const d = new Date(n.date); const iso = isNaN(d) ? undefined : d.toISOString().slice(0, 10);
+const nice = isNaN(d) ? n.date : d.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+const imgs = [n.cover, ...n.images];
+const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: iso, image: imgs.map((s) => new URL(s, Astro.site).toString()), author: { '@type': 'Organization', name: 'ISHOKA' }, publisher: { '@type': 'Organization', name: 'ISHOKA', logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', Astro.site).toString() } }, mainEntityOfPage: new URL(`/news/${n.slug}`, Astro.site).toString() };
+// intercala las fotos entre secciones
+let k = 1;
 ---
-<Base title={`${n.title} | ISHOKA`} description={`${n.title}: guías e inspiración en acabados arquitectónicos de ISHOKA.`} image={n.cover} noindex>
-  <PageHero title={n.title} />
-  <div class="bar"><Pill href="/news" icon="left">Back</Pill><span>{n.date}</span><span class="pill">{n.category}</span></div>
+<Base title={`${a.title} | ISHOKA`} description={a.description} image={n.cover} jsonld={jsonld}>
+  <PageHero title={a.title} />
+  <div class="bar"><Pill href="/news" icon="left">Back</Pill><span>por ISHOKA — <time datetime={iso}>{nice}</time></span><span class="pill">{n.category}</span></div>
   <article class="reading article">
     <div class="side"></div>
-    <div class="mid">{[n.cover, ...n.images].map((s) => <img src={s} alt="" loading="lazy" />)}<p>Artículo en preparación.</p></div>
+    <div class="mid">
+      <img src={img(n.cover, 1600)} srcset={srcset(n.cover)} sizes="(max-width: 810px) 100vw, 50vw" alt={a.title} fetchpriority="high" />
+      {a.body.map(([t, x], i) => (
+        <>
+          {t === 'h' ? <h2>{x}</h2> : <p>{x}</p>}
+          {t === 'p' && i > 2 && i % 4 === 0 && imgs[k] && <img src={img(imgs[k], 1600)} srcset={srcset(imgs[k])} sizes="50vw" alt="" loading="lazy" data-k={k++} />}
+        </>
+      ))}
+      <Pill href={`/store/${a.related[0]}`} dark style="justify-self:start">Ver materiales</Pill>
+    </div>
     <div class="side"></div>
   </article>
+  {rel.length > 0 && <><h2 class="sr-only">Materiales relacionados</h2><ProductGrid list={rel} eager={0} /></>}
   <Marquee text="Explora otros artículos" />
   <NewsCards list={others} />
 </Base>

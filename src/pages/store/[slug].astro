@@ -1,9 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CategoryView from '../../components/CategoryView.astro';
 import ProductGrid from '../../components/ProductGrid.astro';
 import Icon from '../../components/Icon.astro';
-import { products, categories, pages, img, catLabel } from '../../data/content.js';
-import { money } from '../../data/site.js';
+import { products, categories, img, srcset, catLabel } from '../../data/content.js';
+import { money, SITE } from '../../data/site.js';
+import { CATEGORY_SEO, CATEGORY_KW } from '../../data/seo.js';
 export function getStaticPaths() {
   return [
     { params: { slug: 'all' }, props: { kind: 'cat', cat: 'all' } },
@@ -12,56 +14,80 @@ export function getStaticPaths() {
   ];
 }
 const { kind, cat, p } = Astro.props;
-const fillers = ['/img/QjZnt1DhOywrQwa4fIhL3BlhINw.jpg', '/img/z9dG5NEMOdcn37ASjAHIHjULs.jpg'];
-let list = [], title = '', desc = '', jsonld;
-if (kind === 'cat') {
-  list = cat === 'all' ? products : products.filter((x) => x.category === cat);
-  const label = cat === 'all' ? 'Colección' : catLabel(cat);
-  title = cat === 'all' ? pages.store_all.meta.title : `${label} | Acabados arquitectónicos ISHOKA`;
-  desc = cat === 'all' ? pages.store_all.meta.description : `${label} de ISHOKA: ${list.length ? list.slice(0, 4).map((x) => x.name).join(', ') + ' y más' : 'próximamente'}. Acabados arquitectónicos con entrega en Monterrey y todo México.`;
-} else {
+const url = (x) => new URL(x, Astro.site).toString();
+
+// ---- Ficha de producto
+let title, desc, jsonld, cover, perUnit = 0, unit = 'pieza', alt;
+if (kind === 'product') {
+  const kw = CATEGORY_KW[p.category] || catLabel(p.category);
   const v = p.shopify.variants[0];
-  jsonld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.code || undefined, description: p.description,
-    image: p.images.map((s) => new URL(s, Astro.site).toString()), brand: { '@type': 'Brand', name: 'ISHOKA' },
-    offers: { '@type': 'Offer', priceCurrency: 'MXN', price: v.price, availability: v.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url: new URL(`/store/${p.slug}`, Astro.site).toString() } };
+  const dup = products.some((x) => x.name === p.name && x.slug !== p.slug);
+  title = `${p.name}${dup && p.code ? ' ' + p.code : ''} · ${kw} | ISHOKA`;
+  const first = (p.description.match(/^[^.]+\./) || [p.description])[0];
+  desc = `${kw} ${p.name}: ${first.charAt(0).toLowerCase()}${first.slice(1)}`.slice(0, 98).replace(/\s\S*$/, '') + (p.price > 0 ? ` Desde ${money(p.price)}/m².` : '.') + ' Envío desde Monterrey a todo México.';
+  alt = `${p.name}, ${kw.toLowerCase()} ISHOKA`;
+  cover = p.images[0];
+  // Rendimiento por pieza para la calculadora (de "(3 m²)" o de las medidas en cm)
+  const m2 = p.size.match(/\(([\d.]+)\s*m²\)/);
+  const cm = p.size.match(/([\d.]+)\s*cm?\s*[×x]\s*([\d.]+)\s*cm/);
+  if (m2) perUnit = parseFloat(m2[1]);
+  else if (cm && /Pza/.test(p.presentation)) perUnit = Math.round((parseFloat(cm[1]) * parseFloat(cm[2])) / 1000) / 10;
+  if (/Caja/.test(p.presentation)) unit = 'caja';
+  if (p.category === 'rattan' || p.category === 'celosias') perUnit = 0; // se venden por rollo / pieza decorativa
+  const offer = p.price > 0 ? { '@type': 'Offer', priceCurrency: 'MXN', price: v.price, availability: v.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', itemCondition: 'https://schema.org/NewCondition', url: url(`/store/${p.slug}`), seller: { '@type': 'Organization', name: 'ISHOKA' } } : undefined;
+  jsonld = [
+    { '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.code || undefined, mpn: p.code || undefined, category: kw, description: p.description,
+      image: p.images.map((s) => (s.startsWith('http') ? s : url(s))), brand: { '@type': 'Brand', name: 'ISHOKA' },
+      additionalProperty: [p.size && { '@type': 'PropertyValue', name: 'Medidas', value: p.size }, p.presentation && { '@type': 'PropertyValue', name: 'Presentación', value: p.presentation }].filter(Boolean),
+      ...(offer ? { offers: offer } : {}) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ['Materiales', '/store/all'], [catLabel(p.category), `/store/${p.category}`], [p.name, `/store/${p.slug}`]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: url(u) })) },
+  ];
 }
 const related = p ? products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 3) : [];
 const v0 = p?.shopify.variants[0];
+const canBuy = p && p.price > 0 && v0.available;
+const list = kind === 'cat' ? (cat === 'all' ? products : products.filter((x) => x.category === cat)) : [];
+const crumbs = cat === 'all' ? [['Materiales', '/store/all']] : [['Materiales', '/store/all'], [catLabel(cat), `/store/${cat}`]];
 ---
 {kind === 'cat' ? (
-  <Base title={title} description={desc} noindex={list.length === 0}>
-    <nav class="catbig" aria-label="Categorías">
-      <a href="/store/all" aria-current={cat === 'all' ? 'page' : undefined}>Mostrar todo</a>
-      {categories.map((c) => <a href={`/store/${c.slug}`} class:list={{ off: c.count === 0 }} aria-current={cat === c.slug ? 'page' : undefined}>{c.label}</a>)}
-    </nav>
-    {cat !== 'all' && <h1 class="bar">{catLabel(cat)}<span class="small">{list.length} materiales</span></h1>}
-    {list.length ? <ProductGrid list={list} fillers={fillers} /> : <p class="cell" style="padding:60px 15px;text-align:center">Próximamente.</p>}
-  </Base>
+  <CategoryView current={cat} list={list} seo={CATEGORY_SEO[cat]} path={`/store/${cat}`} crumbs={crumbs} />
 ) : (
-  <Base title={p.meta.title} description={p.meta.description} image={p.images[0]} jsonld={jsonld}>
+  <Base title={title} description={desc} image={cover} jsonld={jsonld}>
     <section class="product">
       <div class="info">
         <a class="back" href={`/store/${p.category}`}><Icon name="left" /> Atras</a>
         <h1>{p.name}</h1>
-        <details class="acc" open><summary>Descripción <Icon name="down" /></summary><div class="body">{p.description}</div></details>
+        <details class="acc"><summary>Descripción <Icon name="down" /></summary><div class="body"><p>{p.description}</p></div></details>
         <details class="acc"><summary>Material <Icon name="down" /></summary><div class="body">
           <dl class="specs">
-            <dt>Categoría</dt><dd>{catLabel(p.category)}</dd>
+            <dt>Tipo</dt><dd><a href={`/store/${p.category}`} style="text-decoration:underline">{CATEGORY_KW[p.category] || catLabel(p.category)}</a></dd>
             {p.presentation && <><dt>Presentación</dt><dd>{p.presentation}</dd></>}
             {p.size && <><dt>Medidas</dt><dd>{p.size}</dd></>}
             {p.code && <><dt>Código</dt><dd>{p.code}</dd></>}
           </dl></div></details>
-        <div class="row"><span>Precio x m2</span><span>{money(p.price)}</span></div>
+        {canBuy && perUnit > 0 && (
+          <details class="acc"><summary>Calculadora de m² <Icon name="down" /></summary><div class="body calc" data-calc data-per={perUnit} data-unit={unit}>
+            <label>Metros cuadrados a cubrir <input type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ej. 12" data-m2 /></label>
+            <label class="chk"><input type="checkbox" checked data-waste /> Sumar 10% por cortes</label>
+            <p data-calc-out aria-live="polite">Cada {unit} cubre {perUnit} m².</p>
+          </div></details>
+        )}
+        <div class="row"><span>Precio x m2</span><span>{p.price > 0 ? money(p.price) : 'Bajo cotización'}</span></div>
         <div class="row buy">
-          <span class="stepper"><button data-step="-1" aria-label="Menos"><Icon name="minus" size={18} /></button><input data-qty type="number" min="1" max="100" value="1" aria-label="Cantidad" /><button data-step="1" aria-label="Más"><Icon name="plus" size={18} /></button></span>
-          <button class="pill dark" data-add-to-cart data-variant={v0.id} disabled={!v0.available}>{v0.available ? 'Añadir al carrito' : 'Agotado'}</button>
+          {canBuy ? (<>
+            <span class="stepper"><button data-step="-1" aria-label="Menos"><Icon name="minus" size={18} /></button><input data-qty type="number" min="1" max="999" value="1" aria-label="Cantidad" /><button data-step="1" aria-label="Más"><Icon name="plus" size={18} /></button></span>
+            <button class="pill dark" data-add-to-cart data-variant={v0.id}>Añadir al carrito</button>
+          </>) : (<>
+            <span>{p.price > 0 ? 'Agotado' : 'Precio por proyecto'}</span>
+            <a class="pill dark" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Cotización ' + p.name + (p.code ? ' (' + p.code + ')' : ''))}`}>Cotizar <Icon name="out" /></a>
+          </>)}
         </div>
       </div>
       <div class="slider" data-slider>
-        <div class="stage">{p.images.map((s, i) => <img src={img(s, 1400)} alt={i ? `${p.name}, vista ${i + 1}` : p.name} class:list={{ on: i === 0 }} loading={i ? 'lazy' : 'eager'} />)}</div>
-        {p.images.length > 1 && <div class="nav"><button data-prev aria-label="Anterior"><Icon name="left" /></button><span data-idx>1/{p.images.length}</span><button data-next aria-label="Siguiente"><Icon name="right" /></button></div>}
+        <div class="stage">{p.images.map((s, i) => <img src={img(s, 1600)} srcset={srcset(s)} sizes="(max-width: 810px) 100vw, 66vw" alt={i ? `${alt}, vista ${i + 1}` : alt} class:list={{ on: i === 0 }} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} decoding="async" />)}</div>
+        {p.images.length > 1 && <div class="nav"><button data-prev aria-label="Imagen anterior"><Icon name="left" /></button><span data-idx>1/{p.images.length}</span><button data-next aria-label="Imagen siguiente"><Icon name="right" /></button></div>}
       </div>
     </section>
-    {related.length > 0 && <ProductGrid list={related} />}
+    {related.length > 0 && <><h2 class="sr-only">Más {catLabel(p.category).toLowerCase()}</h2><ProductGrid list={related} eager={0} /></>}
   </Base>
 )}

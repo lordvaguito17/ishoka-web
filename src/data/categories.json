@@ -2,12 +2,12 @@
  {
   "slug": "inoxidable",
   "label": "Acero Inoxidable",
-  "count": 0
+  "count": 3
  },
  {
   "slug": "acrilicos",
   "label": "Acrílicos",
-  "count": 4
+  "count": 6
  },
  {
   "slug": "aluminio",
@@ -42,7 +42,7 @@
  {
   "slug": "piedra-flexible",
   "label": "Piedra Flexible",
-  "count": 39
+  "count": 34
  },
  {
   "slug": "rattan",
