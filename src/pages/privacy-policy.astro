@@ -1,0 +1,6 @@
+---
+import Legal from '../components/Legal.astro';
+import { pages } from '../data/content.js';
+const pg = pages['privacy-policy'];
+---
+<Legal meta={pg.meta} blocks={pg.blocks} heading="Política de Privacidad" />

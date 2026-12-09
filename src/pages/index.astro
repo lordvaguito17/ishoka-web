@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Filters from '../components/Filters.astro';
+import { products, pages, news } from '../data/content.js';
+const { meta, images } = pages.home;
+const latest = [...news].slice(0, 3);
+---
+<Base title={meta.title} description={meta.description}>
+  <section class="hero">
+    <p class="word">ishōka</p>
+    <p class="lead">Superficies extraordinarias que elevan cualquier espacio.</p>
+  </section>
+  <Filters />
+  <section class="split">
+    <p class="eyebrow">Explora la colección</p>
+    <p class="lead">Ishōka es una marca de materiales arquitectónicos diseñada para dar carácter a los espacios contemporáneos. Cada superficie combina innovación técnica, presencia visual y precisión constructiva para transformar interiores y exteriores con identidad.</p>
+  </section>
+  <div class="grid">{products.slice(0, 12).map((p, i) => <ProductCard p={p} eager={i < 4} />)}</div>
+  <p><a class="btn" href="/store/all">Ver toda la colección</a></p>
+  <section class="split">
+    <div><h2>ishōka (匠化)</h2><p class="eyebrow">El arte de materializar con maestría</p></div>
+    <div class="prose">Ishōka fusiona elegancia, funcionalidad y atemporalidad en una colección de materiales arquitectónicos cuidadosamente seleccionados.
+
+Nuestro enfoque parte de la curaduría: superficies que no solo visten espacios, sino que les otorgan intención, profundidad y carácter.
+
+Cada material está pensado para proyectos donde el diseño, la precisión y la ejecución importan.</div>
+  </section>
+  <div class="gallery">{images.slice(1, 7).map((s) => <img src={s} alt="Proyecto con acabados ISHOKA" loading="lazy" />)}</div>
+  <section class="split"><h2>Explora</h2><a href="/news">Guías & Diseño →</a></section>
+  <div class="cards">{latest.map((n) => <a href={`/news/${n.slug}`}><img src={n.images[0]} alt="" loading="lazy" /><p>{n.title}<br /><span class="small">{n.date}</span></p></a>)}</div>
+</Base>

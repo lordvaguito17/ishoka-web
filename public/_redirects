@@ -1,0 +1,5 @@
+# La versión /de/* de Framer era una copia en español: se redirige a la principal
+/de             /              301
+/de/*           /:splat        301
+/store          /store/all     301
+/guias-diseno   /news          301

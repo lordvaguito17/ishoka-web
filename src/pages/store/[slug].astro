@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Filters from '../../components/Filters.astro';
+import { products, categories, pages, img, catLabel } from '../../data/content.js';
+import { money } from '../../data/site.js';
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'all' }, props: { kind: 'cat', cat: 'all' } },
+    ...categories.map((c) => ({ params: { slug: c.slug }, props: { kind: 'cat', cat: c.slug } })),
+    ...products.map((p) => ({ params: { slug: p.slug }, props: { kind: 'product', p } })),
+  ];
+}
+const { kind, cat, p } = Astro.props;
+let list = [], title = '', desc = '', jsonld;
+if (kind === 'cat') {
+  list = cat === 'all' ? products : products.filter((x) => x.category === cat);
+  const label = cat === 'all' ? 'Colección' : catLabel(cat);
+  title = cat === 'all' ? pages.store_all.meta.title : `${label} | Acabados arquitectónicos ISHOKA`;
+  desc = cat === 'all' ? pages.store_all.meta.description : `${label} de ISHOKA: ${list.length ? list.slice(0, 4).map((x) => x.name).join(', ') + ' y más' : 'próximamente'}. Acabados arquitectónicos con entrega en Monterrey y todo México.`;
+} else {
+  const v = p.shopify.variants[0];
+  jsonld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.code || undefined, description: p.description, image: p.images.filter((s) => s.startsWith('http')),
+    brand: { '@type': 'Brand', name: 'ISHOKA' },
+    offers: { '@type': 'Offer', priceCurrency: 'MXN', price: v.price, availability: v.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url: new URL(`/store/${p.slug}`, Astro.site).toString() } };
+}
+const related = p ? products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 4) : [];
+---
+{kind === 'cat' ? (
+  <Base title={title} description={desc} noindex={list.length === 0}>
+    <h1 style="margin-top:3rem">{cat === 'all' ? 'Colección' : catLabel(cat)}</h1>
+    <Filters current={cat} />
+    {list.length ? <div class="grid">{list.map((x, i) => <ProductCard p={x} eager={i < 4} />)}</div> : <p class="lead">Próximamente.</p>}
+  </Base>
+) : (
+  <Base title={p.meta.title} description={p.meta.description} image={p.images[0]} jsonld={jsonld}>
+    <p style="margin-top:1.5rem"><a href={`/store/${p.category}`}>← {catLabel(p.category)}</a></p>
+    <div class="product">
+      <div class="imgs">{p.images.map((s, i) => <img src={img(s, 1200)} alt={i ? `${p.name} instalado` : p.name} loading={i ? 'lazy' : 'eager'} />)}</div>
+      <div class="info">
+        <h1>{p.name}</h1>
+        <p class="eyebrow">{catLabel(p.category)}</p>
+        <p>{p.description}</p>
+        <dl class="specs">
+          {p.presentation && <><dt>Presentación</dt><dd>{p.presentation}</dd></>}
+          {p.size && <><dt>Medidas</dt><dd>{p.size}</dd></>}
+          {p.code && <><dt>Código</dt><dd>{p.code}</dd></>}
+        </dl>
+        <p class="small">Precio x m²</p>
+        <p class="price">{money(p.price)}</p>
+        <div class="qty"><label for="qty">Cantidad</label><input id="qty" data-qty type="number" min="1" max="100" value="1" /></div>
+        <button class="btn full" data-add-to-cart data-variant={p.shopify.variants[0].id} disabled={!p.shopify.variants[0].available}>{p.shopify.variants[0].available ? 'Añadir al carrito' : 'Agotado'}</button>
+      </div>
+    </div>
+    {related.length > 0 && <><h2>También te puede interesar</h2><div class="grid">{related.map((x) => <ProductCard p={x} />)}</div></>}
+  </Base>
+)}

@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { news } from '../../data/content.js';
+export function getStaticPaths() { return news.map((n) => ({ params: { slug: n.slug }, props: { n } })); }
+const { n } = Astro.props;
+// Los artículos en Framer tenían texto de relleno (Lorem Ipsum): se publican sin indexar hasta tener contenido real.
+---
+<Base title={`${n.title} | ISHOKA`} description={`${n.title}: guías e inspiración en acabados arquitectónicos de ISHOKA.`} image={n.images[0]} noindex>
+  <p style="margin-top:1.5rem"><a href="/news">← Guías & Diseño</a></p>
+  <h1>{n.title}</h1>
+  <p class="eyebrow">{n.category} · {n.date}</p>
+  <div class="gallery">{n.images.map((s) => <img src={s} alt="" loading="lazy" />)}</div>
+  <p class="lead" style="margin:3rem 0">Artículo en preparación.</p>
+</Base>

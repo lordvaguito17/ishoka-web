@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import { pages, news } from '../../data/content.js';
+---
+<Base title="ISHOKA | Guías & Diseño" description="Guías de instalación, nuevos materiales, estudios de material e inspiración en acabados arquitectónicos.">
+  <h1 style="margin-top:3rem">Guías & Diseño</h1>
+  <div class="cards">{news.map((n) => <a href={`/news/${n.slug}`}><img src={n.images[0]} alt="" loading="lazy" /><p>{n.title}<br /><span class="small">{n.category} · {n.date}</span></p></a>)}</div>
+</Base>

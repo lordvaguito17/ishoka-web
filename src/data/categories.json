@@ -1,0 +1,52 @@
+[
+ {
+  "slug": "inoxidable",
+  "label": "Acero Inoxidable",
+  "count": 0
+ },
+ {
+  "slug": "acrilicos",
+  "label": "Acrílicos",
+  "count": 4
+ },
+ {
+  "slug": "aluminio",
+  "label": "Aluminio",
+  "count": 3
+ },
+ {
+  "slug": "optico",
+  "label": "Concreto Óptico",
+  "count": 3
+ },
+ {
+  "slug": "celosias",
+  "label": "Celosías",
+  "count": 3
+ },
+ {
+  "slug": "flexible",
+  "label": "Lambrín",
+  "count": 0
+ },
+ {
+  "slug": "pu",
+  "label": "Panel PU",
+  "count": 3
+ },
+ {
+  "slug": "charcoal",
+  "label": "Panel WPC",
+  "count": 17
+ },
+ {
+  "slug": "piedra-flexible",
+  "label": "Piedra Flexible",
+  "count": 39
+ },
+ {
+  "slug": "rattan",
+  "label": "Ratán",
+  "count": 3
+ }
+]

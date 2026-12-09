@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { pages } from '../data/content.js';
+const { meta, text, images } = pages.about;
+const t = text.filter((x) => !['Descarga', '意匠化'].includes(x));
+const heads = ['Nuestro Manifiesto', 'El equipo ishōka', 'Nuestro compromiso'];
+const sections = []; let cur = { h: null, p: [] };
+for (const x of t) { if (heads.includes(x)) { sections.push(cur); cur = { h: x, p: [] }; } else cur.p.push(x); }
+sections.push(cur);
+---
+<Base title={meta.title} description={meta.description}>
+  <h1 style="margin-top:3rem">Nosotros</h1>
+  {sections.map((s, i) => (
+    <>
+    <section class="split">
+      <div>{s.h ? <h2>{s.h}</h2> : <p class="eyebrow">意匠化</p>}</div>
+      <div class="prose">{s.p.join('\n\n')}</div>
+    </section>
+    {images[i] && <img src={images[i]} alt="" loading={i ? 'lazy' : 'eager'} style="width:100%;max-height:80vh;object-fit:cover" />}
+    </>
+  ))}
+</Base>

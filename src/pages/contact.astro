@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { pages } from '../data/content.js';
+import { SITE } from '../data/site.js';
+const { meta, images } = pages.contact;
+---
+<Base title={meta.title} description={meta.description}>
+  <section class="split">
+    <div>
+      <h1>Contacto</h1>
+      <p class="lead">ishōka<br />{SITE.city}</p>
+      <p><a href={`mailto:${SITE.email}`}>Email: {SITE.email}</a><br /><a href={SITE.instagram}>Instagram</a>{SITE.phone && <><br /><a href={`tel:${SITE.phone}`}>Llamar</a></>}</p>
+    </div>
+    <form action={`mailto:${SITE.email}`} method="post" enctype="text/plain" class="contact-form" style="display:grid;gap:12px">
+      <h2>Mensaje</h2>
+      <input name="Nombre" placeholder="Nombre" required style="padding:12px;font:inherit" />
+      <input name="Email" type="email" placeholder="Email" required style="padding:12px;font:inherit" />
+      <textarea name="Mensaje" rows="6" placeholder="Mensaje" required style="padding:12px;font:inherit"></textarea>
+      <button class="btn">Enviar</button>
+    </form>
+  </section>
+  {images[0] && <img src={images[0]} alt="" loading="lazy" style="width:100%;max-height:70vh;object-fit:cover" />}
+</Base>

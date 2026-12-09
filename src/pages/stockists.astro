@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { pages } from '../data/content.js';
+const { meta, images } = pages.stockists;
+---
+<Base title={meta.title} description={meta.description}>
+  <h1 style="margin-top:3rem">Ubicaciones</h1>
+  <section class="split">
+    <div><p class="eyebrow">Showroom</p><h2>Exhibición ishōka</h2><p>Monterrey, Nuevo León</p><a href="https://maps.google.com/?q=ISHOKA+Monterrey" rel="noopener">¿Cómo llegar? →</a></div>
+    {images[0] && <img src={images[0]} alt="Showroom ISHOKA en Monterrey" loading="lazy" />}
+  </section>
+  <section class="split">
+    <h2>¿Tienes una tienda con una ubicación especial y una afinidad por el diseño contemporáneo?</h2>
+    <div class="prose">En Ishōka buscamos colaborar con espacios que compartan nuestra visión por la materialidad, la estética atemporal y el detalle.
+
+Si gestionas un showroom, estudio o espacio comercial alineado con una filosofía de diseño cuidada, nos encantaría explorar una colaboración para exhibir nuestra colección curada de materiales arquitectónicos.
+
+<a class="btn" href="/contact">Contáctanos</a></div>
+  </section>
+</Base>

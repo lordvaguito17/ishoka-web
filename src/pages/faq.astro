@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { pages } from '../data/content.js';
+const { meta, qa } = pages.faq;
+const title = meta.title.replace(/envíosop$/, 'envíos');
+const jsonld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a.join(' ') } })) };
+---
+<Base title={title} description={meta.description} jsonld={jsonld}>
+  <h1 style="margin-top:3rem">FAQ</h1>
+  <div class="faq">{qa.map((x, i) => <details open={i === 0}><summary>{x.q}</summary>{x.a.map((p) => <p>{p}</p>)}</details>)}</div>
+</Base>

@@ -1,0 +1,73 @@
+---
+import { NAV, FOOTER, SITE } from '../data/site.js';
+import '../styles/global.css';
+const { title, description, image = '/img/QjZnt1DhOywrQwa4fIhL3BlhINw.jpg', noindex = false, jsonld } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
+const org = {
+  '@context': 'https://schema.org', '@type': 'Store', name: 'ISHOKA', url: Astro.site?.toString(),
+  email: SITE.email, sameAs: [SITE.instagram],
+  address: { '@type': 'PostalAddress', addressLocality: 'Monterrey', addressRegion: 'Nuevo León', addressCountry: 'MX' },
+};
+---
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="ISHOKA" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL(image, Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/UncutSans-Semibold.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json" set:html={JSON.stringify(org)} />
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+</head>
+<body>
+  <header class="top">
+    <a href="/" class="logo" aria-label="ishōka, inicio">ishōka</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">{NAV.map((n) => <a href={n.href} aria-current={Astro.url.pathname.startsWith(n.href.replace('/all', '')) ? 'page' : undefined}>{n.label}</a>)}</nav>
+    <button class="cart-btn" data-cart-open>Carrito <span data-cart-count>0</span></button>
+  </header>
+  <main><slot /></main>
+  <footer class="foot">
+    <section class="news-sub">
+      <p class="big">Forma parte de Ishōka y recibe 10% de descuento en tu primera compra.</p>
+      <form class="sub" data-newsletter>
+        <input type="email" name="email" placeholder="Email" required aria-label="Email" />
+        <button>Suscribirse</button>
+      </form>
+      <p class="sub-msg" data-newsletter-msg hidden>¡Gracias! Revisa tu correo.</p>
+    </section>
+    <div class="foot-row">
+      <span>© {new Date().getFullYear()} ishōka</span>
+      <nav>{FOOTER.map((n) => <a href={n.href}>{n.label}</a>)}<a href={SITE.instagram} rel="noopener">Instagram</a></nav>
+    </div>
+    <p class="wordmark" aria-hidden="true">ishōka</p>
+  </footer>
+  <aside class="drawer" data-cart-drawer hidden aria-label="Carrito">
+    <div class="drawer-head"><strong>Carrito</strong><button data-cart-close aria-label="Cerrar">✕</button></div>
+    <ul data-cart-lines></ul>
+    <p class="empty" data-cart-empty>Tu carrito está vacío.</p>
+    <div class="drawer-foot">
+      <div class="row"><span>Subtotal</span><strong data-cart-subtotal>$0.00</strong></div>
+      <a class="btn full" data-cart-checkout href="#">Finalizar compra</a>
+      <p class="small">Impuestos y envío se calculan al pagar.</p>
+    </div>
+  </aside>
+  <script>
+    import '../scripts/cart.js';
+    const b = document.querySelector('.menu-btn'); const n = document.getElementById('nav');
+    b?.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); });
+  </script>
+</body>
+</html>

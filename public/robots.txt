@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ishoka.mx/sitemap-index.xml
