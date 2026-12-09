@@ -15,7 +15,7 @@ const imgs = ['eQQHVQ7R0yxxfChmXoFC6T7WcE.png', 'tPBIh7Y6nAs6kzjglwnya87WuR0.png
   <section class="big-para">{intro.map((p) => <p class="reveal">{p}</p>)}</section>
   <section class="cols-3 about-cols bt bb">
     {heads.map((h, i) => (
-      <div class="cell"><h2 style="font-size:14px">{h}</h2><img src={I(imgs[i])} alt="" loading="lazy" /><p class="txt">{sec[i]}</p>{i === 2 && <Pill href="/store/all" icon="down" style="justify-self:start">Descarga</Pill>}</div>
+      <div class="cell"><h2 style="font-size:16px">{h}</h2><img src={I(imgs[i])} alt="" loading="lazy" /><p class="txt">{sec[i]}</p>{i === 2 && <Pill href="/store/all" icon="down" style="justify-self:start">Descarga</Pill>}</div>
     ))}
   </section>
   <section class="dark-hero"><img src={I('tYpt0yxxOXckPLGYu2BvsLdPp8.png')} alt="" loading="lazy" /><span>ishōka</span><span>意匠化</span></section>
