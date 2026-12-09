@@ -1,22 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import Pill from '../components/Pill.astro';
 import { pages } from '../data/content.js';
-const { meta, text, images } = pages.about;
-const t = text.filter((x) => !['Descarga', '意匠化'].includes(x));
+const { meta, text } = pages.about;
+const I = (n) => `/img/${n}`;
 const heads = ['Nuestro Manifiesto', 'El equipo ishōka', 'Nuestro compromiso'];
-const sections = []; let cur = { h: null, p: [] };
-for (const x of t) { if (heads.includes(x)) { sections.push(cur); cur = { h: x, p: [] }; } else cur.p.push(x); }
-sections.push(cur);
+const intro = text[0].split(/\n\s*\n/);
+const sec = heads.map((h) => text[text.indexOf(h) + 1]);
+const imgs = ['eQQHVQ7R0yxxfChmXoFC6T7WcE.png', 'tPBIh7Y6nAs6kzjglwnya87WuR0.png', 'oibnLkiBQ8bbbAkcymqFcBmeQ.png'];
 ---
 <Base title={meta.title} description={meta.description}>
-  <h1 style="margin-top:3rem">Nosotros</h1>
-  {sections.map((s, i) => (
-    <>
-    <section class="split">
-      <div>{s.h ? <h2>{s.h}</h2> : <p class="eyebrow">意匠化</p>}</div>
-      <div class="prose">{s.p.join('\n\n')}</div>
-    </section>
-    {images[i] && <img src={images[i]} alt="" loading={i ? 'lazy' : 'eager'} style="width:100%;max-height:80vh;object-fit:cover" />}
-    </>
-  ))}
+  <div class="cover-img"><img src={I('F3SXHfLRx55U7TwYeUnhlxSJM4.jpg')} alt="" fetchpriority="high" /></div>
+  <h1 class="sr-only" style="position:absolute;left:-9999px">Nosotros</h1>
+  <section class="big-para">{intro.map((p) => <p class="reveal">{p}</p>)}</section>
+  <section class="cols-3 about-cols bt bb">
+    {heads.map((h, i) => (
+      <div class="cell"><h2 style="font-size:14px">{h}</h2><img src={I(imgs[i])} alt="" loading="lazy" /><p class="txt">{sec[i]}</p>{i === 2 && <Pill href="/store/all" icon="down" style="justify-self:start">Descarga</Pill>}</div>
+    ))}
+  </section>
+  <section class="dark-hero"><img src={I('tYpt0yxxOXckPLGYu2BvsLdPp8.png')} alt="" loading="lazy" /><span>ishōka</span><span>意匠化</span></section>
 </Base>

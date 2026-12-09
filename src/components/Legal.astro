@@ -1,14 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Pill from './Pill.astro';
 const { meta, blocks, heading } = Astro.props;
 const groups = [];
 for (const b of blocks) { if (b.t === 'li') { const last = groups.at(-1); if (last?.t === 'ul') last.items.push(b.x); else groups.push({ t: 'ul', items: [b.x] }); } else groups.push(b); }
 ---
 <Base title={meta.title} description={meta.description}>
-  <article class="legal">
-    <h1 style="margin-top:3rem">{heading}</h1>
-    {groups.map((g) => g.t === 'ul' ? <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
-      : g.x.includes('@') && !g.x.includes(' ') ? <p><a href={`mailto:${g.x}`}>{g.x}</a></p>
-      : g.t === 'h' ? <h2>{g.x}</h2> : <p>{g.x}</p>)}
+  <PageHero title={heading} />
+  <div class="bar" style="justify-content:center">ishōka</div>
+  <article class="reading">
+    <div class="side"></div>
+    <div class="mid">
+      {groups.map((g) => g.t === 'ul' ? <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+        : g.x.includes('@') && !g.x.includes(' ') ? <Pill href={`mailto:${g.x}`} icon="out" style="justify-self:start">{g.x}</Pill>
+        : g.t === 'h' ? <h2>{g.x}</h2> : <p>{g.x}</p>)}
+    </div>
+    <div class="side"></div>
   </article>
 </Base>

@@ -1,23 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
+import Pill from '../components/Pill.astro';
 import { pages } from '../data/content.js';
 import { SITE } from '../data/site.js';
-const { meta, images } = pages.contact;
+const { meta } = pages.contact;
 ---
 <Base title={meta.title} description={meta.description}>
-  <section class="split">
-    <div>
-      <h1>Contacto</h1>
-      <p class="lead">ishōka<br />{SITE.city}</p>
-      <p><a href={`mailto:${SITE.email}`}>Email: {SITE.email}</a><br /><a href={SITE.instagram}>Instagram</a>{SITE.phone && <><br /><a href={`tel:${SITE.phone}`}>Llamar</a></>}</p>
+  <h1 style="position:absolute;left:-9999px">Contacto</h1>
+  <section class="contact">
+    <div class="col">
+      <p>Contacto</p>
+      <p class="big reveal">ishōka<br />Monterrey<br />Nuevo Leon</p>
+      <div class="pills-row"><Pill href={`mailto:${SITE.email}`} icon="out">Email</Pill><Pill href={SITE.instagram} icon="out" rel="noopener">Insta</Pill>{SITE.phone && <Pill href={`tel:${SITE.phone}`} icon="out">Llamar</Pill>}</div>
     </div>
-    <form action={`mailto:${SITE.email}`} method="post" enctype="text/plain" class="contact-form" style="display:grid;gap:12px">
-      <h2>Mensaje</h2>
-      <input name="Nombre" placeholder="Nombre" required style="padding:12px;font:inherit" />
-      <input name="Email" type="email" placeholder="Email" required style="padding:12px;font:inherit" />
-      <textarea name="Mensaje" rows="6" placeholder="Mensaje" required style="padding:12px;font:inherit"></textarea>
-      <button class="btn">Enviar</button>
+    <form class="col" action={`mailto:${SITE.email}`} method="post" enctype="text/plain">
+      <p>Mensaje</p>
+      <div style="display:grid;gap:18px;width:min(380px,100%)">
+        <input name="Nombre" placeholder="Nombre" required aria-label="Nombre" />
+        <input name="Email" type="email" placeholder="Email" required aria-label="Email" />
+        <textarea name="Mensaje" rows="2" placeholder="Mensaje" required aria-label="Mensaje"></textarea>
+      </div>
+      <Pill type="submit">Enviar</Pill>
     </form>
   </section>
-  {images[0] && <img src={images[0]} alt="" loading="lazy" style="width:100%;max-height:70vh;object-fit:cover" />}
+  <div class="wide-img"><video src="/media/montana.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
 </Base>

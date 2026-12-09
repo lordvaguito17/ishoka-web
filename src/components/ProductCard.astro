@@ -1,9 +1,9 @@
 ---
-import { img, catLabel } from '../data/content.js';
+import { img } from '../data/content.js';
 import { money } from '../data/site.js';
 const { p, eager = false } = Astro.props;
 ---
-<a class="pcard" href={`/store/${p.slug}`}>
-  <img src={img(p.images[0], 700)} alt={`${p.name}, ${catLabel(p.category)}`} loading={eager ? 'eager' : 'lazy'} width="700" height="933" />
-  <div class="meta"><span>{p.name}<br /><span class="tag">{catLabel(p.category)}</span></span><span>{money(p.price)}</span></div>
+<a class="cell pcard" href={`/store/${p.slug}`}>
+  <div class="pimg"><img src={img(p.images[0], 700)} alt={p.name} loading={eager ? 'eager' : 'lazy'} /></div>
+  <div class="pmeta"><div><span>{p.name}</span><span>{money(p.price)}</span></div><span class="tag">New</span></div>
 </a>

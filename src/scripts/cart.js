@@ -50,38 +50,42 @@ async function remove(lineId) {
   return d.cartLinesRemove.cart;
 }
 
+async function update(lineId, quantity) {
+  const d = await gql(`mutation($id: ID!, $lines: [CartLineUpdateInput!]!) { cartLinesUpdate(cartId: $id, lines: $lines) { cart { ${CART} } } }`, { id: localStorage.getItem(KEY), lines: [{ id: lineId, quantity }] });
+  return d.cartLinesUpdate.cart;
+}
+const ic = (d) => `<svg class="ico" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><circle cx="8" cy="8" r="7.25"/><path d="${d}"/></svg>`;
 function render(cart) {
   const lines = cart?.lines?.nodes || [];
   document.querySelectorAll('[data-cart-count]').forEach((e) => (e.textContent = cart?.totalQuantity || 0));
   $('[data-cart-lines]').innerHTML = lines.map((l) => `
-    <li><img src="${l.merchandise.image?.url || ''}&width=128" alt="" />
-      <div><a href="/store/${l.merchandise.product.handle}">${l.merchandise.product.title}</a><br><span class="small">${l.quantity} × ${fmt({ amount: l.cost.totalAmount.amount / l.quantity, currencyCode: l.cost.totalAmount.currencyCode })}</span></div>
-      <button data-remove="${l.id}" aria-label="Quitar">Quitar</button></li>`).join('');
+    <li><img src="${l.merchandise.image?.url ? l.merchandise.image.url + '&width=120' : ''}" alt="" />
+      <div class="ln"><a href="/store/${l.merchandise.product.handle}">${l.merchandise.product.title}</a><span>${l.merchandise.title === 'Default Title' ? '' : l.merchandise.title}</span></div>
+      <div class="lq"><span class="stepper"><button data-line="${l.id}" data-q="${l.quantity - 1}" aria-label="Menos">${ic('M5.5 8h5')}</button><span>${l.quantity}</span><button data-line="${l.id}" data-q="${l.quantity + 1}" aria-label="Más">${ic('M8 5.5v5M5.5 8h5')}</button></span>
+      <span class="lp">${fmt(l.cost.totalAmount)} <button data-remove="${l.id}" aria-label="Quitar">${ic('M6 6l4 4M10 6l-4 4')}</button></span></div></li>`).join('');
   $('[data-cart-empty]').hidden = lines.length > 0;
   $('[data-cart-subtotal]').textContent = fmt(cart?.cost?.subtotalAmount);
   const co = $('[data-cart-checkout]');
   co.href = cart?.checkoutUrl || '#';
-  co.toggleAttribute('disabled', !lines.length);
+  co.classList.toggle('disabled', !lines.length);
 }
-const open = () => ($('[data-cart-drawer]').hidden = false);
-const close = () => ($('[data-cart-drawer]').hidden = true);
+const open = () => window.__openDrawer?.($('[data-cart-drawer]'));
 
 document.addEventListener('click', async (e) => {
-  const t = e.target.closest('[data-cart-open],[data-cart-close],[data-remove],[data-add-to-cart],[data-cart-checkout]');
+  const t = e.target.closest('[data-cart-open],[data-remove],[data-line],[data-add-to-cart],[data-cart-checkout]');
   if (!t) return;
-  if (t.matches('[data-cart-open]')) open();
-  if (t.matches('[data-cart-close]')) close();
-  if (t.matches('[data-cart-checkout]') && t.hasAttribute('disabled')) e.preventDefault();
-  if (t.matches('[data-remove]')) render(await remove(t.dataset.remove));
-  if (t.matches('[data-add-to-cart]')) {
-    const q = Number(document.querySelector('[data-qty]')?.value || 1);
-    t.disabled = true; const label = t.textContent; t.textContent = 'Agregando…';
-    try { render(await add(t.dataset.variant, q)); open(); }
-    catch (err) { alert('No se pudo agregar al carrito. ' + err.message); }
-    finally { t.disabled = false; t.textContent = label; }
-  }
+  try {
+    if (t.matches('[data-cart-open]')) open();
+    if (t.matches('[data-cart-checkout]') && t.classList.contains('disabled')) e.preventDefault();
+    if (t.matches('[data-remove]')) render(await remove(t.dataset.remove));
+    if (t.matches('[data-line]')) { const q = Number(t.dataset.q); render(q < 1 ? await remove(t.dataset.line) : await update(t.dataset.line, q)); }
+    if (t.matches('[data-add-to-cart]')) {
+      const q = Number(document.querySelector('[data-qty]')?.value || 1);
+      t.disabled = true; const label = t.innerHTML; t.textContent = 'Agregando…';
+      try { render(await add(t.dataset.variant, q)); open(); } finally { t.disabled = false; t.innerHTML = label; }
+    }
+  } catch (err) { console.error(err); alert('No se pudo actualizar el carrito. Intenta de nuevo.'); }
 });
-document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
 document.querySelector('[data-newsletter]')?.addEventListener('submit', (e) => {
   e.preventDefault(); // TODO: conectar a Shopify Customer (newsletter) o servicio de email
   e.target.hidden = true; document.querySelector('[data-newsletter-msg]').hidden = false;

@@ -1,14 +1,23 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Pill from '../../components/Pill.astro';
+import Marquee from '../../components/Marquee.astro';
+import NewsCards from '../../components/NewsCards.astro';
 import { news } from '../../data/content.js';
 export function getStaticPaths() { return news.map((n) => ({ params: { slug: n.slug }, props: { n } })); }
 const { n } = Astro.props;
-// Los artículos en Framer tenían texto de relleno (Lorem Ipsum): se publican sin indexar hasta tener contenido real.
+const others = news.filter((x) => x.slug !== n.slug).slice(0, 3);
+// En Framer estos artículos tenían texto de relleno (Lorem Ipsum): se publican sin indexar hasta tener contenido real.
 ---
-<Base title={`${n.title} | ISHOKA`} description={`${n.title}: guías e inspiración en acabados arquitectónicos de ISHOKA.`} image={n.images[0]} noindex>
-  <p style="margin-top:1.5rem"><a href="/news">← Guías & Diseño</a></p>
-  <h1>{n.title}</h1>
-  <p class="eyebrow">{n.category} · {n.date}</p>
-  <div class="gallery">{n.images.map((s) => <img src={s} alt="" loading="lazy" />)}</div>
-  <p class="lead" style="margin:3rem 0">Artículo en preparación.</p>
+<Base title={`${n.title} | ISHOKA`} description={`${n.title}: guías e inspiración en acabados arquitectónicos de ISHOKA.`} image={n.cover} noindex>
+  <PageHero title={n.title} />
+  <div class="bar"><Pill href="/news" icon="left">Back</Pill><span>{n.date}</span><span class="pill">{n.category}</span></div>
+  <article class="reading article">
+    <div class="side"></div>
+    <div class="mid">{[n.cover, ...n.images].map((s) => <img src={s} alt="" loading="lazy" />)}<p>Artículo en preparación.</p></div>
+    <div class="side"></div>
+  </article>
+  <Marquee text="Explora otros artículos" />
+  <NewsCards list={others} />
 </Base>

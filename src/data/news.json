@@ -4,6 +4,7 @@
   "title": "Estudio de material: Travertino",
   "date": "Mar 1, 2026",
   "category": "Nuevos productos",
+  "cover": "/img/5bki5BoVxBdp6n7lM91jdzzZBQw.png",
   "images": [
    "/img/SCldyT83V3ORNlqwiQIaDOIVE.jpg",
    "/img/RCKvi4VoMJMkWUWtLsuSbwk5tHQ.jpg"
@@ -14,6 +15,7 @@
   "title": "Estudio de material: Cemento Optico",
   "date": "Jan 2, 2026",
   "category": "Nuevos productos",
+  "cover": "/img/YwwnqSmW3AspHNJkMwDteyGqPY.png",
   "images": [
    "/img/NYZIDU3v1TrhPyl4EchxTjzKE.jpg",
    "/img/wS1MmkeLXSOvwA4RjNx1MzUvk28.jpg"
@@ -24,10 +26,10 @@
   "title": "Tendencias en superficies y acabados",
   "date": "Jun 20, 2025",
   "category": "Nuevos productos",
+  "cover": "/img/XOlX48nc1sSLdj4JgOO1mIR4ZA.png",
   "images": [
    "/img/eFxC54cJ4Ug1PLyw0elLWPkSg.jpg",
-   "/img/G9tSfxe23eUngbWS0IO6xPOsU8.jpg",
-   "/img/QDIp3dn4XlNdzihrpANQJYmdnI.jpg"
+   "/img/G9tSfxe23eUngbWS0IO6xPOsU8.jpg"
   ]
  },
  {
@@ -35,10 +37,10 @@
   "title": "Guia de Instalacion Piedra PU",
   "date": "Apr 23, 2025",
   "category": "Guias",
+  "cover": "/img/QDIp3dn4XlNdzihrpANQJYmdnI.jpg",
   "images": [
    "/img/F4yjWqmKwyImvSyUhKFs3tTjQ.jpg",
-   "/img/BWdqA1zHk5uHo9s6IkrqNvAV7g.jpg",
-   "/img/qoJXfKxwyPcQjhN36YU2dDU9LT0.jpg"
+   "/img/BWdqA1zHk5uHo9s6IkrqNvAV7g.jpg"
   ]
  },
  {
@@ -46,22 +48,21 @@
   "title": "Nuevos Acrilicos",
   "date": "Mar 22, 2025",
   "category": "Nuevos productos",
+  "cover": "/img/qoJXfKxwyPcQjhN36YU2dDU9LT0.jpg",
   "images": [
    "/img/fh2ljWNwo57UG6imQJvyI9RuDvE.jpg",
-   "/img/PAw7rvExt4ajq3cpaEmZw2dpPNg.jpg",
-   "/img/QDIp3dn4XlNdzihrpANQJYmdnI.jpg",
-   "/img/v4rn7JZF0XevM0BRhhlOkRDP0.jpg"
+   "/img/PAw7rvExt4ajq3cpaEmZw2dpPNg.jpg"
   ]
  },
  {
   "slug": "diseño-apartamento-01",
   "title": "Diseño Apartamento 01",
   "date": "Feb 27, 2025",
-  "category": "by",
+  "category": "Guias",
+  "cover": "/img/v4rn7JZF0XevM0BRhhlOkRDP0.jpg",
   "images": [
    "/img/GrLyh2de8UdvuK9JLV6zTyQJwg.jpg",
-   "/img/OpjdH8Km4iuk3mI6kag8dk5f5mA.jpg",
-   "/img/qoJXfKxwyPcQjhN36YU2dDU9LT0.jpg"
+   "/img/OpjdH8Km4iuk3mI6kag8dk5f5mA.jpg"
   ]
  }
 ]

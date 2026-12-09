@@ -6,11 +6,11 @@ export const SITE = {
   city: 'Monterrey, Nuevo León',
 };
 export const NAV = [
-  { href: '/store/all', label: 'Tienda' },
-  { href: '/news', label: 'Guías & Diseño' },
+  { href: '/store/all', label: 'Materiales' },
   { href: '/about', label: 'Nosotros' },
-  { href: '/stockists', label: 'Ubicaciones' },
+  { href: '/news', label: 'Guías & Diseño' },
   { href: '/contact', label: 'Contacto' },
+  { href: '/stockists', label: 'Ubicaciones' },
 ];
 export const FOOTER = [
   { href: '/terms', label: 'Términos y Condiciones' },

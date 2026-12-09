@@ -1,11 +1,12 @@
 ---
 import { NAV, FOOTER, SITE } from '../data/site.js';
+import Icon from '../components/Icon.astro';
 import '../styles/global.css';
 const { title, description, image = '/img/QjZnt1DhOywrQwa4fIhL3BlhINw.jpg', noindex = false, jsonld } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
 const org = {
   '@context': 'https://schema.org', '@type': 'Store', name: 'ISHOKA', url: Astro.site?.toString(),
-  email: SITE.email, sameAs: [SITE.instagram],
+  email: SITE.email, sameAs: [SITE.instagram], logo: new URL('/favicon.svg', Astro.site).toString(),
   address: { '@type': 'PostalAddress', addressLocality: 'Monterrey', addressRegion: 'Nuevo León', addressCountry: 'MX' },
 };
 ---
@@ -33,41 +34,50 @@ const org = {
 </head>
 <body>
   <header class="top">
+    <button class="link" data-menu-open aria-controls="menu">Menu</button>
     <a href="/" class="logo" aria-label="ishōka, inicio">ishōka</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav">{NAV.map((n) => <a href={n.href} aria-current={Astro.url.pathname.startsWith(n.href.replace('/all', '')) ? 'page' : undefined}>{n.label}</a>)}</nav>
-    <button class="cart-btn" data-cart-open>Carrito <span data-cart-count>0</span></button>
+    <div class="top-r">
+      <a href="/store/all" aria-label="Buscar materiales" class="search"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg></a>
+      <button class="link" data-cart-open>Carrito <span class="count" data-cart-count>0</span></button>
+    </div>
   </header>
+
   <main><slot /></main>
+
   <footer class="foot">
-    <section class="news-sub">
-      <p class="big">Forma parte de Ishōka y recibe 10% de descuento en tu primera compra.</p>
+    <div class="foot-news">
+      <p>Forma parte de Ishōka y recibe 10% de descuento en tu primera compra.</p>
       <form class="sub" data-newsletter>
-        <input type="email" name="email" placeholder="Email" required aria-label="Email" />
-        <button>Suscribirse</button>
+        <input type="email" name="email" placeholder="Tu correo electrónico" required aria-label="Correo electrónico" />
+        <button class="pill dark">Suscribirse <Icon name="right" /></button>
       </form>
-      <p class="sub-msg" data-newsletter-msg hidden>¡Gracias! Revisa tu correo.</p>
-    </section>
-    <div class="foot-row">
-      <span>© {new Date().getFullYear()} ishōka</span>
-      <nav>{FOOTER.map((n) => <a href={n.href}>{n.label}</a>)}<a href={SITE.instagram} rel="noopener">Instagram</a></nav>
+      <p class="sub-msg" data-newsletter-msg hidden>¡Gracias! Te escribiremos pronto.</p>
     </div>
-    <p class="wordmark" aria-hidden="true">ishōka</p>
+    <div class="foot-cols">
+      <div class="cell">© {new Date().getFullYear()}ishōka</div>
+      <div class="cell"><nav>{FOOTER.slice(0, 3).map((n) => <a href={n.href}>{n.label}</a>)}</nav></div>
+      <div class="cell"><nav><a href="/">ishōka</a><a href={SITE.instagram} rel="noopener">Instagram</a><a href="/faq">Preguntas Frecuentes</a></nav></div>
+    </div>
   </footer>
-  <aside class="drawer" data-cart-drawer hidden aria-label="Carrito">
-    <div class="drawer-head"><strong>Carrito</strong><button data-cart-close aria-label="Cerrar">✕</button></div>
-    <ul data-cart-lines></ul>
-    <p class="empty" data-cart-empty>Tu carrito está vacío.</p>
-    <div class="drawer-foot">
-      <div class="row"><span>Subtotal</span><strong data-cart-subtotal>$0.00</strong></div>
-      <a class="btn full" data-cart-checkout href="#">Finalizar compra</a>
-      <p class="small">Impuestos y envío se calculan al pagar.</p>
-    </div>
+
+  <div class="scrim" data-scrim hidden></div>
+  <aside class="drawer left" id="menu" data-menu hidden aria-label="Menú">
+    <div class="drawer-head"><span>Menu</span><button class="link" data-close>Cerrar</button></div>
+    <nav class="drawer-nav">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+    <nav class="drawer-legal">{FOOTER.slice(0, 3).map((n) => <a href={n.href}>{n.label}</a>)}</nav>
   </aside>
+  <aside class="drawer right" data-cart-drawer hidden aria-label="Carrito">
+    <div class="drawer-head"><span>Carrito <span class="count" data-cart-count>0</span></span><button class="link" data-close>Cerrar</button></div>
+    <ul class="lines" data-cart-lines></ul>
+    <p class="empty" data-cart-empty>Tu carrito está vacío.</p>
+    <p class="cart-note">Los impuestos y los gastos de envío se calculan al finalizar la compra. Los costes finales se mostrarán antes de la compra.</p>
+    <div class="cart-total"><span>Total</span><span data-cart-subtotal>$0.00</span></div>
+    <a class="checkout" data-cart-checkout href="#">Finalizar compra <Icon name="right" size={18} /></a>
+  </aside>
+
   <script>
     import '../scripts/cart.js';
-    const b = document.querySelector('.menu-btn'); const n = document.getElementById('nav');
-    b?.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); });
+    import '../scripts/ui.js';
   </script>
 </body>
 </html>

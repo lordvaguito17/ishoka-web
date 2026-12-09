@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
 import { pages } from '../data/content.js';
 const { meta, qa } = pages.faq;
 const title = meta.title.replace(/envíosop$/, 'envíos');
 const jsonld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a.join(' ') } })) };
 ---
 <Base title={title} description={meta.description} jsonld={jsonld}>
-  <h1 style="margin-top:3rem">FAQ</h1>
-  <div class="faq">{qa.map((x, i) => <details open={i === 0}><summary>{x.q}</summary>{x.a.map((p) => <p>{p}</p>)}</details>)}</div>
+  <PageHero title="FAQ" />
+  <div class="faq">{qa.map((x) => <details><summary>{x.q}<Icon name="down" /></summary><div class="ans">{x.a.map((p) => <p>{p}</p>)}</div></details>)}</div>
 </Base>

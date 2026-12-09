@@ -1,32 +1,46 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProductCard from '../components/ProductCard.astro';
-import Filters from '../components/Filters.astro';
-import { products, pages, news } from '../data/content.js';
-const { meta, images } = pages.home;
-const latest = [...news].slice(0, 3);
+import ProductGrid from '../components/ProductGrid.astro';
+import Marquee from '../components/Marquee.astro';
+import NewsCards from '../components/NewsCards.astro';
+import Icon from '../components/Icon.astro';
+import Pill from '../components/Pill.astro';
+import { products, categories, pages, news } from '../data/content.js';
+const { meta } = pages.home;
+const I = (n) => `/img/${n}`;
 ---
 <Base title={meta.title} description={meta.description}>
-  <section class="hero">
-    <p class="word">ishōka</p>
-    <p class="lead">Superficies extraordinarias que elevan cualquier espacio.</p>
+  <section class="home-hero">
+    <div class="side">
+      <p class="tagline">Superficies extraordinarias que elevan cualquier espacio.</p>
+      <nav class="catlist" aria-label="Categorías">
+        <a href="/store/all">Todos <Icon name="right" /></a>
+        {categories.map((c) => <a href={`/store/${c.slug}`}>{c.label} <Icon name="right" /></a>)}
+      </nav>
+    </div>
+    <div class="media">
+      <img src={I('DPHdUvaZk5VlCPHbI9Ws0nqFtQc.png')} alt="Baño con muro de piedra flexible ISHOKA" fetchpriority="high" />
+      <button class="badge" data-scroll-news aria-label="10% de descuento al suscribirte">10%</button>
+    </div>
   </section>
-  <Filters />
+  <Marquee text="EXPLORA LA COLECCIÓN" />
+  <section class="big-text">
+    <img src={I('B3BJhlaorkpbIXwhJOQUwxBx8.jpg')} alt="" loading="lazy" />
+    <p>IShōka es una marca de materiales arquitectónicos diseñada para dar carácter a los espacios contemporáneos. Cada superficie combina innovación técnica, presencia visual y precisión constructiva para transformar interiores y exteriores con identidad.</p>
+  </section>
+  <ProductGrid list={products.filter((x) => x.slug !== 'cuarcita-plata-1').slice(3, 14)} fillers={[I('XOlX48nc1sSLdj4JgOO1mIR4ZA.png')]} eager={0} />
+  <div class="wide-img"><img src={I('RIP2Jnzrcrs4umG53Zdrgzroyg.png')} alt="Baño con panel decorativo ISHOKA" loading="lazy" /></div>
   <section class="split">
-    <p class="eyebrow">Explora la colección</p>
-    <p class="lead">Ishōka es una marca de materiales arquitectónicos diseñada para dar carácter a los espacios contemporáneos. Cada superficie combina innovación técnica, presencia visual y precisión constructiva para transformar interiores y exteriores con identidad.</p>
+    <div class="media"><img src={I('NYPbXArgag1p07OwIGv5GqYNg.jpg')} alt="Celosía ISHOKA" loading="lazy" /></div>
+    <div class="center-copy">
+      <p>ishōka (匠化)</p>
+      <div class="copy"><p>El arte de materializar con maestría</p><p>Ishōka fusiona elegancia, funcionalidad y atemporalidad en una colección de materiales arquitectónicos cuidadosamente seleccionados.</p><p>Nuestro enfoque parte de la curaduría: superficies que no solo visten espacios, sino que les otorgan intención, profundidad y carácter.</p><p>Cada material está pensado para proyectos donde el diseño, la precisión y la ejecución importan.</p></div>
+      <Pill href="/about">Explora</Pill>
+    </div>
   </section>
-  <div class="grid">{products.slice(0, 12).map((p, i) => <ProductCard p={p} eager={i < 4} />)}</div>
-  <p><a class="btn" href="/store/all">Ver toda la colección</a></p>
-  <section class="split">
-    <div><h2>ishōka (匠化)</h2><p class="eyebrow">El arte de materializar con maestría</p></div>
-    <div class="prose">Ishōka fusiona elegancia, funcionalidad y atemporalidad en una colección de materiales arquitectónicos cuidadosamente seleccionados.
-
-Nuestro enfoque parte de la curaduría: superficies que no solo visten espacios, sino que les otorgan intención, profundidad y carácter.
-
-Cada material está pensado para proyectos donde el diseño, la precisión y la ejecución importan.</div>
-  </section>
-  <div class="gallery">{images.slice(1, 7).map((s) => <img src={s} alt="Proyecto con acabados ISHOKA" loading="lazy" />)}</div>
-  <section class="split"><h2>Explora</h2><a href="/news">Guías & Diseño →</a></section>
-  <div class="cards">{latest.map((n) => <a href={`/news/${n.slug}`}><img src={n.images[0]} alt="" loading="lazy" /><p>{n.title}<br /><span class="small">{n.date}</span></p></a>)}</div>
+  <NewsCards list={news.slice(0, 3)} />
+  <section class="brand-mark"><img src="/favicon.svg" alt="" /><p>ISHOKA</p><a href="/about" class="pill" style="background:none">ISHOKA <Icon name="out" /></a></section>
+  <script>
+    document.querySelector('[data-scroll-news]')?.addEventListener('click', () => { document.querySelector('.foot-news')?.scrollIntoView({ behavior: 'smooth' }); setTimeout(() => document.querySelector('.sub input')?.focus(), 700); });
+  </script>
 </Base>

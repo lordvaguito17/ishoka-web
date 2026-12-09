@@ -1,0 +1,15 @@
+---
+// Íconos de línea en círculo, como en el diseño de Framer
+const { name = 'right', size = 16 } = Astro.props;
+const paths = {
+  right: 'M5 8h6M8.5 5.5 11 8l-2.5 2.5',
+  left: 'M11 8H5M7.5 5.5 5 8l2.5 2.5',
+  down: 'M8 5v6M5.5 8.5 8 11l2.5-2.5',
+  up: 'M8 11V5M5.5 7.5 8 5l2.5 2.5',
+  out: 'M6 10l4-4M6.5 6H10v3.5',
+  plus: 'M8 5.5v5M5.5 8h5',
+  minus: 'M5.5 8h5',
+  x: 'M6 6l4 4M10 6l-4 4',
+};
+---
+<svg class="ico" width={size} height={size} viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="7.25" /><path d={paths[name]} /></svg>

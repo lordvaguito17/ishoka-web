@@ -1,0 +1,5 @@
+---
+const { text } = Astro.props;
+const items = Array.from({ length: 12 }, () => text);
+---
+<div class="marquee" aria-hidden="true"><div class="track">{items.map((t) => <span>{t}</span>)}{items.map((t) => <span>{t}</span>)}</div></div>

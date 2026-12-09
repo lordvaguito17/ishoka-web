@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProductCard from '../../components/ProductCard.astro';
-import Filters from '../../components/Filters.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import Icon from '../../components/Icon.astro';
 import { products, categories, pages, img, catLabel } from '../../data/content.js';
 import { money } from '../../data/site.js';
 export function getStaticPaths() {
@@ -12,6 +12,7 @@ export function getStaticPaths() {
   ];
 }
 const { kind, cat, p } = Astro.props;
+const fillers = ['/img/QjZnt1DhOywrQwa4fIhL3BlhINw.jpg', '/img/z9dG5NEMOdcn37ASjAHIHjULs.jpg'];
 let list = [], title = '', desc = '', jsonld;
 if (kind === 'cat') {
   list = cat === 'all' ? products : products.filter((x) => x.category === cat);
@@ -20,38 +21,47 @@ if (kind === 'cat') {
   desc = cat === 'all' ? pages.store_all.meta.description : `${label} de ISHOKA: ${list.length ? list.slice(0, 4).map((x) => x.name).join(', ') + ' y más' : 'próximamente'}. Acabados arquitectónicos con entrega en Monterrey y todo México.`;
 } else {
   const v = p.shopify.variants[0];
-  jsonld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.code || undefined, description: p.description, image: p.images.filter((s) => s.startsWith('http')),
-    brand: { '@type': 'Brand', name: 'ISHOKA' },
+  jsonld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.code || undefined, description: p.description,
+    image: p.images.map((s) => new URL(s, Astro.site).toString()), brand: { '@type': 'Brand', name: 'ISHOKA' },
     offers: { '@type': 'Offer', priceCurrency: 'MXN', price: v.price, availability: v.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url: new URL(`/store/${p.slug}`, Astro.site).toString() } };
 }
-const related = p ? products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 4) : [];
+const related = p ? products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 3) : [];
+const v0 = p?.shopify.variants[0];
 ---
 {kind === 'cat' ? (
   <Base title={title} description={desc} noindex={list.length === 0}>
-    <h1 style="margin-top:3rem">{cat === 'all' ? 'Colección' : catLabel(cat)}</h1>
-    <Filters current={cat} />
-    {list.length ? <div class="grid">{list.map((x, i) => <ProductCard p={x} eager={i < 4} />)}</div> : <p class="lead">Próximamente.</p>}
+    <nav class="catbig" aria-label="Categorías">
+      <a href="/store/all" aria-current={cat === 'all' ? 'page' : undefined}>Mostrar todo</a>
+      {categories.map((c) => <a href={`/store/${c.slug}`} class:list={{ off: c.count === 0 }} aria-current={cat === c.slug ? 'page' : undefined}>{c.label}</a>)}
+    </nav>
+    {cat !== 'all' && <h1 class="bar">{catLabel(cat)}<span class="small">{list.length} materiales</span></h1>}
+    {list.length ? <ProductGrid list={list} fillers={fillers} /> : <p class="cell" style="padding:60px 15px;text-align:center">Próximamente.</p>}
   </Base>
 ) : (
   <Base title={p.meta.title} description={p.meta.description} image={p.images[0]} jsonld={jsonld}>
-    <p style="margin-top:1.5rem"><a href={`/store/${p.category}`}>← {catLabel(p.category)}</a></p>
-    <div class="product">
-      <div class="imgs">{p.images.map((s, i) => <img src={img(s, 1200)} alt={i ? `${p.name} instalado` : p.name} loading={i ? 'lazy' : 'eager'} />)}</div>
+    <section class="product">
       <div class="info">
+        <a class="back" href={`/store/${p.category}`}><Icon name="left" /> Atras</a>
         <h1>{p.name}</h1>
-        <p class="eyebrow">{catLabel(p.category)}</p>
-        <p>{p.description}</p>
-        <dl class="specs">
-          {p.presentation && <><dt>Presentación</dt><dd>{p.presentation}</dd></>}
-          {p.size && <><dt>Medidas</dt><dd>{p.size}</dd></>}
-          {p.code && <><dt>Código</dt><dd>{p.code}</dd></>}
-        </dl>
-        <p class="small">Precio x m²</p>
-        <p class="price">{money(p.price)}</p>
-        <div class="qty"><label for="qty">Cantidad</label><input id="qty" data-qty type="number" min="1" max="100" value="1" /></div>
-        <button class="btn full" data-add-to-cart data-variant={p.shopify.variants[0].id} disabled={!p.shopify.variants[0].available}>{p.shopify.variants[0].available ? 'Añadir al carrito' : 'Agotado'}</button>
+        <details class="acc" open><summary>Descripción <Icon name="down" /></summary><div class="body">{p.description}</div></details>
+        <details class="acc"><summary>Material <Icon name="down" /></summary><div class="body">
+          <dl class="specs">
+            <dt>Categoría</dt><dd>{catLabel(p.category)}</dd>
+            {p.presentation && <><dt>Presentación</dt><dd>{p.presentation}</dd></>}
+            {p.size && <><dt>Medidas</dt><dd>{p.size}</dd></>}
+            {p.code && <><dt>Código</dt><dd>{p.code}</dd></>}
+          </dl></div></details>
+        <div class="row"><span>Precio x m2</span><span>{money(p.price)}</span></div>
+        <div class="row buy">
+          <span class="stepper"><button data-step="-1" aria-label="Menos"><Icon name="minus" size={18} /></button><input data-qty type="number" min="1" max="100" value="1" aria-label="Cantidad" /><button data-step="1" aria-label="Más"><Icon name="plus" size={18} /></button></span>
+          <button class="pill dark" data-add-to-cart data-variant={v0.id} disabled={!v0.available}>{v0.available ? 'Añadir al carrito' : 'Agotado'}</button>
+        </div>
       </div>
-    </div>
-    {related.length > 0 && <><h2>También te puede interesar</h2><div class="grid">{related.map((x) => <ProductCard p={x} />)}</div></>}
+      <div class="slider" data-slider>
+        <div class="stage">{p.images.map((s, i) => <img src={img(s, 1400)} alt={i ? `${p.name}, vista ${i + 1}` : p.name} class:list={{ on: i === 0 }} loading={i ? 'lazy' : 'eager'} />)}</div>
+        {p.images.length > 1 && <div class="nav"><button data-prev aria-label="Anterior"><Icon name="left" /></button><span data-idx>1/{p.images.length}</span><button data-next aria-label="Siguiente"><Icon name="right" /></button></div>}
+      </div>
+    </section>
+    {related.length > 0 && <ProductGrid list={related} />}
   </Base>
 )}

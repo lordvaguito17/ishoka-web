@@ -1,8 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { pages, news } from '../../data/content.js';
+import PageHero from '../../components/PageHero.astro';
+import NewsCards from '../../components/NewsCards.astro';
+import { news } from '../../data/content.js';
 ---
 <Base title="ISHOKA | Guías & Diseño" description="Guías de instalación, nuevos materiales, estudios de material e inspiración en acabados arquitectónicos.">
-  <h1 style="margin-top:3rem">Guías & Diseño</h1>
-  <div class="cards">{news.map((n) => <a href={`/news/${n.slug}`}><img src={n.images[0]} alt="" loading="lazy" /><p>{n.title}<br /><span class="small">{n.category} · {n.date}</span></p></a>)}</div>
+  <PageHero title="Guías & Diseño" />
+  <div class="bar"><span>Guias &amp; Diseño</span>
+    <div class="pills" data-filter><button class="pill dark" data-f="">Todos</button><button class="pill" data-f="Guias">Guias</button><button class="pill" data-f="Nuevos productos">Nuevos Productos</button></div>
+  </div>
+  <div data-news><NewsCards list={news} /></div>
+  <script is:inline define:vars={{ cats: news.map((n) => n.category) }}>
+    const cards = document.querySelectorAll('[data-news] .ncard');
+    document.querySelectorAll('[data-filter] button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter] button').forEach((x) => x.classList.toggle('dark', x === b));
+      cards.forEach((c, i) => (c.style.display = !b.dataset.f || cats[i] === b.dataset.f ? '' : 'none'));
+    }));
+  </script>
 </Base>
