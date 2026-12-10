@@ -5,9 +5,8 @@
 #   't' = valor típico de mercado para este tipo de material: confirmar con la ficha del fabricante
 # Para corregir un valor: cámbialo aquí, pon 'i' si ya viene del proveedor y vuelve a correr build.py.
 
-GARANTIA = ('Contra defectos de fabricación conforme a los Términos y Condiciones de ISHOKA. '
-            'No cubre daños por instalación distinta a esta ficha, golpes, uso no indicado o limpiadores agresivos. '
-            'Plazo de garantía: por confirmar.')
+GARANTIA = ('1 año a partir de la fecha de compra, contra defectos de fabricación, conforme a los Términos y Condiciones de ISHOKA. '
+            'No cubre daños por instalación distinta a esta ficha, golpes, uso no indicado o limpiadores agresivos.')
 
 FICHAS = {
   'piedra-flexible': {
