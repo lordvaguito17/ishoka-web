@@ -6,7 +6,7 @@ const { title, description, image = '/img/QjZnt1DhOywrQwa4fIhL3BlhINw.webp', noi
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
 const org = {
   '@context': 'https://schema.org', '@type': 'Store', name: 'ISHOKA', url: Astro.site?.toString(),
-  email: SITE.email, sameAs: [SITE.instagram], logo: new URL('/favicon.svg', Astro.site).toString(),
+  email: SITE.email, telephone: SITE.phone, sameAs: [SITE.instagram], logo: new URL('/favicon.svg', Astro.site).toString(),
   address: { '@type': 'PostalAddress', addressLocality: 'Monterrey', addressRegion: 'Nuevo León', addressCountry: 'MX' },
 };
 ---
@@ -57,7 +57,7 @@ const org = {
     <div class="foot-cols">
       <div class="cell">© {new Date().getFullYear()}ishōka</div>
       <div class="cell"><nav>{FOOTER.slice(0, 3).map((n) => <a href={n.href}>{n.label}</a>)}</nav></div>
-      <div class="cell"><nav><a href="/">ishōka</a><a href={SITE.instagram} rel="noopener">Instagram</a><a href="/faq">Preguntas Frecuentes</a></nav></div>
+      <div class="cell"><nav><a href="/">ishōka</a><a href={SITE.instagram} rel="noopener">Instagram</a><a href={SITE.whatsapp} rel="noopener">WhatsApp</a><a href="/faq">Preguntas Frecuentes</a></nav></div>
     </div>
   </footer>
 

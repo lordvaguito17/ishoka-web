@@ -2,9 +2,12 @@ export const SITE = {
   name: 'ishōka',
   email: 'rafa@ishoka.mx',
   instagram: 'https://www.instagram.com/ishoka.mex',
-  phone: '', // TODO: teléfono / WhatsApp (en Framer estaba "tel:000")
+  phone: '+528115386256',
+  phoneLabel: '81 1538 6256',
+  whatsapp: 'https://wa.me/528115386256',
   city: 'Monterrey, Nuevo León',
 };
+export const wa = (text) => `${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 export const NAV = [
   { href: '/store/all', label: 'Materiales' },
   { href: '/about', label: 'Nosotros' },

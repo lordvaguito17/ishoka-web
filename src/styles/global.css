@@ -115,6 +115,9 @@ button { font: inherit; color: inherit; }
 .buy { height: 60px; }
 .buy.actions { gap: 8px; justify-content: stretch; }
 .buy.actions .pill { flex: 1; justify-content: center; padding: 10px 14px; }
+.help { font-size: 16px; }
+.help:hover { background: var(--pill); }
+.row small { font-size: 13px; opacity: .6; margin-left: 4px; }
 .buy strong { font-weight: inherit; }
 .stepper [data-qty-label] { margin-left: -4px; }
 .variants { height: auto; min-height: 52px; gap: 12px; padding-top: 8px; padding-bottom: 8px; }

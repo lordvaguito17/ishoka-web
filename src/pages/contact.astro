@@ -11,7 +11,7 @@ const { meta } = pages.contact;
     <div class="col">
       <p>Contacto</p>
       <p class="big reveal">ishōka<br />Monterrey<br />Nuevo Leon</p>
-      <div class="pills-row"><Pill href={`mailto:${SITE.email}`} icon="out">Email</Pill><Pill href={SITE.instagram} icon="out" rel="noopener">Insta</Pill>{SITE.phone && <Pill href={`tel:${SITE.phone}`} icon="out">Llamar</Pill>}</div>
+      <div class="pills-row"><Pill href={`mailto:${SITE.email}`} icon="out">Email</Pill><Pill href={SITE.instagram} icon="out" rel="noopener">Insta</Pill><Pill href={SITE.whatsapp} icon="out" rel="noopener">WhatsApp</Pill><Pill href={`tel:${SITE.phone}`} icon="out">Llamar</Pill></div>
     </div>
     <form class="col" action={`mailto:${SITE.email}`} method="post" enctype="text/plain">
       <p>Mensaje</p>

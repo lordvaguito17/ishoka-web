@@ -4,7 +4,7 @@ import CategoryView from '../../components/CategoryView.astro';
 import ProductGrid from '../../components/ProductGrid.astro';
 import Icon from '../../components/Icon.astro';
 import { products, categories, img, srcset, catLabel } from '../../data/content.js';
-import { money, SITE } from '../../data/site.js';
+import { money, SITE, wa } from '../../data/site.js';
 import { CATEGORY_SEO, CATEGORY_KW } from '../../data/seo.js';
 import FICHAS from '../../data/fichas.json';
 export function getStaticPaths() {
@@ -80,10 +80,10 @@ const crumbs = cat === 'all' ? [['Materiales', '/store/all']] : [['Materiales', 
           {FICHAS[p.category] && <a class="pill" style="margin-top:14px" href={FICHAS[p.category]} download>Descargar ficha técnica <Icon name="out" /></a>}
           </div></details>
         {p.price > 0 && isBox && <>
-          <div class="row"><span>Precio x m²</span><span>{money(m2Price)}</span></div>
+          <div class="row"><span>Precio x m² <small>IVA incl.</small></span><span>{money(m2Price)}</span></div>
           <div class="row"><span>Caja ({sheetsPerBox} hojas · {perUnit} m²)</span><span>{money(boxPrice)}</span></div>
         </>}
-        {p.price > 0 && !isBox && <div class="row"><span>Precio</span><span>{money(unitPrice)}</span></div>}
+        {p.price > 0 && !isBox && <div class="row"><span>Precio <small>IVA incl.</small></span><span>{money(unitPrice)}</span></div>}
         {p.price <= 0 && <div class="row"><span>Precio</span><span>Bajo cotización</span></div>}
         {canBuy && variants.length > 1 && (
           <div class="row variants" role="radiogroup" aria-label="Color"><span>Color</span><span class="vpills">{variants.map((v, i) => <button type="button" class="pill" class:list={{ dark: i === 0 }} role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-pick={v.id}>{v.title}</button>)}</span></div>
@@ -104,10 +104,11 @@ const crumbs = cat === 'all' ? [['Materiales', '/store/all']] : [['Materiales', 
             <button class="pill" data-add-to-cart data-variant={variants[0]?.id || v0.id}>Añadir al carrito</button>
             <button class="pill dark" data-buy-now data-variant={variants[0]?.id || v0.id}>Comprar ahora <Icon name="right" /></button>
           </div>
+          <a class="row help" href={wa(`Hola, tengo una duda sobre ${p.name}${p.code ? ' (' + p.code + ')' : ''}.`)} rel="noopener"><span>¿Dudas? Escríbenos por WhatsApp</span><Icon name="out" /></a>
         </>) : (
           <div class="row buy">
             <span>{p.price > 0 ? 'Agotado' : 'Precio por proyecto'}</span>
-            <a class="pill dark" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Cotización ' + p.name + (p.code ? ' (' + p.code + ')' : ''))}`}>Cotizar <Icon name="out" /></a>
+            <a class="pill dark" href={wa(`Hola, quiero cotizar ${p.name}${p.code ? ' (' + p.code + ')' : ''}.`)} rel="noopener">Cotizar por WhatsApp <Icon name="out" /></a>
           </div>
         )}
       </div>
