@@ -704,7 +704,7 @@
   "presentation": "1 Pza",
   "size": "122 cm × 244 cm × 0.5 cm (3 m²)",
   "description": "Panel acrílico de acabado translúcido con estriado vertical fino, que filtra la luz de forma suave y uniforme, generando profundidad visual sin perder luminosidad. Su patrón lineal aporta orden y elegancia, ideal para divisiones de espacio, fachadas interiores o acentos arquitectónicos que buscan privacidad sutil y una estética limpia y contemporánea.",
-  "price": 7185.0,
+  "price": 7185,
   "images": [
    "/img/0lf3K0vidlfU9pFux3FzLfcy3l8.webp",
    "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/Seiko.png"
@@ -716,7 +716,7 @@
     {
      "id": "51995495235765",
      "title": "Default Title",
-     "price": "7185.0",
+     "price": "7185.00",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/Seiko.png"
     }
@@ -766,7 +766,7 @@
   "presentation": "1 Pza",
   "size": "122 cm × 244 cm × 0.5 cm (3 m²)",
   "description": "Superficie acrílica de apariencia mineral con relieve orgánico suave, que crea un juego sutil de luces y sombras. Su textura irregular aporta profundidad sin saturar, ideal para espacios contemporáneos que buscan elegancia discreta, luminosidad y una sensación visual equilibrada.",
-  "price": 11541.0,
+  "price": 11541,
   "images": [
    "/img/mtPQ88CZ1kA12VJpRWE3BxDZFk.webp",
    "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/AC03.png"
@@ -778,7 +778,7 @@
     {
      "id": "51995499724981",
      "title": "Default Title",
-     "price": "11541.0",
+     "price": "11541.00",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/AC03.png"
     }
@@ -871,7 +871,7 @@
     {
      "id": "51995511914677",
      "title": "Default Title",
-     "price": "6710.2",
+     "price": "6710.20",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/AC06.png"
     }
@@ -1311,7 +1311,7 @@
     {
      "id": "51995539701941",
      "title": "Default Title",
-     "price": "2175.6",
+     "price": "2175.60",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC04Render.png"
     }
@@ -1342,7 +1342,7 @@
     {
      "id": "51995539734709",
      "title": "Default Title",
-     "price": "2175.6",
+     "price": "2175.60",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC11Render.png"
     }
@@ -1361,7 +1361,7 @@
   "presentation": "1 Pza",
   "size": "122 cm × 280 cm × 0.5 cm",
   "description": "Panel WPC con acabado tipo mármol en tonos negro profundo, realzado por vetas finas en matices dorados que aportan un contraste elegante y sofisticado. Su estética intensa y moderna lo hace ideal para muros protagonistas, espacios de alto impacto visual y proyectos que buscan lujo contemporáneo con carácter.",
-  "price": 0.0,
+  "price": 0,
   "images": [
    "/img/KFSUlyU3qZUXXD6yE8Pjk7VYnWk.webp",
    "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC12Render.png"
@@ -1373,7 +1373,7 @@
     {
      "id": "51995539767477",
      "title": "Default Title",
-     "price": "0.0",
+     "price": "0.00",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC12Render.png"
     }
@@ -1392,7 +1392,7 @@
   "presentation": "1 Pza",
   "size": "122 cm × 280 cm × 0.5 cm",
   "description": "Panel WPC con acabado tipo madera en tono nogal cálido, de vetas sutiles y uniformes que aportan una sensación natural y elegante. Su apariencia sobria y atemporal lo convierte en una excelente opción para muros, mobiliario y revestimientos interiores que buscan calidez, sofisticación y armonía visual.",
-  "price": 0.0,
+  "price": 0,
   "images": [
    "/img/V6Mdbqy1iOtO6vTKWvRYNgQYM.webp",
    "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC13Render.png"
@@ -1404,7 +1404,7 @@
     {
      "id": "51995540062389",
      "title": "Default Title",
-     "price": "0.0",
+     "price": "0.00",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC13Render.png"
     }
@@ -1423,7 +1423,7 @@
   "presentation": "1 Pza",
   "size": "122 cm × 280 cm × 0.5 cm",
   "description": "Panel WPC con acabado tipo madera en tono wengué profundo, de vetas finas y discretas que aportan una estética sobria y contemporánea. Su color oscuro y uniforme es ideal para proyectos que buscan elegancia, contraste y un carácter sofisticado en muros, mobiliario o revestimientos interiores.",
-  "price": 0.0,
+  "price": 0,
   "images": [
    "/img/VZL5cReATYZQY1eia2qMnkdz4.webp",
    "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC14Render.png"
@@ -1435,7 +1435,7 @@
     {
      "id": "51995540127925",
      "title": "Default Title",
-     "price": "0.0",
+     "price": "0.00",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC14Render.png"
     }
@@ -1454,7 +1454,7 @@
   "presentation": "1 Pza",
   "size": "122 cm × 280 cm × 0.5 cm",
   "description": "Panel WPC con acabado tipo madera en tono nogal oscuro, de vetas verticales suaves que aportan profundidad y una apariencia cálida y elegante. Su color intenso lo hace ideal para crear ambientes sofisticados, contemporáneos o de carácter premium en muros, mobiliario y revestimientos interiores.",
-  "price": 0.0,
+  "price": 0,
   "images": [
    "/img/MYZT6uy2xzJSL7NJVYYP837Ej8.webp",
    "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC15Render.png"
@@ -1466,7 +1466,7 @@
     {
      "id": "51995540291765",
      "title": "Default Title",
-     "price": "0.0",
+     "price": "0.00",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC15Render.png"
     }
@@ -1497,7 +1497,7 @@
     {
      "id": "51995540357301",
      "title": "Default Title",
-     "price": "2393.4",
+     "price": "2393.40",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC09Render.png"
     }
@@ -2295,7 +2295,7 @@
     {
      "id": "52200691695797",
      "title": "Silver",
-     "price": "6798.6",
+     "price": "6798.60",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/SS03_Render_144f5880-62cc-406d-a9b7-0aba89c1c354.png"
     }
@@ -2314,7 +2314,7 @@
   "presentation": "1 Pza",
   "size": "244 × 122 cm (3 m²)",
   "description": "Panel WPC con acabado tipo mármol negro profundo, realzado por vetas geométricas en tonos dorados que crean un contraste elegante y sofisticado. Su diseño aporta un carácter lujoso y contemporáneo, ideal para muros decorativos, acentos arquitectónicos y espacios que buscan un impacto visual fuerte y refinado.",
-  "price": 0.0,
+  "price": 0,
   "images": [
    "/img/IgJJ1CtLo5JEOtc95D6Lb9aeUQ.webp",
    "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC05Render.png"
@@ -2326,7 +2326,7 @@
     {
      "id": "52200761426101",
      "title": "Default Title",
-     "price": "0.0",
+     "price": "0.00",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC05Render.png"
     }
@@ -2345,7 +2345,7 @@
   "presentation": "1 Pza",
   "size": "122 cm × 280 cm × 0.5 cm",
   "description": "Panel WPC con acabado liso en tono café oscuro profundo, de apariencia sobria y elegante. Su superficie uniforme genera una sensación de orden y limpieza visual, ideal para espacios contemporáneos, corporativos o residenciales que buscan un estilo discreto pero sofisticado, permitiendo combinarse fácilmente con otros materiales y acentos decorativos.",
-  "price": 0.0,
+  "price": 0,
   "images": [
    "/img/c7lJZdm1dJjjHhPwdMSMPIMM2g.webp",
    "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC06.png"
@@ -2357,7 +2357,7 @@
     {
      "id": "52200763195573",
      "title": "Default Title",
-     "price": "0.0",
+     "price": "0.00",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC06.png"
     }
@@ -2388,7 +2388,7 @@
     {
      "id": "52200779382965",
      "title": "Default Title",
-     "price": "2393.4",
+     "price": "2393.40",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC07Render.png"
     }
@@ -2419,7 +2419,7 @@
     {
      "id": "52200785969333",
      "title": "Default Title",
-     "price": "2393.4",
+     "price": "2393.40",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC08Render.png"
     }
@@ -2450,7 +2450,7 @@
     {
      "id": "52200788492469",
      "title": "Default Title",
-     "price": "2393.4",
+     "price": "2393.40",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/WPC10Render.png"
     }
@@ -2464,12 +2464,12 @@
  {
   "slug": "midnight-linear",
   "name": "Midnight Linear",
-  "category": "charcoal",
+  "category": "flexible",
   "code": "RTN05",
   "presentation": "1 Pza",
   "size": "",
   "description": "Lambrín de líneas horizontales con acabado oscuro y textura uniforme. Aporta profundidad visual y un estilo contemporáneo ideal para muros decorativos y acentos arquitectónicos.",
-  "price": 0.0,
+  "price": 0,
   "images": [
    "/img/k6snBHLpxij1MVtAZQ6xkuUp5G0.webp",
    "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/MOD01_5c322983-2b58-47f3-a250-71e13bfdf4d4.jpg"
@@ -2481,7 +2481,7 @@
     {
      "id": "52203591106741",
      "title": "Default Title",
-     "price": "0.0",
+     "price": "0.00",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/MOD01_5c322983-2b58-47f3-a250-71e13bfdf4d4.jpg"
     }
@@ -2495,12 +2495,12 @@
  {
   "slug": "midnight-linear-narrow",
   "name": "Midnight Linear Narrow",
-  "category": "charcoal",
+  "category": "flexible",
   "code": "RTN04",
   "presentation": "1 Pza",
   "size": "",
   "description": "Lambrin mas angosto y acabado oscuro que aporta contraste, ritmo visual y un carácter moderno. Ideal para muros decorativos y acentos arquitectónicos contemporáneos.",
-  "price": 0.0,
+  "price": 0,
   "images": [
    "/img/PBYUfH20kKQT4uwGIuwjxXotHqQ.webp",
    "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/MOD02.jpg"
@@ -2512,7 +2512,7 @@
     {
      "id": "52203591499957",
      "title": "Default Title",
-     "price": "0.0",
+     "price": "0.00",
      "available": true,
      "image": "https://cdn.shopify.com/s/files/1/0621/9907/0901/files/MOD02.jpg"
     }

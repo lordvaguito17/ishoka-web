@@ -2,15 +2,15 @@
 // Palabras clave tomadas del estudio de mercado (Semrush, México, nov-2026).
 export const CATEGORY_SEO = {
   all: {
-    title: 'Materiales | Piedra flexible, panel WPC y paneles decorativos | ISHOKA',
-    description: 'Piedra flexible, panel WPC tipo mármol, paneles PU 3D, aluminio, acero, acrílicos, concreto óptico, celosías y ratán. Precio por m² y envío desde Monterrey.',
+    title: 'Recubrimientos para pared: piedra flexible, lambrín y paneles | ISHOKA',
+    description: 'Recubrimientos y paneles decorativos para pared: piedra flexible, lambrín WPC, panel tipo mármol, paneles 3D, acero, acrílicos y celosías. Envío desde Monterrey.',
     h1: 'Materiales arquitectónicos',
     intro: [
       'Superficies para muros, fachadas, plafones y mobiliario que se instalan rápido y pesan una fracción de la piedra, el mármol o el metal que imitan. Todos los precios están por m² y puedes comprar en línea o pedir una cotización por proyecto.',
     ],
   },
   'piedra-flexible': {
-    title: 'Piedra flexible en Monterrey | Paneles tipo piedra | ISHOKA',
+    title: 'Piedra flexible para interior y exterior | Monterrey | ISHOKA',
     description: 'Piedra flexible (MCM) tipo travertino, granito, pizarra, cuarcita y concreto. Ligera, se dobla y se instala sin obra pesada. Precio por m² y envío a todo México.',
     h1: 'Piedra flexible',
     intro: [
@@ -25,8 +25,8 @@ export const CATEGORY_SEO = {
     ],
   },
   charcoal: {
-    title: 'Panel WPC tipo mármol y metal | Lámina decorativa | ISHOKA',
-    description: 'Paneles WPC de gran formato tipo mármol, ónix, piedra y metal para muros. Resisten la humedad y se instalan rápido. Precio por m², envío desde Monterrey.',
+    title: 'Panel WPC imitación mármol para pared | Monterrey | ISHOKA',
+    description: 'Paneles WPC de gran formato imitación mármol, ónix, piedra y madera para pared. Alternativa rígida al panel de PVC, resiste humedad. Envío desde Monterrey.',
     h1: 'Panel WPC',
     intro: [
       'El panel WPC (wood plastic composite) es una lámina de gran formato hecha de fibra de madera y polímero, con acabado impreso tipo mármol, ónix, piedra o metal. Es la forma más rápida de forrar un muro completo con apariencia de mármol sin el costo, el peso ni el mantenimiento de una placa de piedra.',
@@ -39,9 +39,9 @@ export const CATEGORY_SEO = {
     ],
   },
   pu: {
-    title: 'Paneles PU 3D | Piedra de PU decorativa | ISHOKA',
+    title: 'Paneles 3D para pared de PU | Relieve decorativo | ISHOKA',
     description: 'Paneles de poliuretano (PU) con relieve 3D para muros de acento: patrones geométricos, circulares y piramidales. Ligeros y fáciles de instalar. Envío desde Monterrey.',
-    h1: 'Panel PU',
+    h1: 'Paneles 3D para pared (PU)',
     intro: [
       'Los paneles de PU (poliuretano) son piezas ligeras con relieve tridimensional que crean juegos de luz y sombra sobre el muro. Pesan muy poco, se cortan con serrucho o cúter y se pegan directamente, por lo que son la manera más sencilla de darle volumen y textura a un muro sin obra.',
     ],
@@ -86,15 +86,15 @@ export const CATEGORY_SEO = {
     ],
   },
   optico: {
-    title: 'Concreto óptico | Cemento translúcido decorativo | ISHOKA',
-    description: 'Concreto óptico (cemento con fibra óptica) que deja pasar la luz. Piezas de 60 × 120 cm para muros y elementos de diseño. Envío desde Monterrey a todo México.',
-    h1: 'Concreto óptico',
+    title: 'Concreto translúcido con fibra óptica | ISHOKA Monterrey',
+    description: 'Concreto translúcido (concreto óptico con fibra óptica) que deja pasar la luz. Piezas de 60 × 120 cm para muros y elementos de diseño. Envío desde Monterrey a todo México.',
+    h1: 'Concreto translúcido (óptico)',
     intro: [
       'El concreto óptico combina cemento con fibras que conducen la luz, de modo que la pieza se ilumina cuando hay luz detrás. Es una superficie poco común en México, pensada para muros de acento, recepciones y proyectos que buscan un efecto sorprendente con la solidez del concreto.',
     ],
   },
   celosias: {
-    title: 'Celosías de cemento decorativas | ISHOKA',
+    title: 'Celosías decorativas de cemento en Monterrey | ISHOKA',
     description: 'Celosías de cemento con acabado poroso para muros, divisiones y fachadas ventiladas. Piezas modulares de 19.5 y 26.2 cm. Envío desde Monterrey a todo México.',
     h1: 'Celosías',
     intro: [
@@ -102,10 +102,19 @@ export const CATEGORY_SEO = {
     ],
   },
   flexible: {
-    title: 'Lambrín | ISHOKA',
-    description: 'Lambrín decorativo para muros y plafones. Próximamente en ISHOKA, Monterrey.',
-    h1: 'Lambrín',
-    intro: ['Lambrín para muros y plafones. Próximamente: escríbenos para cotizar por proyecto.'],
+    title: 'Lambrín WPC decorativo para pared en Monterrey | ISHOKA',
+    description: 'Lambrín WPC ranurado para muros y plafones: líneas horizontales y verticales, acabado oscuro, resiste humedad y no se pinta. Cotiza en Monterrey, envío a todo México.',
+    h1: 'Lambrín WPC',
+    intro: [
+      'El lambrín WPC (wood plastic composite) es un panel ranurado de fibra de madera y polímero que forma muros de líneas continuas, con la calidez de la madera pero sin sus problemas: no se hincha con la humedad, no lo atacan plagas y no necesita barniz ni mantenimiento.',
+      'Se instala con clip o adhesivo sobre muro, tablaroca o bastidor, en vertical para dar altura o en horizontal para alargar el espacio. Funciona en cabeceras, muros de TV, recepciones, plafones y locales comerciales. Escríbenos para cotizar por m² y proyecto.',
+    ],
+    faq: [
+      ['¿Qué es el lambrín WPC?', 'Es un panel ranurado hecho de fibra de madera y polímero (wood plastic composite). Se ve como lambrín de madera pero resiste la humedad, no se deforma y no requiere barniz.'],
+      ['¿Qué diferencia hay entre lambrín WPC y lambrín de madera?', 'El de madera natural necesita sellado y mantenimiento y puede hincharse o agrietarse. El WPC es estable, más fácil de limpiar y se instala más rápido, con un costo por m² más predecible.'],
+      ['¿El lambrín WPC se puede usar en baños o exterior?', 'Sí en baños y zonas húmedas de interior. Para exterior pregúntanos por el modelo, ya que la exposición directa al sol requiere acabado especial.'],
+      ['¿Venden lambrín en Monterrey?', 'Sí, ISHOKA está en Monterrey y entrega en toda el área metropolitana; también enviamos a todo México.'],
+    ],
   },
   rattan: {
     title: 'Rollos de ratán (rattan) para muebles y celosías | ISHOKA',
@@ -121,13 +130,13 @@ export const CATEGORY_SEO = {
 export const CATEGORY_KW = {
   'piedra-flexible': 'Piedra flexible',
   charcoal: 'Panel WPC',
-  pu: 'Panel PU 3D',
+  pu: 'Panel 3D de PU',
   aluminio: 'Aluminio decorativo',
   inoxidable: 'Acero inoxidable',
   acrilicos: 'Panel acrílico',
-  optico: 'Concreto óptico',
+  optico: 'Concreto translúcido',
   celosias: 'Celosía de cemento',
-  flexible: 'Lambrín',
+  flexible: 'Lambrín WPC',
   rattan: 'Ratán',
 };
 
@@ -146,7 +155,7 @@ export const LOCAL = [
   },
   {
     slug: 'paneles-decorativos-monterrey',
-    cats: ['charcoal', 'pu', 'aluminio', 'acrilicos'],
+    cats: ['charcoal', 'flexible', 'pu', 'aluminio', 'acrilicos'],
     title: 'Paneles decorativos para pared en Monterrey | ISHOKA',
     description: 'Paneles decorativos para pared en Monterrey: panel WPC tipo mármol, paneles PU 3D, aluminio con relieve y acrílicos. Showroom e inventario local en Nuevo León.',
     h1: 'Paneles decorativos en Monterrey',

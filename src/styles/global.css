@@ -113,6 +113,12 @@ button { font: inherit; color: inherit; }
 .specs dt { color: #777; } .specs dd { margin: 0; }
 .row { display: flex; justify-content: space-between; align-items: center; height: 52px; padding: 0 var(--pad); border-top: 1px solid var(--line); }
 .buy { height: 60px; }
+.buy.actions { gap: 8px; justify-content: stretch; }
+.buy.actions .pill { flex: 1; justify-content: center; padding: 10px 14px; }
+.buy strong { font-weight: inherit; }
+.stepper [data-qty-label] { margin-left: -4px; }
+.variants { height: auto; min-height: 52px; gap: 12px; padding-top: 8px; padding-bottom: 8px; }
+.vpills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 .stepper { display: inline-flex; align-items: center; gap: 12px; }
 .stepper button { background: none; border: 0; padding: 0; cursor: pointer; display: grid; }
 .stepper input { width: 2.2em; text-align: center; border: 0; background: none; font: inherit; -moz-appearance: textfield; }
@@ -226,4 +232,6 @@ button { font: inherit; color: inherit; }
 .calc { display: grid; gap: 10px; }
 .calc label { display: grid; gap: 6px; }
 .calc input[type=number] { background: none; border: 0; border-bottom: 1px solid var(--ink); font: inherit; padding: 4px 0; outline: none; width: 100%; }
+.calc input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+.calc input[type=number] { -moz-appearance: textfield; }
 .calc .chk { display: flex; gap: 8px; align-items: center; }

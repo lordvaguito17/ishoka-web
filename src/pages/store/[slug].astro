@@ -50,6 +50,13 @@ if (kind === 'product') {
 const related = p ? products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 3) : [];
 const v0 = p?.shopify.variants[0];
 const canBuy = p && p.price > 0 && v0.available;
+// Precio: Shopify cobra por unidad de venta (caja o pieza). Piedra flexible se vende por caja completa (redondeo hacia arriba).
+const isBox = !!p && unit === 'caja' && perUnit > 0;
+const unitPrice = Number(v0?.price || p?.price || 0);
+const m2Price = isBox ? (unitPrice > 5000 ? unitPrice / perUnit : unitPrice) : 0;
+const boxPrice = isBox ? (unitPrice > 5000 ? unitPrice : Math.round(unitPrice * perUnit * 100) / 100) : unitPrice;
+const sheetsPerBox = isBox ? Math.round(perUnit / 0.72) : 0;
+const variants = p ? p.shopify.variants.filter((v) => v.available) : [];
 const list = kind === 'cat' ? (cat === 'all' ? products : products.filter((x) => x.category === cat)) : [];
 const crumbs = cat === 'all' ? [['Materiales', '/store/all']] : [['Materiales', '/store/all'], [catLabel(cat), `/store/${cat}`]];
 ---
@@ -72,23 +79,37 @@ const crumbs = cat === 'all' ? [['Materiales', '/store/all']] : [['Materiales', 
           </dl>
           {FICHAS[p.category] && <a class="pill" style="margin-top:14px" href={FICHAS[p.category]} download>Descargar ficha técnica <Icon name="out" /></a>}
           </div></details>
+        {p.price > 0 && isBox && <>
+          <div class="row"><span>Precio x m²</span><span>{money(m2Price)}</span></div>
+          <div class="row"><span>Caja ({sheetsPerBox} hojas · {perUnit} m²)</span><span>{money(boxPrice)}</span></div>
+        </>}
+        {p.price > 0 && !isBox && <div class="row"><span>Precio</span><span>{money(unitPrice)}</span></div>}
+        {p.price <= 0 && <div class="row"><span>Precio</span><span>Bajo cotización</span></div>}
+        {canBuy && variants.length > 1 && (
+          <div class="row variants" role="radiogroup" aria-label="Color"><span>Color</span><span class="vpills">{variants.map((v, i) => <button type="button" class="pill" class:list={{ dark: i === 0 }} role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-pick={v.id}>{v.title}</button>)}</span></div>
+        )}
         {canBuy && perUnit > 0 && (
-          <details class="acc"><summary>Calculadora de m² <Icon name="down" /></summary><div class="body calc" data-calc data-per={perUnit} data-unit={unit}>
+          <details class="acc" open={isBox}><summary>Calculadora de m² <Icon name="down" /></summary><div class="body calc" data-calc data-per={perUnit} data-unit={unit} data-price={boxPrice} data-sheets={sheetsPerBox}>
             <label>Metros cuadrados a cubrir <input type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ej. 12" data-m2 /></label>
             <label class="chk"><input type="checkbox" checked data-waste /> Sumar 10% por cortes</label>
-            <p data-calc-out aria-live="polite">Cada {unit} cubre {perUnit} m².</p>
+            <p data-calc-out aria-live="polite">{isBox ? `Vendemos cajas completas de ${perUnit} m²: redondeamos hacia arriba y las hojas que sobran te sirven de repuesto.` : `Cada ${unit} cubre ${perUnit} m².`}</p>
           </div></details>
         )}
-        <div class="row"><span>Precio x m2</span><span>{p.price > 0 ? money(p.price) : 'Bajo cotización'}</span></div>
-        <div class="row buy">
-          {canBuy ? (<>
-            <span class="stepper"><button data-step="-1" aria-label="Menos"><Icon name="minus" size={18} /></button><input data-qty type="number" min="1" max="999" value="1" aria-label="Cantidad" /><button data-step="1" aria-label="Más"><Icon name="plus" size={18} /></button></span>
-            <button class="pill dark" data-add-to-cart data-variant={v0.id}>Añadir al carrito</button>
-          </>) : (<>
+        {canBuy ? (<>
+          <div class="row buy" data-buy data-price={boxPrice} data-per={perUnit} data-unit={unit}>
+            <span class="stepper"><button data-step="-1" aria-label="Menos"><Icon name="minus" size={18} /></button><input data-qty type="number" min="1" max="999" value="1" aria-label={isBox ? 'Cajas' : 'Piezas'} /><button data-step="1" aria-label="Más"><Icon name="plus" size={18} /></button><span data-qty-label>{unit}</span></span>
+            <span>Total <strong data-total>{money(boxPrice)}</strong></span>
+          </div>
+          <div class="row buy actions">
+            <button class="pill" data-add-to-cart data-variant={variants[0]?.id || v0.id}>Añadir al carrito</button>
+            <button class="pill dark" data-buy-now data-variant={variants[0]?.id || v0.id}>Comprar ahora <Icon name="right" /></button>
+          </div>
+        </>) : (
+          <div class="row buy">
             <span>{p.price > 0 ? 'Agotado' : 'Precio por proyecto'}</span>
             <a class="pill dark" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Cotización ' + p.name + (p.code ? ' (' + p.code + ')' : ''))}`}>Cotizar <Icon name="out" /></a>
-          </>)}
-        </div>
+          </div>
+        )}
       </div>
       <div class="slider" data-slider>
         <div class="stage">{p.images.map((s, i) => <img src={img(s, 1600)} srcset={srcset(s)} sizes="(max-width: 810px) 100vw, 66vw" alt={i ? `${alt}, vista ${i + 1}` : alt} class:list={{ on: i === 0 }} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} decoding="async" />)}</div>

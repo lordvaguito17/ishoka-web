@@ -267,4 +267,31 @@ FICHAS = {
     'mantenimiento': 'Quita el polvo con brocha o aspiradora con cepillo. Limpia manchas con paño apenas húmedo. Evita el sol directo.',
     'almacenaje': 'Enrollado, en lugar seco y ventilado, lejos del sol.',
   },
+  'flexible': {
+    'titulo': 'Lambrín WPC',
+    'resumen': 'Tablillas de compuesto de madera y polímero (WPC) con relieve de líneas que dan ritmo, sombra y profundidad '
+               'al muro. Se instalan con clips o adhesivo y no requieren pintura ni sellado.',
+    'usos': 'Muros de acento, cabeceras, recepciones, plafones, frentes de barra, locales comerciales y oficinas.',
+    'specs': [
+      ('Composición', 'Fibra de madera, PVC y aditivos, con película decorativa', 't'),
+      ('Formato', 'Tablilla de 2.8 a 3 m de largo; ancho y espesor según modelo (por confirmar)', 't'),
+      ('Presentación', 'Pieza individual', 'i'),
+      ('Unión', 'Machihembrado o clip oculto', 't'),
+      ('Reacción al fuego', 'Clase B1 (difícilmente inflamable) según fabricante', 't'),
+      ('Agua y humedad', 'Resiste humedad y vapor; no se hincha como la madera. No para inmersión', 't'),
+      ('Rayos UV', 'Para interior. El sol directo y constante puede decolorar la película', 't'),
+      ('Uso', 'Interior, en muros y plafones', 't'),
+    ],
+    'instalacion': [
+      'Deja las tablillas 24 horas en el lugar de instalación para que se adapten a la temperatura.',
+      'Verifica que el muro esté seco y a plomo. Sobre muros irregulares instala primero listones de madera o perfil metálico cada 40 cm, perpendiculares a las tablillas.',
+      'Corta con sierra ingletadora o circular de dientes finos.',
+      'Arranca con la primera tablilla a plomo: fíjala con adhesivo MS polímero en cordones y clavo o tornillo oculto en la pestaña.',
+      'Ensambla la siguiente tablilla en la unión machihembrada y fíjala igual. Revisa plomo cada 3 o 4 piezas.',
+      'Deja 3 a 5 mm de dilatación en piso, techo y muros laterales, y remata con perfiles de remate o esquina.',
+    ],
+    'herramientas': 'Sierra ingletadora o circular de dientes finos, nivel, pistola de calafateo, adhesivo MS polímero, clavadora o tornillos, perfiles de remate.',
+    'mantenimiento': 'Paño húmedo con jabón neutro; aspiradora con cepillo para el polvo en las ranuras. No uses solventes ni fibras abrasivas.',
+    'almacenaje': 'Acostadas sobre superficie plana y apoyadas en toda su longitud, bajo techo, lejos del sol y la humedad.',
+  },
 }

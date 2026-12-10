@@ -21,7 +21,7 @@ REV = 'Rev. diciembre 2026'
 ARCHIVO = {
     'piedra-flexible': 'piedra-flexible', 'charcoal': 'panel-wpc', 'pu': 'panel-pu',
     'aluminio': 'aluminio-decorativo', 'inoxidable': 'acero-inoxidable', 'acrilicos': 'acrilicos',
-    'optico': 'concreto-optico', 'celosias': 'celosias', 'rattan': 'ratan',
+    'optico': 'concreto-optico', 'celosias': 'celosias', 'rattan': 'ratan', 'flexible': 'lambrin-wpc',
 }
 COLOR = {'White': 'Blanco', 'Cafe': 'Café', 'Silver': 'Plata', 'Purple': 'Morado'}
 

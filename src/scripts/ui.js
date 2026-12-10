@@ -24,7 +24,12 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-menu-open]')) openDrawer(document.querySelector('[data-menu]'));
   if (e.target.closest('[data-close]') || e.target === scrim) drawers().forEach(close);
   const step = e.target.closest('[data-step]');
-  if (step) { const i = document.querySelector('[data-qty]'); i.value = Math.max(1, Number(i.value) + Number(step.dataset.step)); }
+  if (step) { const i = document.querySelector('[data-qty]'); i.value = Math.max(1, Number(i.value) + Number(step.dataset.step)); i.dispatchEvent(new Event('input')); }
+  const pick = e.target.closest('[data-pick]');
+  if (pick) {
+    pick.parentElement.querySelectorAll('[data-pick]').forEach((b) => { b.classList.toggle('dark', b === pick); b.setAttribute('aria-checked', b === pick); });
+    document.querySelectorAll('[data-add-to-cart],[data-buy-now]').forEach((b) => (b.dataset.variant = pick.dataset.pick));
+  }
 });
 document.addEventListener('keydown', (e) => e.key === 'Escape' && drawers().forEach(close));
 
@@ -41,16 +46,34 @@ document.querySelectorAll('[data-slider]').forEach((s) => {
 });
 
 // Calculadora de m²: piezas o cajas necesarias y ajuste de la cantidad
+const mxn = (n) => new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(n);
+const plural = (n, u) => `${n} ${u}${n === 1 ? '' : u === 'caja' ? 's' : 's'}`;
+// Total en vivo junto a la cantidad
+const buy = document.querySelector('[data-buy]');
+const qtyInput = document.querySelector('[data-qty]');
+if (buy && qtyInput) {
+  const price = Number(buy.dataset.price), per = Number(buy.dataset.per), unit = buy.dataset.unit;
+  const upd = () => {
+    const n = Math.max(1, Math.floor(Number(qtyInput.value) || 1));
+    buy.querySelector('[data-total]').textContent = mxn(n * price);
+    buy.querySelector('[data-qty-label]').textContent = n === 1 ? unit : unit + (unit === 'caja' ? 's' : 's');
+    buy.title = per ? `${plural(n, unit)} = ${(n * per).toFixed(2)} m²` : '';
+  };
+  qtyInput.addEventListener('input', upd); upd();
+}
+// Calculadora: m² -> cajas/piezas completas, redondeando hacia arriba
 document.querySelectorAll('[data-calc]').forEach((c) => {
-  const per = Number(c.dataset.per), unit = c.dataset.unit;
+  const per = Number(c.dataset.per), unit = c.dataset.unit, price = Number(c.dataset.price), sheets = Number(c.dataset.sheets);
   const m2 = c.querySelector('[data-m2]'), waste = c.querySelector('[data-waste]'), out = c.querySelector('[data-calc-out]');
-  const qty = document.querySelector('[data-qty]');
+  const base = out.textContent;
   const run = () => {
     const a = Number(m2.value);
-    if (!a) { out.textContent = `Cada ${unit} cubre ${per} m².`; return; }
-    const n = Math.ceil((a * (waste.checked ? 1.1 : 1)) / per);
-    out.textContent = `Necesitas ${n} ${unit}${n === 1 ? '' : unit === 'caja' ? 's' : 's'} (${(n * per).toFixed(1)} m²). Ya lo puse en la cantidad.`;
-    if (qty) qty.value = n;
+    if (!a) { out.textContent = base; return; }
+    const need = a * (waste.checked ? 1.1 : 1);
+    const n = Math.ceil(need / per - 1e-9);
+    const got = n * per, extra = got - a;
+    out.textContent = `Necesitas ${plural(n, unit)}${sheets ? ` (${n * sheets} hojas)` : ''} = ${got.toFixed(2)} m² por ${mxn(n * price)}. Te quedan ${extra.toFixed(2)} m² extra para cortes y repuesto. Ya lo puse en la cantidad.`;
+    if (qtyInput) { qtyInput.value = n; qtyInput.dispatchEvent(new Event('input')); }
   };
   m2.addEventListener('input', run); waste.addEventListener('change', run);
 });
