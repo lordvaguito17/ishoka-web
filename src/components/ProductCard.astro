@@ -3,8 +3,11 @@ import { img, srcset, catLabel } from '../data/content.js';
 import { money } from '../data/site.js';
 import { CATEGORY_KW } from '../data/seo.js';
 const { p, eager = false } = Astro.props;
+// Piedra flexible: Shopify cobra por caja (7.92 m²); en la tarjeta mostramos el precio por m²
+const box = /Caja \((\d+) paneles\)/.exec(p.presentation || '');
+const m2 = box && p.price > 5000 ? p.price / (Number(box[1]) * 0.72) : p.price;
 ---
 <a class="cell pcard" href={`/store/${p.slug}`}>
   <div class="pimg"><img src={img(p.images[0], 800)} srcset={srcset(p.images[0])} sizes="(max-width: 810px) 50vw, 33vw" alt={`${p.name}, ${(CATEGORY_KW[p.category] || catLabel(p.category)).toLowerCase()} ISHOKA`} loading={eager ? 'eager' : 'lazy'} decoding="async" width="800" height="800" /></div>
-  <div class="pmeta"><div><span>{p.name}</span><span>{p.price > 0 ? money(p.price) : 'Cotizar'}</span></div><span class="tag">New</span></div>
+  <div class="pmeta"><div><span>{p.name}</span><span>{p.price > 0 ? money(m2) + (box ? ' /m²' : '') : 'Cotizar'}</span></div><span class="tag">New</span></div>
 </a>

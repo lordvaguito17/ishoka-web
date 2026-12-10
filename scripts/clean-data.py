@@ -19,6 +19,7 @@ data = json.load(open(p))
 for x in data:
     if x['code'].startswith('SS'): x['category'] = 'inoxidable'
     if x['code'].startswith('ACR'): x['category'] = 'acrilicos'
+    if x['description'].lower().startswith('lambr'): x['category'] = 'flexible'  # Midnight Linear = lambrín
 json.dump(data, open(p, 'w'), ensure_ascii=False, indent=1)
 cp = p.replace('products.json', 'categories.json')
 cats = json.load(open(cp))

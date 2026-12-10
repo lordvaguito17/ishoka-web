@@ -72,13 +72,22 @@ function render(cart) {
 const open = () => window.__openDrawer?.($('[data-cart-drawer]'));
 
 document.addEventListener('click', async (e) => {
-  const t = e.target.closest('[data-cart-open],[data-remove],[data-line],[data-add-to-cart],[data-cart-checkout]');
+  const t = e.target.closest('[data-cart-open],[data-remove],[data-line],[data-add-to-cart],[data-buy-now],[data-cart-checkout]');
   if (!t) return;
   try {
     if (t.matches('[data-cart-open]')) open();
     if (t.matches('[data-cart-checkout]') && t.classList.contains('disabled')) e.preventDefault();
     if (t.matches('[data-remove]')) render(await remove(t.dataset.remove));
     if (t.matches('[data-line]')) { const q = Number(t.dataset.q); render(q < 1 ? await remove(t.dataset.line) : await update(t.dataset.line, q)); }
+    if (t.matches('[data-buy-now]')) {
+      // Compra directa: carrito nuevo solo con este producto y directo al pago de Shopify
+      const q = Number(document.querySelector('[data-qty]')?.value || 1);
+      const label = t.innerHTML; t.disabled = true; t.textContent = 'Abriendo pago…';
+      const d = await gql(`mutation($lines: [CartLineInput!]!) { cartCreate(input: { lines: $lines }) { cart { checkoutUrl } userErrors { message } } }`, { lines: [{ merchandiseId: gid(t.dataset.variant), quantity: q }] }).catch((err) => { t.disabled = false; t.innerHTML = label; throw err; });
+      const u = d.cartCreate.cart?.checkoutUrl;
+      if (!u) throw new Error(d.cartCreate.userErrors?.map((x) => x.message).join('; ') || 'sin checkout');
+      location.href = u; return;
+    }
     if (t.matches('[data-add-to-cart]')) {
       const q = Number(document.querySelector('[data-qty]')?.value || 1);
       t.disabled = true; const label = t.innerHTML; t.textContent = 'Agregando…';
