@@ -6,6 +6,7 @@ import Icon from '../../components/Icon.astro';
 import { products, categories, img, srcset, catLabel } from '../../data/content.js';
 import { money, SITE } from '../../data/site.js';
 import { CATEGORY_SEO, CATEGORY_KW } from '../../data/seo.js';
+import FICHAS from '../../data/fichas.json';
 export function getStaticPaths() {
   return [
     { params: { slug: 'all' }, props: { kind: 'cat', cat: 'all' } },
@@ -68,7 +69,9 @@ const crumbs = cat === 'all' ? [['Materiales', '/store/all']] : [['Materiales', 
             {p.size ? <><dt>Medidas</dt><dd>{p.size}</dd></> : p.category === 'piedra-flexible' && <><dt>Medidas</dt><dd>Hoja 120 × 60 cm (0.72 m²)</dd></>}
             {unit === 'caja' && perUnit > 0 && <><dt>Rendimiento</dt><dd>{perUnit} m² por caja</dd></>}
             {p.code && <><dt>Código</dt><dd>{p.code}</dd></>}
-          </dl></div></details>
+          </dl>
+          {FICHAS[p.category] && <a class="pill" style="margin-top:14px" href={FICHAS[p.category]} download>Descargar ficha técnica <Icon name="out" /></a>}
+          </div></details>
         {canBuy && perUnit > 0 && (
           <details class="acc"><summary>Calculadora de m² <Icon name="down" /></summary><div class="body calc" data-calc data-per={perUnit} data-unit={unit}>
             <label>Metros cuadrados a cubrir <input type="number" min="0" step="0.5" inputmode="decimal" placeholder="Ej. 12" data-m2 /></label>
