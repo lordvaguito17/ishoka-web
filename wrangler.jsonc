@@ -10,6 +10,8 @@
     "html_handling": "auto-trailing-slash",
     "run_worker_first": true
   },
+  // Vistas previas de ramas/PR (npx wrangler preview); vacío = mismas opciones que producción
+  "previews": {},
   "routes": [
     { "pattern": "ishoka.mx", "custom_domain": true },
     { "pattern": "www.ishoka.mx", "custom_domain": true }
