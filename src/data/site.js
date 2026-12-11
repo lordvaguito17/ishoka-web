@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'ishōka',
-  email: 'ventas@ishoka.mx',
+  email: 'contacto@ishoka.mx',
   instagram: 'https://www.instagram.com/ishoka.mex',
   phone: '+528115386256',
   phoneLabel: '81 1538 6256',
