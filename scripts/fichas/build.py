@@ -125,7 +125,7 @@ def page(head, body, n, total, leg=True):
     return f'''<section class="page">
 <div class="top"><span class="logo">ishōka</span><span class="c">Ficha técnica · {esc(head)}</span><span class="r">{n} / {total}</span></div>
 <main>{body}</main>
-<div class="foot">{legend}<span style="text-align:right">ishoka.mx · rafa@ishoka.mx · @ishoka.mex<br>Monterrey, Nuevo León · {REV}</span></div>
+<div class="foot">{legend}<span style="text-align:right">ishoka.mx · contacto@ishoka.mx · WhatsApp 81 1538 6256<br>@ishoka.mex · Monterrey, Nuevo León · {REV}</span></div>
 </section>'''
 
 def build(cat, prods, f):
@@ -165,7 +165,7 @@ def build(cat, prods, f):
 <div class="blk"><h2>Almacenaje y manejo</h2><p>{esc(f['almacenaje'])}</p></div>
 <div class="blk"><h2>Cálculo de material</h2><p>Mide el área a cubrir en m² y suma 10 % por cortes y desperdicio (15 % en diseños con muchas esquinas, curvas o vanos). En la página de cada producto en ishoka.mx hay una calculadora.</p></div>
 <div class="blk"><h2>Garantía</h2><p>{esc(GARANTIA)}</p></div>
-<div class="note">Esta ficha es una guía general de la categoría. Las condiciones de cada obra (sustrato, clima, altura, normativa local) pueden requerir otra solución: consulta a un instalador calificado y escríbenos a rafa@ishoka.mx para asesoría técnica por proyecto.</div></div></div>'''
+<div class="note">Esta ficha es una guía general de la categoría. Las condiciones de cada obra (sustrato, clima, altura, normativa local) pueden requerir otra solución: consulta a un instalador calificado y escríbenos a contacto@ishoka.mx o por WhatsApp al 81 1538 6256 para asesoría técnica por proyecto.</div></div></div>'''
     pages.append(page(f['titulo'], body, total, total))
     fonts = 'file://' + os.path.join(ROOT, 'public', 'fonts')
     return f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>ISHOKA · Ficha técnica · {esc(f["titulo"])}</title><style>{CSS % {"fonts": fonts}}</style></head><body>{"".join(pages)}</body></html>'
