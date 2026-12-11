@@ -2,6 +2,16 @@
   "name": "ishoka-web",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
-  "dependencies": { "astro": "^7.4.14", "@astrojs/sitemap": "^3.7.7" }
+  "scripts": {
+    "dev": "astro dev",
+    "webp": "node scripts/webp.mjs",
+    "prebuild": "node scripts/webp.mjs",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "@astrojs/sitemap": "^3.7.7",
+    "sharp": "^0.35.6"
+  }
 }

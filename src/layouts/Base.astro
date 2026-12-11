@@ -29,6 +29,9 @@ const org = {
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/fonts/UncutSans-Semibold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/UncutSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Navegación instantánea: precarga la página al pasar el cursor/tocar un enlace interno -->
+  <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }], prerender: [{ where: { href_matches: '/*' }, eagerness: 'conservative' }] })} />
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
 </head>

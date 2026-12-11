@@ -16,7 +16,7 @@ export const img = (u, w = 800) => {
 export const srcset = (u) => {
   if (!u) return undefined;
   if (u.includes('cdn.shopify.com')) return `${u}?width=600 600w, ${u}?width=1200 1200w`;
-  if (isLocal(u)) return `${u.replace(/\.webp$/, '-800.webp')} 800w, ${u} 1600w`;
+  if (isLocal(u)) return `${u.replace(/\.webp$/, '-800.webp')} 800w, ${u.replace(/\.webp$/, '-1200.webp')} 1200w, ${u} 1600w`;
   return undefined;
 };
 export const catLabel = (slug) => categories.find((c) => c.slug === slug)?.label || '';
