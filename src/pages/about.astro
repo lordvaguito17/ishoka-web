@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Pill from '../components/Pill.astro';
-import { pages } from '../data/content.js';
+import { pages, srcset } from '../data/content.js';
 const { meta, text } = pages.about;
 const I = (n) => `/img/${n}`;
 const heads = ['Nuestro Manifiesto', 'El equipo ishōka', 'Nuestro compromiso'];
@@ -10,13 +10,13 @@ const sec = heads.map((h) => text[text.indexOf(h) + 1]);
 const imgs = ['eQQHVQ7R0yxxfChmXoFC6T7WcE.webp', 'tPBIh7Y6nAs6kzjglwnya87WuR0.webp', 'oibnLkiBQ8bbbAkcymqFcBmeQ.webp'];
 ---
 <Base title="Nosotros | ISHOKA, acabados arquitectónicos en Monterrey" description={meta.description}>
-  <div class="cover-img"><img src={I('F3SXHfLRx55U7TwYeUnhlxSJM4.webp')} alt="" fetchpriority="high" /></div>
+  <div class="cover-img"><img src={I('F3SXHfLRx55U7TwYeUnhlxSJM4.webp')} srcset={srcset(I('F3SXHfLRx55U7TwYeUnhlxSJM4.webp'))} sizes="100vw" alt="" fetchpriority="high" /></div>
   <h1 class="sr-only">Nosotros: ISHOKA, acabados arquitectónicos en Monterrey</h1>
   <section class="big-para">{intro.map((p) => <p class="reveal">{p}</p>)}</section>
   <section class="cols-3 about-cols bt bb">
     {heads.map((h, i) => (
-      <div class="cell"><h2 style="font-size:16px">{h}</h2><img src={I(imgs[i])} alt="" loading="lazy" /><p class="txt">{sec[i]}</p>{i === 2 && <Pill href="/store/all" icon="down" style="justify-self:start">Descarga</Pill>}</div>
+      <div class="cell"><h2 style="font-size:16px">{h}</h2><img src={I(imgs[i])} srcset={srcset(I(imgs[i]))} sizes="(max-width: 810px) 100vw, 33vw" decoding="async" alt="" loading="lazy" /><p class="txt">{sec[i]}</p>{i === 2 && <Pill href="/store/all" icon="down" style="justify-self:start">Descarga</Pill>}</div>
     ))}
   </section>
-  <section class="dark-hero"><img src={I('tYpt0yxxOXckPLGYu2BvsLdPp8.webp')} alt="" loading="lazy" /><span>ishōka</span><span>意匠化</span></section>
+  <section class="dark-hero"><img src={I('tYpt0yxxOXckPLGYu2BvsLdPp8.webp')} srcset={srcset(I('tYpt0yxxOXckPLGYu2BvsLdPp8.webp'))} sizes="100vw" decoding="async" alt="" loading="lazy" /><span>ishōka</span><span>意匠化</span></section>
 </Base>

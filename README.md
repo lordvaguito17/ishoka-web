@@ -14,6 +14,11 @@ Reemplazo de ishoka.mx en Framer. Mismas URLs, mismos textos, carrito con Shopif
 - src/data/news.json: artículos de Guías & Diseño (en Framer tenían Lorem Ipsum; se publican con noindex).
 - src/data/site.js: correo, Instagram, teléfono, menú.
 
+## Fotos (siempre WebP)
+Sube las fotos nuevas a `public/img/` en cualquier formato (PNG, JPG…). Antes de cada build, `scripts/webp.mjs` las convierte a WebP
+(1600 px + versiones `-1200` y `-800` para móvil), borra el original y corrige las rutas en `src/`. Para hacerlo a mano: `npm run webp`.
+Las fotos de productos de Shopify las sirve su CDN ya optimizadas (AVIF/WebP según el navegador).
+
 ## Publicar en Cloudflare Pages
 Workers & Pages > Create > Pages > Connect to Git. Build: `npm run build`, output: `dist`.
 Variables: PUBLIC_SHOPIFY_DOMAIN, PUBLIC_SHOPIFY_STOREFRONT_TOKEN, PUBLIC_SHOPIFY_API_VERSION.

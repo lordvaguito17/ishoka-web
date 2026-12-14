@@ -113,7 +113,7 @@ const crumbs = cat === 'all' ? [['Materiales', '/store/all']] : [['Materiales', 
         )}
       </div>
       <div class="slider" data-slider>
-        <div class="stage">{p.images.map((s, i) => <img src={img(s, 1600)} srcset={srcset(s)} sizes="(max-width: 810px) 100vw, 66vw" alt={i ? `${alt}, vista ${i + 1}` : alt} class:list={{ on: i === 0 }} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} decoding="async" />)}</div>
+        <div class="stage">{p.images.map((s, i) => <img src={img(s, 1600)} srcset={srcset(s)} sizes="(max-width: 810px) 100vw, 66vw" alt={i ? `${alt}, vista ${i + 1}` : alt} class:list={{ on: i === 0 }} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'low' : 'high'} decoding="async" />)}</div>
         {p.images.length > 1 && <div class="nav"><button data-prev aria-label="Imagen anterior"><Icon name="left" /></button><span data-idx>1/{p.images.length}</span><button data-next aria-label="Imagen siguiente"><Icon name="right" /></button></div>}
       </div>
     </section>
