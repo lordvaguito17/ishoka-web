@@ -15,7 +15,7 @@ const rel = products.filter((p) => a?.related.includes(p.category) && p.price > 
 const d = new Date(n.date); const iso = isNaN(d) ? undefined : d.toISOString().slice(0, 10);
 const nice = isNaN(d) ? n.date : d.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
 const imgs = [n.cover, ...n.images];
-const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: iso, image: imgs.map((s) => new URL(s, Astro.site).toString()), author: { '@type': 'Organization', name: 'ISHOKA' }, publisher: { '@type': 'Organization', name: 'ISHOKA', logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', Astro.site).toString() } }, mainEntityOfPage: new URL(`/news/${n.slug}`, Astro.site).toString() };
+const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: iso, image: imgs.map((s) => new URL(s, Astro.site).toString()), author: { '@type': 'Organization', name: 'ISHOKA' }, publisher: { '@type': 'Organization', name: 'ISHOKA', logo: { '@type': 'ImageObject', url: new URL('/logo/ishoka-logo-512.png', Astro.site).toString() } }, mainEntityOfPage: new URL(`/news/${n.slug}`, Astro.site).toString() };
 // intercala las fotos entre secciones
 let k = 1;
 ---

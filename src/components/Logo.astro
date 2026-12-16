@@ -1,0 +1,28 @@
+---
+// Logotipo ISHOKA en SVG en línea (sin peticiones extra, toma el color del texto).
+// Usa los <symbol> que Base.astro define una sola vez (LogoSprite).
+// variant: 'h' (anillo + ISHOKA en línea), 'v' (anillo arriba, ISHOKA abajo), 'symbol' (solo anillo), 'word' (solo ISHOKA).
+import { SYMBOL, WORD } from '../data/logo.js';
+const { variant = 'h', title = 'ISHOKA', class: cls, decorative = false } = Astro.props;
+
+const sym = (x, y, h) => ({ x, y, h, w: (h * SYMBOL.w) / SYMBOL.h });
+const word = (x, y, h) => ({ x, y, h, w: (h * WORD.w) / WORD.h });
+
+let W, H, s, t;
+if (variant === 'h') {
+  s = sym(0, 0, 40); t = word(s.w + 11, 11.5, 17); W = t.x + t.w; H = 40;
+} else if (variant === 'v') {
+  // Proporciones del archivo original: la palabra mide 1.163× el ancho del anillo.
+  const tw = 104.7; t = word(0, 67 + 6.8, (tw * WORD.h) / WORD.w);
+  s = sym((tw - 90) / 2, 0, 67); W = tw; H = t.y + t.h;
+} else if (variant === 'symbol') {
+  s = sym(0, 0, SYMBOL.h); W = s.w; H = s.h;
+} else {
+  t = word(0, 0, WORD.h); W = t.w; H = t.h;
+}
+const r = (n) => Math.round(n * 100) / 100;
+---
+<svg class:list={['brand', cls]} viewBox={`0 0 ${r(W)} ${r(H)}`} fill="currentColor" xmlns="http://www.w3.org/2000/svg" role={decorative ? undefined : 'img'} aria-hidden={decorative ? 'true' : undefined} aria-label={decorative ? undefined : title}>
+  {s && <use href="#ishoka-symbol" x={r(s.x)} y={r(s.y)} width={r(s.w)} height={r(s.h)} />}
+  {t && <use href="#ishoka-word" x={r(t.x)} y={r(t.y)} width={r(t.w)} height={r(t.h)} />}
+</svg>
