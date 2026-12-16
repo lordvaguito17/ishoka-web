@@ -1,12 +1,14 @@
 ---
 import { NAV, FOOTER, SITE } from '../data/site.js';
 import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import LogoSprite from '../components/LogoSprite.astro';
 import '../styles/global.css';
-const { title, description, image = '/img/QjZnt1DhOywrQwa4fIhL3BlhINw.webp', noindex = false, jsonld } = Astro.props;
+const { title, description, image = '/og-ishoka.webp', noindex = false, jsonld } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
 const org = {
   '@context': 'https://schema.org', '@type': 'Store', name: 'ISHOKA', url: Astro.site?.toString(),
-  email: SITE.email, telephone: SITE.phone, sameAs: [SITE.instagram], logo: new URL('/favicon.svg', Astro.site).toString(),
+  email: SITE.email, telephone: SITE.phone, sameAs: [SITE.instagram], logo: new URL('/logo/ishoka-logo-512.png', Astro.site).toString(), image: new URL('/logo/ishoka-logo-512.png', Astro.site).toString(),
   address: { '@type': 'PostalAddress', addressLocality: 'Monterrey', addressRegion: 'Nuevo León', addressCountry: 'MX' },
 };
 ---
@@ -27,7 +29,12 @@ const org = {
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={new URL(image, Astro.site)} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image:alt" content="ISHOKA, acabados arquitectónicos en Monterrey" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#EAE9E5" />
   <link rel="preload" href="/fonts/UncutSans-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/UncutSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Navegación instantánea: precarga la página al pasar el cursor/tocar un enlace interno -->
@@ -36,10 +43,11 @@ const org = {
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
 </head>
 <body>
+  <LogoSprite />
   <a class="skip" href="#main">Saltar al contenido</a>
   <header class="top">
     <button class="link" data-menu-open aria-controls="menu" aria-expanded="false">Menu</button>
-    <a href="/" class="logo" aria-label="ishōka, inicio">ishōka</a>
+    <a href="/" class="logo" aria-label="ISHOKA, inicio"><Logo variant="h" decorative /></a>
     <div class="top-r">
       <a href="/store/all" aria-label="Buscar materiales" class="search"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg></a>
       <button class="link" data-cart-open aria-controls="cart">Carrito <span class="count" data-cart-count>0</span></button>
@@ -58,16 +66,18 @@ const org = {
       <p class="sub-msg" data-newsletter-msg role="status" hidden>¡Gracias! Te escribiremos pronto.</p>
     </div>
     <div class="foot-cols">
-      <div class="cell">© {new Date().getFullYear()}ishōka</div>
+      <div class="cell foot-brand"><a href="/" aria-label="ISHOKA, inicio"><Logo variant="symbol" decorative /></a><span>© {new Date().getFullYear()} ISHOKA</span></div>
       <div class="cell"><nav>{FOOTER.slice(0, 3).map((n) => <a href={n.href}>{n.label}</a>)}</nav></div>
-      <div class="cell"><nav><a href="/">ishōka</a><a href={SITE.instagram} rel="noopener">Instagram</a><a href={SITE.whatsapp} rel="noopener">WhatsApp</a><a href="/faq">Preguntas Frecuentes</a></nav></div>
+      <div class="cell"><nav><a href="/">Inicio</a><a href={SITE.instagram} rel="noopener">Instagram</a><a href={SITE.whatsapp} rel="noopener">WhatsApp</a><a href="/faq">Preguntas Frecuentes</a></nav></div>
     </div>
+    <a href="/" class="foot-word" aria-label="ISHOKA, inicio"><Logo variant="word" decorative /></a>
   </footer>
 
   <div class="scrim" data-scrim hidden></div>
   <aside class="drawer left" id="menu" data-menu hidden aria-label="Menú" role="dialog" aria-modal="true">
     <div class="drawer-head"><span>Menu</span><button class="link" data-close>Cerrar</button></div>
     <nav class="drawer-nav">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+    <Logo variant="symbol" class="drawer-mark" decorative />
     <nav class="drawer-legal">{FOOTER.slice(0, 3).map((n) => <a href={n.href}>{n.label}</a>)}</nav>
   </aside>
   <aside class="drawer right" id="cart" data-cart-drawer hidden aria-label="Carrito" role="dialog" aria-modal="true">

@@ -1,4 +1,5 @@
 ---
+import Logo from '../components/Logo.astro';
 import Base from '../layouts/Base.astro';
 import ProductGrid from '../components/ProductGrid.astro';
 import Marquee from '../components/Marquee.astro';
@@ -42,7 +43,7 @@ const I = (n) => `/img/${n}`;
   </section>
   <h2 class="sr-only">Guías & Diseño</h2>
   <NewsCards list={news.slice(0, 3)} />
-  <section class="brand-mark"><img src="/favicon.svg" alt="" /><p>ISHOKA</p><a href="/about" class="pill" style="background:none">ISHOKA <Icon name="out" /></a></section>
+  <section class="brand-mark"><Logo variant="v" title="ISHOKA, acabados arquitectónicos" /><a href="/about" class="pill" style="background:none">Conoce ISHOKA <Icon name="out" /></a></section>
   <script>
     document.querySelector('[data-scroll-news]')?.addEventListener('click', () => { document.querySelector('.foot-news')?.scrollIntoView({ behavior: 'smooth' }); setTimeout(() => document.querySelector('.sub input')?.focus(), 700); });
   </script>
