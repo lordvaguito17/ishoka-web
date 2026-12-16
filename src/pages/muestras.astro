@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { img } from '../data/content.js';
 import { categories } from '../data/content.js';
-import { muestras, MAX_MUESTRAS } from '../data/muestras.js';
+import { muestras, MAX_MUESTRAS, PRECIO_KIT } from '../data/muestras.js';
 import { SITE } from '../data/site.js';
 const turnstile = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
 const cats = categories.filter((c) => muestras.some((m) => m.categoria === c.slug))
@@ -13,12 +13,12 @@ const cats = categories.filter((c) => muestras.some((m) => m.categoria === c.slu
 const slots = Array.from({ length: MAX_MUESTRAS }, (_, i) => i);
 const PERFILES = ['Arquitecto o interiorista', 'Constructora o desarrolladora', 'Contratista o instalador', 'Dueño de casa o local', 'Distribuidor'];
 ---
-<Base title="Kit de muestras: elige 5 acabados | ISHOKA" description="Elige 5 muestras de piedra flexible, panel WPC, PU, aluminio, acrílico y más, y recíbelas en tu obra o despacho. Envío desde Monterrey a todo México." jsonld={{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Kit de muestras ISHOKA' }}>
+<Base title="Kit de muestras: elige 5 acabados | ISHOKA" description={`Elige 5 muestras de piedra flexible, panel WPC, PU, aluminio, acrílico y más por $${PRECIO_KIT} con envío incluido a todo México, y te lo descontamos en tu primera compra.`} jsonld={{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Kit de muestras ISHOKA' }}>
   <section class="page-hero kit-hero">
     <div>
       <p class="num kit-step">KIT DE MUESTRAS · {MAX_MUESTRAS} PIEZAS DE 10 × 5 CM</p>
       <h1>Elige {MAX_MUESTRAS} muestras</h1>
-      <p class="kit-lead">Toca los acabados que quieres ver y tocar en persona. Te confirmamos el envío por WhatsApp antes de mandarlas.</p>
+      <p class="kit-lead">Toca los acabados que quieres ver y tocar en persona. <span class="num">${PRECIO_KIT} MXN</span> con envío incluido a todo México, y te los descontamos completos en tu primera compra.</p>
     </div>
   </section>
 
@@ -45,7 +45,8 @@ const PERFILES = ['Arquitecto o interiorista', 'Constructora o desarrolladora', 
       <p class="kit-note">Elegiste <span class="num" data-count>0</span> de {MAX_MUESTRAS}. Puedes quitar una muestra tocándola otra vez.</p>
       <ul class="kit-facts">
         <li>Una pieza de <span class="num">10 × 5 cm</span> por modelo y color, para ver textura, color y acabado real.</li>
-        <li>El kit tiene un costo que te descontamos completo en tu primera compra. Te lo confirmamos por WhatsApp junto con el envío, que se cotiza según tu ciudad.</li>
+        <li>Kit de <span class="num">${PRECIO_KIT} MXN</span> IVA incluido, con envío a todo México. Te lo descontamos completo en tu primera compra.</li>
+        <li>Te escribimos por WhatsApp para confirmar tu dirección y mandarte el link de pago.</li>
         <li>¿Arquitecto o interiorista? Dinos tu despacho: tienes muestras sin costo en nuestro programa.</li>
       </ul>
     </div>
@@ -69,7 +70,7 @@ const PERFILES = ['Arquitecto o interiorista', 'Constructora o desarrolladora', 
       <label class="consent"><input type="checkbox" name="acepta_whatsapp" /> <span>Acepto recibir seguimiento y promociones por WhatsApp.</span></label>
       {turnstile && <div class="cf-turnstile" data-sitekey={turnstile} data-language="es" data-size="flexible"></div>}
       <p class="form-msg" data-msg role="status" aria-live="polite"></p>
-      <button type="submit" class="pill act kit-send">Pedir mi kit <Icon name="right" /></button>
+      <button type="submit" class="pill act kit-send">Pedir mi kit · <span class="num">${PRECIO_KIT}</span> <Icon name="right" /></button>
     </form>
   </section>
 
@@ -80,7 +81,7 @@ const PERFILES = ['Arquitecto o interiorista', 'Constructora o desarrolladora', 
   </div>
 
   {turnstile && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
-  <script is:inline define:vars={{ waBase: SITE.whatsapp, catalogo: Object.fromEntries(muestras.map((m) => [m.id, [m.modelo, m.color, m.codigo, m.foto]])), MAX: MAX_MUESTRAS }}>
+  <script is:inline define:vars={{ waBase: SITE.whatsapp, PRECIO: PRECIO_KIT, catalogo: Object.fromEntries(muestras.map((m) => [m.id, [m.modelo, m.color, m.codigo, m.foto]])), MAX: MAX_MUESTRAS }}>
     // Selección (se guarda en el navegador para no perderla), filtros, bandeja y envío del formulario.
     const KEY = 'ishoka-muestras';
     const leer = () => { try { return (JSON.parse(localStorage.getItem(KEY)) || []).filter((id) => catalogo[id]).slice(0, MAX); } catch { return []; } };
@@ -141,10 +142,10 @@ const PERFILES = ['Arquitecto o interiorista', 'Constructora o desarrolladora', 
         const r = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
         if (!r.ok) throw new Error(String(r.status));
         sel = []; pintar(); form.reset();
-        msg.textContent = '¡Listo! Recibimos tu kit. Te escribimos por WhatsApp para confirmar el envío.';
+        msg.textContent = '¡Listo! Recibimos tu kit. Te escribimos por WhatsApp para confirmar tu dirección y mandarte el link de pago.';
       } catch (err) {
         const lista = sel.map((id, i) => `${i + 1}. ${nombre(id)}`).join('\n');
-        const t = `Hola, soy ${body.nombre}. Quiero un kit de muestras:\n${lista}\nEnvío a ${body.ciudad}, C.P. ${body.cp}.${body.mensaje ? '\nProyecto: ' + body.mensaje : ''}`;
+        const t = `Hola, soy ${body.nombre}. Quiero un kit de muestras ($${PRECIO}):\n${lista}\nEnvío a ${body.ciudad}, C.P. ${body.cp}.${body.mensaje ? '\nProyecto: ' + body.mensaje : ''}`;
         const ref = window.Origen && window.Origen.etiqueta ? `\n\n(Ref: ${window.Origen.etiqueta()})` : '';
         msg.textContent = 'No pudimos enviar el formulario. Te abrimos WhatsApp con tu kit.';
         location.href = `${waBase}?text=${encodeURIComponent(t + ref)}`;

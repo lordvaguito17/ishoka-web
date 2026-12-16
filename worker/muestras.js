@@ -3,7 +3,7 @@
 // (Empresa = ISHOKA, pipeline Proyectos, Fuente y UTM) y avisa al vendedor. Secretos del Worker (nunca en el código):
 //   TURNSTILE_SECRET, N8N_WEBHOOK_URL, N8N_WEBHOOK_TOKEN
 // Si falta alguno o n8n no responde, la página abre WhatsApp con la lista de muestras (no se pierde el prospecto).
-import { porId, nombreMuestra, MAX_MUESTRAS } from '../src/data/muestras.js';
+import { porId, nombreMuestra, MAX_MUESTRAS, PRECIO_KIT } from '../src/data/muestras.js';
 
 const EMPRESA = 'ISHOKA';
 const PERFILES = ['Arquitecto o interiorista', 'Constructora o desarrolladora', 'Contratista o instalador', 'Dueño de casa o local', 'Distribuidor'];
@@ -67,9 +67,10 @@ export async function muestras(request, env) {
     nombre, telefono, correo,
     empresa_cliente: limpio(b.empresa_cliente, 120),
     perfil,
-    mensaje: `Kit de muestras (${elegidas.length}): ${elegidas.map(nombreMuestra).join('; ')}. Envío a ${ciudad}, C.P. ${cp}.${proyecto ? ' Proyecto: ' + proyecto : ''}`,
+    mensaje: `Kit de muestras $${PRECIO_KIT} (${elegidas.length}): ${elegidas.map(nombreMuestra).join('; ')}. Envío a ${ciudad}, C.P. ${cp}.${proyecto ? ' Proyecto: ' + proyecto : ''}`,
     producto: elegidas.map((m) => m.codigo || m.modelo).join(', '),
     muestras: elegidas.map((m) => ({ variante_shopify: m.id, modelo: m.modelo, color: m.color, codigo: m.codigo, material: m.material, url: `https://ishoka.mx/store/${m.slug}` })),
+    precio_kit: { monto: PRECIO_KIT, moneda: 'MXN', iva_incluido: true, envio_incluido: true, reembolsable_en_primera_compra: true },
     envio: { ciudad, cp },
     proyecto,
     fuente: origenDe(b.origen),

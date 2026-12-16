@@ -4,6 +4,8 @@ import products from './products.json';
 import categories from './categories.json';
 
 export const MAX_MUESTRAS = 5;
+// Precio del kit al público (Diego, 16-dic-2026): MXN con IVA, envío incluido a todo México, se descuenta completo en la primera compra.
+export const PRECIO_KIT = 499;
 
 const sinColor = (t) => !t || /default title/i.test(t);
 const label = (slug) => categories.find((c) => c.slug === slug)?.label || '';
