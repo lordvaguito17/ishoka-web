@@ -28,7 +28,16 @@ document.addEventListener('click', (e) => {
   const pick = e.target.closest('[data-pick]');
   if (pick) {
     pick.parentElement.querySelectorAll('[data-pick]').forEach((b) => { b.classList.toggle('dark', b === pick); b.setAttribute('aria-checked', b === pick); });
-    document.querySelectorAll('[data-add-to-cart],[data-buy-now]').forEach((b) => (b.dataset.variant = pick.dataset.pick));
+    document.querySelectorAll('[data-add-to-cart],[data-buy-now],[data-muestra-add]').forEach((b) => (b.dataset.variant = pick.dataset.pick));
+  }
+  // Kit de muestras: agrega el color elegido (máximo 5) y lleva a /muestras
+  const sample = e.target.closest('[data-muestra-add]');
+  if (sample) {
+    try {
+      const k = 'ishoka-muestras', sel = JSON.parse(localStorage.getItem(k)) || [];
+      if (!sel.includes(sample.dataset.variant) && sel.length < 5) sel.push(sample.dataset.variant);
+      localStorage.setItem(k, JSON.stringify(sel));
+    } catch {}
   }
 });
 document.addEventListener('keydown', (e) => e.key === 'Escape' && drawers().forEach(close));
