@@ -9,5 +9,5 @@ const m2 = box && p.price > 5000 ? p.price / (Number(box[1]) * 0.72) : p.price;
 ---
 <a class="cell pcard" href={`/store/${p.slug}`}>
   <div class="pimg"><img src={img(p.images[0], 800)} srcset={srcset(p.images[0])} sizes="(max-width: 810px) 50vw, 33vw" alt={`${p.name}, ${(CATEGORY_KW[p.category] || catLabel(p.category)).toLowerCase()} ISHOKA`} loading={eager ? 'eager' : 'lazy'} decoding="async" width="800" height="800" /></div>
-  <div class="pmeta"><div><span>{p.name}</span><span>{p.price > 0 ? money(m2) + (box ? ' /m²' : '') : 'Cotizar'}</span></div><span class="tag">New</span></div>
+  <div class="pmeta"><div><span>{p.name}</span><span class="num">{p.price > 0 ? money(m2) + (box ? ' /m²' : '') : 'Cotizar'}</span></div><span class="tag">New</span></div>
 </a>

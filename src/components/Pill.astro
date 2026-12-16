@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-const { href, icon = 'right', dark = false, ...rest } = Astro.props;
+const { href, icon = 'right', dark = false, act = false, ...rest } = Astro.props;
 const Tag = href ? 'a' : 'button';
 ---
-<Tag class:list={['pill', { dark }]} href={href} {...rest}><slot />{icon && <Icon name={icon} />}</Tag>
+<Tag class:list={['pill', { dark, act }]} href={href} {...rest}><slot />{icon && <Icon name={icon} />}</Tag>
