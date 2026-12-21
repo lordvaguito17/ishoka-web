@@ -11,6 +11,7 @@ export const wa = (text) => `${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 export const NAV = [
   { href: '/store/all', label: 'Materiales' },
   { href: '/muestras', label: 'Kit de muestras' },
+  { href: '/agenda', label: 'Agenda tu cita' },
   { href: '/about', label: 'Nosotros' },
   { href: '/news', label: 'Guías & Diseño' },
   { href: '/contact', label: 'Contacto' },
