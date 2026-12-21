@@ -101,8 +101,8 @@ export const ARTICLES = {
     ],
   },
   'muros-decorativos-materiales': {
-    title: 'Muros decorativos: 8 materiales para transformar una pared',
-    description: 'Ideas de muros decorativos y recubrimientos para pared: piedra flexible, lambrín WPC, panel tipo mármol, paneles 3D, acero, acrílico, concreto translúcido y celosías.',
+    title: 'Muros decorativos: 8 materiales para paredes',
+    description: 'Ideas de muros decorativos para sala, recámara o local: compara 8 materiales para decorar paredes, de piedra flexible y lambrín WPC a paneles 3D y acero.',
     related: ['piedra-flexible', 'flexible', 'charcoal', 'pu'],
     body: [
       ['p', 'Un muro decorativo es la forma más rápida de cambiar el carácter de un espacio: una sola pared con textura, relieve o brillo se vuelve el punto focal de una sala, una recepción o un local. Estos son los recubrimientos para pared que más usamos en proyectos en Monterrey y en todo México, con lo que aporta cada uno y dónde conviene usarlo.'],
