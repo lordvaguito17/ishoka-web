@@ -6,7 +6,7 @@ const iso = (d) => { const t = new Date(d); return isNaN(t) ? undefined : t.toIS
 ---
 <div class="ngrid">{list.map((n) => (
   <a class="cell ncard" href={`/news/${n.slug}`}>
-    <div class="nimg"><img src={img(n.cover, 800)} srcset={srcset(n.cover)} sizes="(max-width: 810px) 50vw, 33vw" alt="" loading="lazy" decoding="async" /></div>
+    <div class="nimg"><img src={img(n.cover, 800)} srcset={srcset(n.cover)} sizes="(max-width: 810px) 50vw, 33vw" alt={n.title} loading="lazy" decoding="async" /></div>
     <div class="nmeta"><span>{n.title}</span><time datetime={iso(n.date)}>{short(n.date)}</time></div>
   </a>))}
 </div>
