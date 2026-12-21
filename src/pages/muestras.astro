@@ -13,7 +13,7 @@ const cats = categories.filter((c) => muestras.some((m) => m.categoria === c.slu
 const slots = Array.from({ length: MAX_MUESTRAS }, (_, i) => i);
 const PERFILES = ['Arquitecto o interiorista', 'Constructora o desarrolladora', 'Contratista o instalador', 'Dueño de casa o local', 'Distribuidor'];
 ---
-<Base title="Kit de muestras: elige 5 acabados | ISHOKA" description={`Elige 5 muestras de piedra flexible, panel WPC, PU, aluminio, acrílico y más por $${PRECIO_KIT} con envío incluido a todo México, y te lo descontamos en tu primera compra.`} jsonld={{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Kit de muestras ISHOKA' }}>
+<Base title="Kit de muestras: elige 5 acabados | ISHOKA" description={`Elige 5 muestras de piedra flexible, panel WPC, PU, aluminio, acrílico y más por $${PRECIO_KIT} con envío incluido y te lo descontamos en tu primera compra.`} jsonld={{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Kit de muestras ISHOKA' }}>
   <section class="page-hero kit-hero">
     <div>
       <p class="num kit-step">KIT DE MUESTRAS · {MAX_MUESTRAS} PIEZAS DE 10 × 5 CM</p>
@@ -31,7 +31,7 @@ const PERFILES = ['Arquitecto o interiorista', 'Constructora o desarrolladora', 
     {muestras.map((m) => (
       <li data-cat={m.categoria}>
         <button type="button" class="kit-tile" data-muestra={m.id} aria-pressed="false" aria-label={`${m.modelo}${m.color ? ', ' + m.color : ''}`}>
-          <span class="kit-img"><img src={img(m.foto, 400)} alt="" loading="lazy" decoding="async" width="400" height="400" /><span class="kit-n num" data-n></span></span>
+          <span class="kit-img"><img src={img(m.foto, 400)} alt={`Muestra ${m.modelo}${m.color ? " " + m.color : ""}`} loading="lazy" decoding="async" width="400" height="400" /><span class="kit-n num" data-n></span></span>
           <span class="kit-meta"><span>{m.modelo}</span><span class="num">{[m.color, m.codigo].filter(Boolean).join(' · ') || m.material}</span></span>
         </button>
       </li>

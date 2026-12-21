@@ -1,5 +1,31 @@
 // Artículos de Guías & Diseño (reemplazan el texto de relleno de Framer). Cada bloque: ['h', texto] o ['p', texto].
 export const ARTICLES = {
+  'lambrin-wpc-vs-madera': {
+    title: 'Lambrín WPC vs. lambrín de madera: cuál elegir',
+    description: 'Diferencias entre lambrín WPC y lambrín de madera: humedad, mantenimiento, instalación, apariencia y dónde conviene cada uno en muros y plafones.',
+    related: ['flexible', 'charcoal'],
+    body: [
+      ['p', 'El lambrín es una de las formas más buscadas de vestir un muro o un plafón: líneas continuas que dan ritmo, sombra y calidez. Hoy hay dos caminos principales, la madera natural de siempre y el lambrín WPC, un compuesto de fibra de madera y polímero. Esta guía resume en qué se diferencian para que elijas según tu espacio.'],
+      ['h', '¿Qué es cada uno?'],
+      ['p', 'El lambrín de madera son tablas o duelas de madera maciza o de tablero (MDF o triplay con chapa) que se clavan o atornillan a un bastidor. El lambrín WPC son tablillas de compuesto de madera, PVC y aditivos con una película decorativa; se unen con machihembrado o clip oculto y no requieren pintura ni sellado.'],
+      ['h', 'Humedad'],
+      ['p', 'Es la diferencia más importante. La madera absorbe humedad: con el tiempo puede hincharse, abrirse en las juntas o mancharse, sobre todo en baños, cocinas o muros con filtraciones. El WPC resiste la humedad y el vapor y no se hincha como la madera, por eso funciona mejor en zonas húmedas de interior. Ninguno de los dos es para inmersión ni para contacto constante con agua.'],
+      ['h', 'Mantenimiento'],
+      ['p', 'La madera necesita barniz, sellador o aceite al instalarla y cada cierto tiempo, y puede requerir tratamiento contra plagas. El WPC no se barniza ni se pinta: basta con limpiarlo con un paño húmedo y jabón neutro.'],
+      ['h', 'Instalación'],
+      ['p', 'El lambrín de madera suele requerir carpintero, cortes de precisión, acabado en obra y tiempo de secado del barniz. El WPC llega con su acabado de fábrica y se coloca con clips o adhesivo sobre muro, tablaroca o bastidor, lo que acorta la obra y reduce el polvo y el olor.'],
+      ['h', 'Apariencia'],
+      ['p', 'La madera natural tiene veta y variaciones únicas en cada pieza, y envejece cambiando de tono. El WPC ofrece un acabado uniforme y repetible, útil cuando quieres líneas limpias en un muro grande o en varias habitaciones con el mismo tono. En ISHOKA el lambrín WPC viene en acabado oscuro con líneas continuas (modelos Midnight Linear y Midnight Linear Narrow).'],
+      ['h', 'Interior o exterior'],
+      ['p', 'Nuestro lambrín WPC es para interior, en muros y plafones: el sol directo y constante puede decolorar la película decorativa. Para exterior, la madera también necesita protección UV y mantenimiento frecuente, así que conviene revisar cada caso antes de elegir.'],
+      ['h', 'Fuego'],
+      ['p', 'Según el fabricante, el lambrín WPC que manejamos tiene clasificación B1 (difícilmente inflamable). Es un valor de referencia que estamos confirmando con la ficha del fabricante; si tu proyecto exige una norma específica, pídenos la documentación antes de comprar.'],
+      ['h', '¿Cuál conviene?'],
+      ['p', 'Elige madera natural si buscas la veta auténtica y aceptas su mantenimiento. Elige lambrín WPC si el espacio tiene humedad, si quieres instalar rápido y sin barnizar, o si necesitas un acabado parejo en muchos metros. Para cabeceras, muros de TV, recepciones, plafones y locales comerciales, el WPC suele ser la opción más práctica.'],
+      ['h', 'Ver el lambrín en persona'],
+      ['p', 'Puedes ver el lambrín WPC en nuestro showroom en Monterrey o pedir el kit de 5 muestras desde ishoka.mx/muestras. Si ya tienes medidas, mándalas por WhatsApp y te cotizamos por m².'],
+    ],
+  },
   'case-study-soft-stone': {
     title: 'Estudio de material: travertino en piedra flexible',
     description: 'Cómo lograr el look del travertino con piedra flexible: tonos, dónde usarlo, ventajas frente a la piedra natural e instalación.',

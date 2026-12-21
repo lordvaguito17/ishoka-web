@@ -2,8 +2,8 @@
 // Palabras clave tomadas del estudio de mercado (Semrush, México, nov-2026).
 export const CATEGORY_SEO = {
   all: {
-    title: 'Recubrimientos para pared: piedra flexible, lambrín y paneles | ISHOKA',
-    description: 'Recubrimientos y paneles decorativos para pared: piedra flexible, lambrín WPC, panel tipo mármol, paneles 3D, acero, acrílicos y celosías. Envío desde Monterrey.',
+    title: 'Recubrimientos para pared: piedra flexible y paneles | ISHOKA',
+    description: 'Recubrimientos para pared: piedra flexible, lambrín WPC, panel tipo mármol, paneles 3D, acero, acrílicos y celosías. Envío desde Monterrey.',
     h1: 'Materiales arquitectónicos',
     intro: [
       'Superficies para muros, fachadas, plafones y mobiliario que se instalan rápido y pesan una fracción de la piedra, el mármol o el metal que imitan. Todos los precios están por m² y puedes comprar en línea o pedir una cotización por proyecto.',
@@ -11,7 +11,7 @@ export const CATEGORY_SEO = {
   },
   'piedra-flexible': {
     title: 'Piedra flexible para interior y exterior | Monterrey | ISHOKA',
-    description: 'Piedra flexible (MCM) tipo travertino, granito, pizarra, cuarcita y concreto. Ligera, se dobla y se instala sin obra pesada. Precio por m² y envío a todo México.',
+    description: 'Piedra flexible (MCM) tipo travertino, granito, pizarra y concreto. Ligera, se dobla y se instala sin obra pesada. Precio por m² y envío a todo México.',
     h1: 'Piedra flexible',
     intro: [
       'La piedra flexible es una lámina delgada de material mineral modificado (MCM, también llamada soft stone) que reproduce la textura y el color de la piedra natural: travertino, granito, pizarra, cuarcita, concreto aparente o madera. Pesa mucho menos que una placa de piedra, se puede curvar sobre columnas y superficies redondeadas, y se instala directamente sobre el muro con adhesivo.',
@@ -40,7 +40,7 @@ export const CATEGORY_SEO = {
   },
   pu: {
     title: 'Paneles 3D para pared de PU | Relieve decorativo | ISHOKA',
-    description: 'Paneles de poliuretano (PU) con relieve 3D para muros de acento: patrones geométricos, circulares y piramidales. Ligeros y fáciles de instalar. Envío desde Monterrey.',
+    description: 'Paneles 3D de poliuretano (PU) para muros de acento: patrones geométricos, circulares y piramidales. Ligeros y fáciles de instalar. Envío desde Monterrey.',
     h1: 'Paneles 3D para pared (PU)',
     intro: [
       'Los paneles de PU (poliuretano) son piezas ligeras con relieve tridimensional que crean juegos de luz y sombra sobre el muro. Pesan muy poco, se cortan con serrucho o cúter y se pegan directamente, por lo que son la manera más sencilla de darle volumen y textura a un muro sin obra.',
@@ -63,7 +63,7 @@ export const CATEGORY_SEO = {
   },
   inoxidable: {
     title: 'Acero inoxidable decorativo efecto agua | Láminas | ISHOKA',
-    description: 'Láminas de acero inoxidable decorativo con efecto agua y acabado espejo ondulado, 122 × 245 cm. Para plafones, muros y barras. Envío desde Monterrey a todo México.',
+    description: 'Acero inoxidable decorativo con efecto agua y acabado espejo ondulado, 122 × 245 cm. Para plafones, muros y barras. Envío desde Monterrey a todo México.',
     h1: 'Acero inoxidable',
     intro: [
       'Láminas de acero inoxidable con relieve ondulado y acabado brillante que reflejan la luz como el agua en movimiento. Cada pieza mide 122 × 245 cm (3 m²) y se usa en plafones, muros de acento, barras, recepciones y fachadas de locales que buscan impacto.',
@@ -76,7 +76,7 @@ export const CATEGORY_SEO = {
   },
   acrilicos: {
     title: 'Paneles acrílicos decorativos translúcidos | ISHOKA',
-    description: 'Paneles acrílicos translúcidos con estriado, perforado y entramados que filtran la luz. Para divisiones, retroiluminados y muros de acento. Envío desde Monterrey.',
+    description: 'Paneles acrílicos translúcidos estriados, perforados y entramados que filtran la luz. Para divisiones, retroiluminados y muros de acento.',
     h1: 'Acrílicos',
     intro: [
       'Paneles acrílicos translúcidos de 122 × 244 cm con estriados, perforados y entramados que filtran la luz y dan profundidad. Se usan en divisiones, puertas de mueble, muros retroiluminados, recepciones y aparadores comerciales.',
@@ -87,7 +87,7 @@ export const CATEGORY_SEO = {
   },
   optico: {
     title: 'Concreto translúcido con fibra óptica | ISHOKA Monterrey',
-    description: 'Concreto translúcido (concreto óptico con fibra óptica) que deja pasar la luz. Piezas de 60 × 120 cm para muros y elementos de diseño. Envío desde Monterrey a todo México.',
+    description: 'Concreto translúcido con fibra óptica que deja pasar la luz. Piezas de 60 × 120 cm para muros y elementos de diseño. Envío desde Monterrey a todo México.',
     h1: 'Concreto translúcido (óptico)',
     intro: [
       'El concreto óptico combina cemento con fibras que conducen la luz, de modo que la pieza se ilumina cuando hay luz detrás. Es una superficie poco común en México, pensada para muros de acento, recepciones y proyectos que buscan un efecto sorprendente con la solidez del concreto.',
@@ -102,8 +102,8 @@ export const CATEGORY_SEO = {
     ],
   },
   flexible: {
-    title: 'Lambrín WPC decorativo para pared en Monterrey | ISHOKA',
-    description: 'Lambrín WPC ranurado para muros y plafones: líneas horizontales y verticales, acabado oscuro, resiste humedad y no se pinta. Cotiza en Monterrey, envío a todo México.',
+    title: 'Lambrín WPC ranurado para muros y plafones | ISHOKA',
+    description: 'Lambrín WPC ranurado para muros y plafones: líneas continuas, acabado oscuro, resiste humedad y no se pinta. Cotiza en Monterrey, envío a todo México.',
     h1: 'Lambrín WPC',
     intro: [
       'El lambrín WPC (wood plastic composite) es un panel ranurado de fibra de madera y polímero que forma muros de líneas continuas, con la calidez de la madera pero sin sus problemas: no se hincha con la humedad, no lo atacan plagas y no necesita barniz ni mantenimiento.',
@@ -157,11 +157,30 @@ export const LOCAL = [
     slug: 'paneles-decorativos-monterrey',
     cats: ['charcoal', 'flexible', 'pu', 'aluminio', 'acrilicos'],
     title: 'Paneles decorativos para pared en Monterrey | ISHOKA',
-    description: 'Paneles decorativos para pared en Monterrey: panel WPC tipo mármol, paneles PU 3D, aluminio con relieve y acrílicos. Showroom e inventario local en Nuevo León.',
+    description: 'Paneles decorativos para pared en Monterrey: panel WPC tipo mármol, paneles PU 3D, aluminio con relieve y acrílicos. Visita nuestro showroom en Nuevo León.',
     h1: 'Paneles decorativos en Monterrey',
     intro: [
       'Paneles decorativos para muros interiores y exteriores con inventario en Monterrey: panel WPC tipo mármol y metal, paneles PU con relieve 3D, láminas de aluminio y acrílicos translúcidos. Todos se instalan sin obra pesada y cambian un espacio en uno o dos días.',
       'Visita el showroom para ver los acabados en persona o pide tu cotización por proyecto con entrega en toda el área metropolitana de Monterrey.',
+    ],
+  },
+  {
+    slug: 'lambrin-monterrey',
+    cats: ['flexible', 'charcoal'],
+    quote: true,
+    title: 'Lambrín en Monterrey: lambrín WPC para muros y plafones | ISHOKA',
+    description: 'Lambrín WPC en Monterrey para muros, cabeceras y plafones. No se hincha con la humedad ni necesita barniz. Visita el showroom o cotiza por WhatsApp.',
+    h1: 'Lambrín en Monterrey',
+    intro: [
+      'En ISHOKA vendemos lambrín WPC en Monterrey: tablillas ranuradas de fibra de madera y PVC que forman muros de líneas continuas, con la calidez de la madera pero sin barniz ni mantenimiento. Lo usan arquitectos, interioristas e instaladores de Nuevo León en cabeceras, muros de TV, recepciones, plafones, frentes de barra, locales y oficinas.',
+      'Tenemos dos modelos de lambrín, Midnight Linear y Midnight Linear Narrow, y paneles WPC de gran formato tipo mármol para combinar en el mismo proyecto. Ven a verlos al showroom o pide tu kit de 5 muestras; cotizamos por m² y por proyecto.',
+    ],
+    faq: [
+      ['¿Qué es el lambrín WPC?', 'Es una tablilla ranurada de compuesto de madera y polímero (WPC) con película decorativa. Se ve como lambrín de madera, pero resiste la humedad y no necesita pintura ni sellado.'],
+      ['¿Cómo se instala el lambrín WPC?', 'Con clips ocultos o adhesivo sobre muro, tablaroca o bastidor. Se coloca en vertical para dar altura o en horizontal para alargar el espacio.'],
+      ['¿Sirve para exterior?', 'Nuestro lambrín WPC es para interior, en muros y plafones. El sol directo y constante puede decolorar la película decorativa.'],
+      ['¿Dónde puedo ver el lambrín en Monterrey?', 'En el showroom de ISHOKA en Monterrey, Nuevo León. Escríbenos por WhatsApp y te compartimos la ubicación y el horario, o pide el kit de muestras en ishoka.mx/muestras.'],
+      ['¿Cuánto cuesta el lambrín WPC?', 'Se cotiza por m² según el modelo y la cantidad. Mándanos las medidas de tu muro por WhatsApp y te enviamos la cotización.'],
     ],
   },
 ];
