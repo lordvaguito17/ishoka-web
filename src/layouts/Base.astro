@@ -5,7 +5,8 @@ import Logo from '../components/Logo.astro';
 import LogoSprite from '../components/LogoSprite.astro';
 import '../styles/global.css';
 const { title, description, image = '/og-ishoka.webp', noindex = false, jsonld } = Astro.props;
-const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const canonical = new URL(path === '/index' ? '/' : path.replace(/\/index$/, ''), Astro.site);
 const org = {
   '@context': 'https://schema.org', '@type': 'Store', name: 'ISHOKA', url: Astro.site?.toString(),
   email: SITE.email, telephone: SITE.phone, sameAs: [SITE.instagram], logo: new URL('/logo/ishoka-logo-512.png', Astro.site).toString(), image: new URL('/logo/ishoka-logo-512.png', Astro.site).toString(),

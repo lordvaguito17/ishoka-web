@@ -145,8 +145,8 @@ export const LOCAL = [
   {
     slug: 'piedra-flexible-monterrey',
     cats: ['piedra-flexible'],
-    title: 'Piedra flexible en Monterrey | Showroom y entrega local | ISHOKA',
-    description: 'Compra piedra flexible en Monterrey: más de 30 modelos tipo travertino, granito, pizarra y concreto con inventario local. Visita el showroom o pide entrega en Nuevo León.',
+    title: 'Piedra flexible en Monterrey: +30 modelos por m² | ISHOKA',
+    description: 'Piedra flexible en Monterrey tipo travertino, granito, cuarcita y concreto. Más de 30 modelos con precio por m² para interior y exterior. Cotiza por WhatsApp.',
     h1: 'Piedra flexible en Monterrey',
     intro: [
       'ISHOKA tiene inventario de piedra flexible en Monterrey, con más de 30 modelos tipo travertino, granito, cuarcita, pizarra, concreto aparente y madera. Puedes ver y tocar las muestras en nuestro showroom y pedir entrega en San Pedro, San Nicolás, Guadalupe, Apodaca, Santa Catarina y el resto del área metropolitana.',
