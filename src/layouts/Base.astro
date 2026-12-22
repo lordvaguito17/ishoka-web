@@ -42,6 +42,8 @@ const org = {
   <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }], prerender: [{ where: { href_matches: '/*' }, eagerness: 'conservative' }] })} />
   <script type="application/ld+json" set:html={JSON.stringify(org)} />
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  <!-- Origen de cada visita (UTM / sitio de procedencia) para WhatsApp y formularios: CENTRAL-web-origen -->
+  <script is:inline src="/assets/origen.js" data-empresa="ISHOKA" defer></script>
 </head>
 <body>
   <LogoSprite />
@@ -104,6 +106,7 @@ const org = {
   <div class="cursor" data-cursor aria-hidden="true"><div class="pill"><span>Ver</span><Icon name="right" /></div></div>
 
   <script>
+    import '../scripts/medir.js';
     import '../scripts/cart.js';
     import '../scripts/ui.js';
     import '../scripts/buscar.js';

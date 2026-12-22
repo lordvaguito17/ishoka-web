@@ -141,6 +141,7 @@ const PERFILES = ['Arquitecto o interiorista', 'Constructora o desarrolladora', 
       try {
         const r = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
         if (!r.ok) throw new Error(String(r.status));
+        window.medir?.('solicitud_muestras', { via: 'formulario', piezas: sel.length });
         sel = []; pintar(); form.reset();
         msg.textContent = '¡Listo! Recibimos tu kit. Te escribimos por WhatsApp para confirmar tu dirección y mandarte el link de pago.';
       } catch (err) {
@@ -148,6 +149,7 @@ const PERFILES = ['Arquitecto o interiorista', 'Constructora o desarrolladora', 
         const t = `Hola, soy ${body.nombre}. Quiero un kit de muestras ($${PRECIO}):\n${lista}\nEnvío a ${body.ciudad}, C.P. ${body.cp}.${body.mensaje ? '\nProyecto: ' + body.mensaje : ''}`;
         const ref = window.Origen && window.Origen.etiqueta ? `\n\n(Ref: ${window.Origen.etiqueta()})` : '';
         msg.textContent = 'No pudimos enviar el formulario. Te abrimos WhatsApp con tu kit.';
+        window.medir?.('solicitud_muestras', { via: 'whatsapp', piezas: sel.length });
         location.href = `${waBase}?text=${encodeURIComponent(t + ref)}`;
       } finally {
         btn.disabled = false;

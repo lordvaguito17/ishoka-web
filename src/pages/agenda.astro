@@ -141,6 +141,7 @@ const cats = categories.filter((c) => muestras.some((m) => m.categoria === c.slu
       try {
         const r = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
         if (!r.ok) throw new Error(String(r.status));
+        window.medir?.('solicitud_cita', { via: 'formulario', tipo: body.tipo });
         form.reset(); form.elements.tipo.value = body.tipo; sel = []; pintarTipo(); pintarMuestras();
         msg.textContent = '¡Listo! Recibimos tu solicitud. Te confirmamos la hora por WhatsApp.';
       } catch (err) {
@@ -151,6 +152,7 @@ const cats = categories.filter((c) => muestras.some((m) => m.categoria === c.slu
           `Perfil: ${body.perfil}${body.empresa_cliente ? ', ' + body.empresa_cliente : ''}`,
           body.mensaje && `Proyecto: ${body.mensaje}`,
           window.Origen && window.Origen.etiqueta && `\n(Ref: ${window.Origen.etiqueta()})`].filter(Boolean).join('\n');
+        window.medir?.('solicitud_cita', { via: 'whatsapp', tipo: body.tipo });
         msg.textContent = 'Te abrimos WhatsApp con tu solicitud. Solo falta que la envíes.';
         location.href = `${waBase}?text=${encodeURIComponent(t)}`;
       } finally {

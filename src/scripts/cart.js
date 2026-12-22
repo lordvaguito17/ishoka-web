@@ -1,5 +1,6 @@
 // Carrito con Shopify Storefront API (sin dependencias).
 import { wa } from '../data/site.js';
+import { medir } from './medir.js';
 const DOMAIN = import.meta.env.PUBLIC_SHOPIFY_DOMAIN;
 const TOKEN = import.meta.env.PUBLIC_SHOPIFY_STOREFRONT_TOKEN;
 const VERSION = import.meta.env.PUBLIC_SHOPIFY_API_VERSION || '2026-07';
@@ -64,8 +65,12 @@ async function update(lineId, quantity) {
   return d.cartLinesUpdate.cart;
 }
 const ic = (d) => `<svg class="ico" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><circle cx="8" cy="8" r="7.25"/><path d="${d}"/></svg>`;
+// Lo que se manda a la medición: el producto de la ficha abierta, o todo el carrito
+const compra = (q) => { const p = JSON.parse($('[data-producto]').dataset.producto); return { currency: 'MXN', value: p.price * q, items: [{ ...p, quantity: q }] }; };
+let enCarrito = {};
 function render(cart) {
   const lines = cart?.lines?.nodes || [];
+  enCarrito = { currency: 'MXN', value: Number(cart?.cost?.subtotalAmount?.amount || 0), items: lines.map((l) => ({ item_id: l.merchandise.product.handle, item_name: l.merchandise.product.title, price: l.cost.totalAmount.amount / l.quantity, quantity: l.quantity })) };
   document.querySelectorAll('[data-cart-count]').forEach((e) => (e.textContent = cart?.totalQuantity || 0));
   $('[data-cart-lines]').innerHTML = lines.map((l) => `
     <li><img src="${l.merchandise.image?.url ? l.merchandise.image.url + '&width=120' : ''}" alt="" />
@@ -86,6 +91,7 @@ document.addEventListener('click', async (e) => {
   try {
     if (t.matches('[data-cart-open]')) open();
     if (t.matches('[data-cart-checkout]') && t.classList.contains('disabled')) e.preventDefault();
+    else if (t.matches('[data-cart-checkout]')) medir('begin_checkout', enCarrito);
     if (t.matches('[data-remove]')) render(await remove(t.dataset.remove));
     if (t.matches('[data-line]')) { const q = Number(t.dataset.q); render(q < 1 ? await remove(t.dataset.line) : await update(t.dataset.line, q)); }
     if (t.matches('[data-buy-now]')) {
@@ -95,12 +101,13 @@ document.addEventListener('click', async (e) => {
       const d = await gql(`mutation($lines: [CartLineInput!]!, $codes: [String!]) { cartCreate(input: { lines: $lines, discountCodes: $codes }) { cart { checkoutUrl } userErrors { message } } }`, { lines: [{ merchandiseId: gid(t.dataset.variant), quantity: q }], codes: codes() }).catch((err) => { t.disabled = false; t.innerHTML = label; throw err; });
       const u = d.cartCreate.cart?.checkoutUrl;
       if (!u) throw new Error(d.cartCreate.userErrors?.map((x) => x.message).join('; ') || 'sin checkout');
+      medir('begin_checkout', compra(q));
       location.href = u; return;
     }
     if (t.matches('[data-add-to-cart]')) {
       const q = Number(document.querySelector('[data-qty]')?.value || 1);
       t.disabled = true; const label = t.innerHTML; t.textContent = 'Agregando…';
-      try { render(await add(t.dataset.variant, q)); open(); } finally { t.disabled = false; t.innerHTML = label; }
+      try { render(await add(t.dataset.variant, q)); medir('add_to_cart', compra(q)); open(); } finally { t.disabled = false; t.innerHTML = label; }
     }
   } catch (err) { console.error(err); alert('No se pudo actualizar el carrito. Intenta de nuevo.'); }
 });
@@ -110,11 +117,15 @@ document.querySelector('[data-newsletter]')?.addEventListener('submit', async (e
   const form = e.target, msg = document.querySelector('[data-newsletter-msg]'), btn = form.querySelector('button');
   const datos = Object.fromEntries(new FormData(form));
   btn.disabled = true;
+  // La página de origen lleva los UTM con los que llegó, aunque se haya suscrito en otra página
+  const pagina = new URL(location.href), u = window.Origen?.datos().ultimo || {};
+  ['utm_source', 'utm_medium', 'utm_campaign'].forEach((k) => u[k] && pagina.searchParams.set(k, u[k]));
   try {
-    const r = await fetch('/api/suscripcion', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...datos, pagina: location.href }) });
+    const r = await fetch('/api/suscripcion', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...datos, pagina: pagina.href }) });
     if (!r.ok) throw new Error(r.status);
     const { codigo } = await r.json();
     form.hidden = true;
+    medir('suscripcion');
     if (codigo) {
       const c = Object.assign(document.createElement('strong'), { className: 'codigo', textContent: codigo });
       msg.replaceChildren('¡Gracias! Tu código de 10% es ', c, '. Se aplica solo al pagar tu primera compra.');

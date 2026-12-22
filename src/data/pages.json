@@ -256,6 +256,22 @@
     "x": "Nuestro sitio utiliza cookies y tecnologías similares para mejorar tu experiencia de navegación, analizar el tráfico y personalizar el contenido. Puedes configurar tu navegador para rechazar cookies, aunque esto podría afectar ciertas funciones del sitio."
    },
    {
+    "t": "p",
+    "x": "Usamos Google Analytics para saber cuántas personas visitan el sitio, cómo llegaron y qué páginas y acciones les resultan útiles, y el píxel de Meta para medir nuestros anuncios y mostrarlos en Facebook e Instagram a quienes nos visitaron. Estas herramientas reciben datos de navegación, como dirección IP, tipo de dispositivo, páginas vistas y productos consultados. No les enviamos tu nombre, correo, teléfono ni el contenido de tus mensajes."
+   },
+   {
+    "t": "p",
+    "x": "También guardamos en tu navegador el medio por el que llegaste (por ejemplo, Instagram o Google) y lo agregamos a los formularios y a los mensajes de WhatsApp que nos envías desde el sitio."
+   },
+   {
+    "t": "p",
+    "x": "Puedes desactivar Google Analytics y el píxel de Meta en este navegador cuando quieras:"
+   },
+   {
+    "t": "medicion",
+    "x": ""
+   },
+   {
     "t": "h",
     "x": "05 — Seguridad de la información"
    },

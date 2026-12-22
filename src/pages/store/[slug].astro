@@ -73,7 +73,7 @@ const crumbs = cat === 'all' ? [['Materiales', '/store/all']] : [['Materiales', 
   <CategoryView current={cat} list={list} seo={CATEGORY_SEO[cat]} path={`/store/${cat}`} crumbs={crumbs} />
 ) : (
   <Base title={title} description={desc} image={cover} jsonld={jsonld}>
-    <section class="product">
+    <section class="product" data-producto={JSON.stringify({ item_id: p.slug, item_name: p.name, item_category: p.category, price: boxPrice })}>
       <div class="info">
         <a class="back" href={`/store/${p.category}`}><Icon name="left" /> Atras</a>
         <h1>{p.name}</h1>
@@ -114,11 +114,11 @@ const crumbs = cat === 'all' ? [['Materiales', '/store/all']] : [['Materiales', 
             <button class="pill act" data-buy-now data-variant={variants[0]?.id || v0.id}>Comprar ahora <Icon name="right" /></button>
           </div>
           <a class="row help" href="/muestras" data-muestra-add data-variant={variants[0]?.id || v0.id}><span>Pedir muestra de este acabado</span><Icon name="plus" /></a>
-          <a class="row help" href={wa(`Hola, tengo una duda sobre ${p.name}${p.code ? ' (' + p.code + ')' : ''}.`)} rel="noopener"><span>¿Dudas? Escríbenos por WhatsApp</span><Icon name="out" /></a>
+          <a class="row help" data-motivo="duda_producto" href={wa(`Hola, tengo una duda sobre ${p.name}${p.code ? ' (' + p.code + ')' : ''}.`)} rel="noopener"><span>¿Dudas? Escríbenos por WhatsApp</span><Icon name="out" /></a>
         </>) : (
           <div class="row buy">
             <span>{p.price > 0 ? 'Agotado' : 'Precio por proyecto'}</span>
-            <a class="pill act" href={wa(`Hola, quiero cotizar ${p.name}${p.code ? ' (' + p.code + ')' : ''}.`)} rel="noopener">Cotizar por WhatsApp <Icon name="out" /></a>
+            <a class="pill act" data-motivo="cotizar" href={wa(`Hola, quiero cotizar ${p.name}${p.code ? ' (' + p.code + ')' : ''}.`)} rel="noopener">Cotizar por WhatsApp <Icon name="out" /></a>
           </div>
           <a class="row help" href="/muestras" data-muestra-add data-variant={v0.id}><span>Pedir muestra de este acabado</span><Icon name="plus" /></a>
         )}
