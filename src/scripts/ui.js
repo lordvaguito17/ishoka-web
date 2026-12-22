@@ -149,12 +149,13 @@ if (bar) {
       msg.querySelector('[data-f-activos]').replaceChildren(...chipsOn, ...(location.pathname === '/store/all' ? [] : [todos]));
     }
   };
+  // Lleva al inicio de los modelos, con la cabecera visible, para que el resultado siempre quede a la vista
+  const verModelos = () => { root.classList.remove('head-up'); last = Infinity; document.querySelector('#modelos').scrollIntoView(); };
   const aplicar = () => {
     const q = query();
     history.replaceState(history.state, '', location.pathname + (q ? `?${q}` : ''));
     pintar();
-    // Lleva al inicio de los modelos para que el resultado siempre quede a la vista
-    document.querySelector('#modelos').scrollIntoView();
+    verModelos();
   };
   const alternar = (g, v) => { sel[g] = sel[g].includes(v) ? sel[g].filter((x) => x !== v) : [...sel[g], v]; aplicar(); };
   document.addEventListener('click', (e) => {
@@ -169,7 +170,7 @@ if (bar) {
   });
   if (grid && query()) {
     pintar();
-    if (!location.hash) document.querySelector('#modelos').scrollIntoView();
+    if (!location.hash) verModelos();
   }
 }
 // Al llegar desde el filtro de color, la ficha abre con ese color elegido
