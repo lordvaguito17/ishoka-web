@@ -22,7 +22,7 @@ export async function agenda(request, env) {
   const tipo = Object.hasOwn(TIPOS, b.tipo) ? b.tipo : '';
   const nombre = limpio(b.nombre, 120), telefono = telefonoMX(b.telefono), correo = limpio(b.correo, 160).toLowerCase();
   const perfil = uno(PERFILES, b.perfil), dia = fecha(b.fecha), momento = uno(MOMENTOS, b.momento), dia2 = fecha(b.fecha_alterna);
-  if (!tipo || !nombre || !telefono || !perfil || !dia || !momento) return json({ ok: false, error: 'faltan_datos' }, 400);
+  if (!tipo || !nombre || !telefono || (tipo === 'visita' && !perfil) || !dia || !momento) return json({ ok: false, error: 'faltan_datos' }, 400);
   if (b.fecha_alterna && !dia2) return json({ ok: false, error: 'fecha' }, 400);
   if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return json({ ok: false, error: 'correo' }, 400);
   if (!b.acepta_privacidad) return json({ ok: false, error: 'aviso_privacidad' }, 400);

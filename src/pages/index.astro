@@ -6,6 +6,7 @@ import Marquee from '../components/Marquee.astro';
 import NewsCards from '../components/NewsCards.astro';
 import Icon from '../components/Icon.astro';
 import Pill from '../components/Pill.astro';
+import CitaRapida from '../components/CitaRapida.astro';
 import { news, img, srcset } from '../data/content.js';
 import { wa } from '../data/site.js';
 import { WORD } from '../data/logo.js';
@@ -28,8 +29,8 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
     <div class="side">
       <div class="p-intro">
         <h1>Piedra flexible y acabados que transforman espacios</h1>
-        <p>Superficies ligeras para muros, fachadas y plafones. Tócalas en nuestro showroom de Monterrey o recíbelas en todo México.</p>
-        <div class="p-acciones"><Pill href="/agenda?tipo=showroom" act>Agenda tu visita</Pill><Pill href="/muestras">Pide {MAX_MUESTRAS} muestras</Pill></div>
+        <p>Superficies ligeras para muros, fachadas y plafones. Tócalas en persona o <a href="/muestras">pide {MAX_MUESTRAS} muestras</a> con envío a todo México.</p>
+        <CitaRapida />
       </div>
       <nav class="catlist" aria-label="Materiales">
         <a href="/store/all" data-buscar-open><span>Busca por color, material o modelo</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg></a>
