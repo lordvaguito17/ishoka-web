@@ -55,5 +55,7 @@ export async function enviarN8n(env, prospecto) {
     headers: { 'content-type': 'application/json', 'x-origen-token': env.N8N_WEBHOOK_TOKEN },
     body: JSON.stringify(prospecto),
   }).catch(() => null);
-  return r && r.ok ? json({ ok: true }) : json({ ok: false, error: 'n8n' }, 502);
+  // Mientras arranca, n8n contesta 200 a todo: solo cuenta como recibido si el flujo confirma con { ok: true }
+  const recibido = r && r.ok && (await r.json().catch(() => null))?.ok === true;
+  return recibido ? json({ ok: true }) : json({ ok: false, error: 'n8n' }, 502);
 }
