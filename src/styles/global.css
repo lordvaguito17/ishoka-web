@@ -160,6 +160,11 @@ button { font: inherit; color: inherit; }
 .pills-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 
 /* Textos legales, FAQ, artículos */
+.landing { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+.landing .lead { padding: 40px var(--pad); display: grid; gap: 28px; align-content: space-between; justify-items: start; border-right: 1px solid var(--line); }
+.landing h1 { font-size: clamp(36px, 4.4vw, 62px); line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+.landing .text { padding: 44px var(--pad) 40px; display: grid; gap: 1.1em; align-content: start; max-width: 680px; font-weight: 500; font-size: 16px; line-height: 1.35; }
+#modelos { scroll-margin-top: 60px; }
 .reading { display: grid; grid-template-columns: 1fr 2fr 1fr; border-bottom: 1px solid var(--line); }
 .reading > .mid { border-left: 1px solid var(--line); border-right: 1px solid var(--line); padding: 20px var(--pad) 30px; display: grid; gap: 1.1em; align-content: start; font-weight: 500; font-size: 16px; line-height: 1.3; }
 .reading h2 { font-size: 16px; font-weight: 600; margin-top: .6em; }
@@ -231,6 +236,9 @@ button { font: inherit; color: inherit; }
   .cols-3, .foot-cols { grid-template-columns: 1fr; }
   .cols-3 > * + *, .foot-cols > * + * { border-left: 0; border-top: 1px solid var(--line); }
   .reading > .mid { border: 0; }
+  .landing { grid-template-columns: 1fr; }
+  .landing .lead { padding: 28px var(--pad) 0; gap: 18px; border-right: 0; }
+  .landing .text { padding: 22px var(--pad) 28px; }
   .reading > .side { display: none; }
   .page-hero { height: 260px; }
   .slider .stage { min-height: 70vw; }

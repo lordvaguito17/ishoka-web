@@ -4,8 +4,9 @@ import Base from '../layouts/Base.astro';
 import ProductGrid from './ProductGrid.astro';
 import Icon from './Icon.astro';
 import Pill from './Pill.astro';
-import { categories } from '../data/content.js';
-const { current = 'all', list, seo, path, crumbs = [] } = Astro.props;
+import CatMenu from './CatMenu.astro';
+const { current = 'all', list, seo, path, crumbs = [], introFirst = false } = Astro.props;
+// introFirst: título y texto arriba, luego los modelos y el menú de categorías al final (páginas de búsqueda)
 const LINKS = {
   'piedra-flexible': [['Piedra flexible en Monterrey', '/piedra-flexible-monterrey'], ['Piedra flexible tipo travertino', '/piedra-flexible-travertino'], ['Cuánto cuesta por m²', '/news/piedra-flexible-precio-m2'], ['Cómo usar travertino en piedra flexible', '/news/case-study-soft-stone'], ['Piedra flexible para exterior y fachadas', '/news/piedra-flexible-exterior-fachadas']],
   charcoal: [['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey'], ['Ideas de muros decorativos', '/news/muros-decorativos-materiales'], ['Lambrín en Monterrey', '/lambrin-monterrey']],
@@ -29,25 +30,39 @@ const jsonld = [
 ];
 ---
 <Base title={seo.title} description={seo.description} noindex={list.length === 0} jsonld={jsonld} image={list[0]?.images[0]}>
-  <h1 class="sr-only">{seo.h1}</h1>
-  <nav class="catbig" aria-label="Categorías">
-    <a href="/store/all" aria-current={current === 'all' ? 'page' : undefined}>Mostrar todo</a>
-    {categories.map((c) => <a href={`/store/${c.slug}`} class:list={{ off: c.count === 0 }} aria-current={current === c.slug ? 'page' : undefined}>{c.label}</a>)}
-  </nav>
-  {list.length ? <ProductGrid list={list} fillers={fillers} /> : <p class="cell" style="padding:60px 15px;text-align:center">Próximamente. <a href="/contact" style="text-decoration:underline">Escríbenos para cotizar.</a></p>}
-  <section class="reading" aria-labelledby="sobre">
-    <div class="side"></div>
-    <div class="mid">
-      <h2 id="sobre">{seo.h1}</h2>
-      {seo.intro.map((p) => <p>{p}</p>)}
-      {links.length > 0 && <div class="pills-row" style="justify-content:flex-start">{links.map(([t, h]) => <Pill href={h}>{t}</Pill>)}</div>}
-    </div>
-    <div class="side"></div>
-  </section>
+  {introFirst ? (
+    <section class="landing" aria-labelledby="titulo">
+      <div class="lead"><h1 id="titulo">{seo.h1}</h1>{list.length > 0 && <Pill href="#modelos" icon="down" dark>{`Ver ${list.length} modelos`}</Pill>}</div>
+      <div class="text">
+        {seo.intro.map((p) => <p>{p}</p>)}
+        {links.length > 0 && <div class="pills-row" style="justify-content:flex-start">{links.map(([t, h]) => <Pill href={h}>{t}</Pill>)}</div>}
+      </div>
+    </section>
+  ) : (
+    <>
+      <h1 class="sr-only">{seo.h1}</h1>
+      <CatMenu current={current} />
+    </>
+  )}
+  <div id="modelos">
+    {list.length ? <ProductGrid list={list} fillers={fillers} /> : <p class="cell" style="padding:60px 15px;text-align:center">Próximamente. <a href="/contact" style="text-decoration:underline">Escríbenos para cotizar.</a></p>}
+  </div>
+  {!introFirst && (
+    <section class="reading" aria-labelledby="sobre">
+      <div class="side"></div>
+      <div class="mid">
+        <h2 id="sobre">{seo.h1}</h2>
+        {seo.intro.map((p) => <p>{p}</p>)}
+        {links.length > 0 && <div class="pills-row" style="justify-content:flex-start">{links.map(([t, h]) => <Pill href={h}>{t}</Pill>)}</div>}
+      </div>
+      <div class="side"></div>
+    </section>
+  )}
   {seo.faq?.length > 0 && (
     <section class="faq" aria-label="Preguntas frecuentes">
       <div class="bar"><h2 style="font-size:inherit">Preguntas frecuentes</h2></div>
       {seo.faq.map(([q, a]) => <details><summary>{q}<Icon name="down" /></summary><div class="ans"><p>{a}</p></div></details>)}
     </section>
   )}
+  {introFirst && <CatMenu current={current} />}
 </Base>
