@@ -5,6 +5,8 @@
 import { limpio, json, origenValido } from './comun.js';
 
 const PORTAL = '52458220';
+// Código de Shopify: 10% en todo el pedido, un uso por cliente. Solo se entrega cuando el correo quedó guardado.
+const CODIGO = 'BIENVENIDA10';
 const TEXTO = 'Acepto el aviso de privacidad y recibir por correo novedades y promociones de ISHOKA.';
 
 export async function suscripcion(request, env) {
@@ -25,12 +27,13 @@ export async function suscripcion(request, env) {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
-      fields: [{ objectTypeId: '0-1', name: 'email', value: correo }],
+      // HubSpot ignora los campos que el formulario no tenga; empresa y fuente entran en cuanto existan ahí como ocultos
+      fields: Object.entries({ email: correo, empresa: 'ishoka', fuente: 'sitio_web' }).map(([name, value]) => ({ objectTypeId: '0-1', name, value })),
       context: { pageName: `ISHOKA · Suscripción 10% · ${pagina}`, ipAddress: request.headers.get('cf-connecting-ip') || undefined },
       legalConsentOptions: { consent: { consentToProcess: true, text: TEXTO } },
     }),
   }).catch(() => null);
-  if (r && r.ok) return json({ ok: true });
+  if (r && r.ok) return json({ ok: true, codigo: CODIGO });
   console.error('HubSpot suscripcion', r ? `${r.status} ${(await r.text()).replaceAll(correo, '[correo]').slice(0, 500)}` : 'sin respuesta');
   return json({ ok: false, error: 'hubspot' }, 502);
 }
