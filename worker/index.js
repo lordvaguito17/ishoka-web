@@ -1,7 +1,8 @@
-// Redirige www.ishoka.mx y http:// a https://ishoka.mx; /api/muestras recibe el kit de muestras y /api/agenda las citas y /api/suscripcion el 10% de descuento; el resto lo sirven los archivos estáticos.
+// Redirige www.ishoka.mx y http:// a https://ishoka.mx; /api/muestras recibe el kit de muestras y /api/agenda las citas y /api/suscripcion el 10% de descuento; el resto lo sirven los archivos estáticos (portada y 404 también en Markdown para agentes).
 import { muestras } from './muestras.js';
 import { agenda } from './agenda.js';
 import { suscripcion } from './suscripcion.js';
+import { servirSitio } from './markdown.js';
 
 export default {
   async fetch(request, env) {
@@ -14,6 +15,6 @@ export default {
     if (url.pathname === '/api/muestras') return muestras(request, env);
     if (url.pathname === '/api/agenda') return agenda(request, env);
     if (url.pathname === '/api/suscripcion') return suscripcion(request, env);
-    return env.ASSETS.fetch(request);
+    return servirSitio(request, env);
   },
 };

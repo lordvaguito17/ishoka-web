@@ -24,7 +24,7 @@ const render = wa('Hola, quiero un render de mi espacio con materiales ISHOKA. L
 const despacho = wa('Hola, soy arquitecto o interiorista y quiero registrar mi despacho con ISHOKA.');
 const jsonld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<Base title="ISHOKA | Piedra flexible y paneles decorativos en Monterrey" description="Piedra flexible, panel WPC tipo mármol, paneles PU 3D, aluminio y acrílicos en Monterrey. Compra por m² en línea o cotiza tu proyecto. Envío a todo México." jsonld={jsonld}>
+<Base title="ISHOKA | Piedra flexible y paneles decorativos en Monterrey" description="Piedra flexible, panel WPC tipo mármol, paneles PU 3D, aluminio y acrílicos en Monterrey. Compra por m² en línea o cotiza tu proyecto. Envío a todo México." jsonld={jsonld} markdown="/index.md">
   <section class="home-hero portada">
     <div class="side">
       <div class="p-intro">

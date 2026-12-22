@@ -8,6 +8,7 @@
     "prebuild": "node scripts/webp.mjs",
     "build": "astro build",
     "preview": "astro preview",
+    "test": "npm run build && node --test tests/*.test.mjs",
     "brand": "node scripts/brand-assets.mjs"
   },
   "dependencies": {
