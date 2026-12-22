@@ -305,3 +305,31 @@ button { font: inherit; color: inherit; }
   .kit-filters { flex-direction: column; align-items: flex-start; }
   .kit-filters .pills { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; max-width: calc(100vw - 2 * var(--pad)); scrollbar-width: none; }
 }
+
+/* Agenda de citas */
+.ag-tipos { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+.ag-tipo { position: relative; display: grid; gap: 8px; align-content: start; padding: 26px var(--pad); cursor: pointer; }
+.ag-tipo + .ag-tipo { border-left: 1px solid var(--line); }
+.ag-tipo input { position: absolute; opacity: 0; }
+.ag-tipo-t { display: flex; align-items: center; gap: 12px; font-size: 24px; }
+.ag-tipo-t::before { content: ''; flex: none; width: 16px; height: 16px; border: 1px solid var(--ink); border-radius: 50%; }
+.ag-tipo:has(:checked) .ag-tipo-t::before { background: var(--act); border-color: var(--act); box-shadow: inset 0 0 0 3px var(--bg); }
+.ag-tipo:has(:focus-visible), .ag-op .pill:has(:focus-visible) { outline: 2px solid var(--act); outline-offset: -2px; }
+.ag-tipo-d { max-width: 44ch; font-weight: 500; font-size: 16px; line-height: 1.35; color: var(--muted); }
+.ag-grid { max-height: 520px; overflow-y: auto; }
+.ag-nota { padding: 12px var(--pad); border-bottom: 1px solid var(--line); }
+.ag-campo { display: grid; gap: 4px; font-size: 15px; }
+.ag-campo > span, .ag-preg { font-size: 15px; font-weight: 500; color: var(--muted); }
+.ag-preg { margin-bottom: 8px; }
+.ag-op { display: flex; flex-wrap: wrap; gap: 6px; }
+.ag-op .pill { position: relative; }
+.kit-fields .ag-op input { position: absolute; width: 100%; height: 100%; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.ag-op .pill:has(:checked) { background: var(--ink); color: var(--bg); }
+.ag-visita { display: grid; gap: 16px; padding-top: 14px; }
+.ag-visita .num { font-size: 13px; color: var(--muted); }
+.ag-muestras[hidden], .ag-visita[hidden] { display: none; }
+@media (max-width: 810px) {
+  .ag-tipos { grid-template-columns: 1fr; }
+  .ag-tipo + .ag-tipo { border-left: 0; border-top: 1px solid var(--line); }
+  .ag-grid { max-height: 440px; }
+}

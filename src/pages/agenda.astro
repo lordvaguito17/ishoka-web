@@ -1,0 +1,162 @@
+---
+// Agenda: cita en el showroom o visita de medición en sitio (con hasta 5 muestras para llevar).
+// Ligas directas para WhatsApp: /agenda?tipo=showroom y /agenda?tipo=visita
+// /api/agenda → n8n → HubSpot y Google Calendar. Si el servicio no responde, se abre WhatsApp con la solicitud.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { img, categories } from '../data/content.js';
+import { muestras, MAX_MUESTRAS } from '../data/muestras.js';
+import { TIPOS, MOMENTOS, MUROS, INSTALACION } from '../data/agenda.js';
+import { SITE } from '../data/site.js';
+import { PERFILES } from '../../worker/comun.js';
+const turnstile = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
+const cats = categories.filter((c) => muestras.some((m) => m.categoria === c.slug));
+---
+<Base title="Agenda tu cita: showroom o visita en sitio | ISHOKA" description="Agenda una cita en el showroom de ISHOKA en Monterrey o pide una visita de medición en tu obra y elige qué muestras quieres que llevemos.">
+  <section class="page-hero kit-hero">
+    <div>
+      <p class="num kit-step">AGENDA · SOLO CON CITA</p>
+      <h1>Agenda tu cita</h1>
+      <p class="kit-lead">Dinos qué día te acomoda y te confirmamos la hora por WhatsApp.</p>
+    </div>
+  </section>
+
+  <form class="agenda" action="/api/agenda" method="post" data-agenda data-formulario="ISHOKA-web-agenda">
+    <fieldset class="ag-tipos">
+      <legend class="sr-only">¿Qué quieres agendar?</legend>
+      {Object.entries(TIPOS).map(([id, t], i) => (
+        <label class="ag-tipo"><input type="radio" name="tipo" value={id} checked={i === 0} /><span class="ag-tipo-t">{t.titulo}</span><span class="ag-tipo-d">{t.texto}</span></label>
+      ))}
+    </fieldset>
+
+    <section class="ag-muestras" data-solo-visita hidden>
+      <div class="bar kit-filters" role="toolbar" aria-label="Filtrar por material">
+        <span class="num">¿QUÉ MUESTRAS LLEVAMOS? <span data-count>0</span>/{MAX_MUESTRAS}</span>
+        <div class="pills"><button type="button" class="pill dark" data-filtro="" aria-pressed="true">Todos</button>{cats.map((c) => <button type="button" class="pill" data-filtro={c.slug} aria-pressed="false">{c.label}</button>)}</div>
+      </div>
+      <ul class="kit-grid ag-grid" data-grid>
+        {muestras.map((m) => (
+          <li data-cat={m.categoria}>
+            <button type="button" class="kit-tile" data-muestra={m.id} aria-pressed="false" aria-label={`${m.modelo}${m.color ? ', ' + m.color : ''}`}>
+              <span class="kit-img"><img src={img(m.foto, 400)} alt="" loading="lazy" decoding="async" width="400" height="400" /><span class="kit-n num" data-n></span></span>
+              <span class="kit-meta"><span>{m.modelo}</span><span class="num">{[m.color, m.codigo].filter(Boolean).join(' · ') || m.material}</span></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="kit-note ag-nota" data-nota role="status">Elige hasta {MAX_MUESTRAS}. Si todavía no sabes, déjalo vacío y lo vemos por WhatsApp.</p>
+    </section>
+
+    <div class="kit-form">
+      <div class="cell kit-fields">
+        <p class="num">¿CUÁNDO?</p>
+        <label class="ag-campo"><span>Día que prefieres</span><input name="fecha" type="date" required /></label>
+        <div class="ag-op" role="radiogroup" aria-label="Momento del día">{MOMENTOS.map((m) => <label class="pill"><input type="radio" name="momento" value={m} required />{m}</label>)}</div>
+        <label class="ag-campo"><span>Otro día que te sirva (opcional)</span><input name="fecha_alterna" type="date" /></label>
+        <div class="ag-visita" data-solo-visita hidden>
+          <p class="num">SOBRE EL ESPACIO</p>
+          <div class="kit-two">
+            <input name="municipio" placeholder="Municipio" required autocomplete="address-level2" aria-label="Municipio" maxlength="80" />
+            <input name="m2" type="number" placeholder="m² aprox." required min="0.1" max="100000" step="any" inputmode="decimal" aria-label="Metros cuadrados aproximados" />
+          </div>
+          <div><p class="ag-preg">¿Cómo es el muro?</p><div class="ag-op" role="radiogroup" aria-label="Tipo de muro">{MUROS.map((m) => <label class="pill"><input type="radio" name="muro" value={m} required />{m}</label>)}</div></div>
+          <div><p class="ag-preg">¿Necesitas instalación?</p><div class="ag-op" role="radiogroup" aria-label="Instalación">{INSTALACION.map((m) => <label class="pill"><input type="radio" name="instalacion" value={m} required />{m}</label>)}</div></div>
+          <p class="kit-note">¿Tienes fotos del espacio? Mándalas por WhatsApp al terminar y llegamos mejor preparados.</p>
+        </div>
+      </div>
+      <div class="cell kit-fields">
+        <p class="num">TUS DATOS</p>
+        <input name="nombre" placeholder="Nombre" required autocomplete="name" aria-label="Nombre" maxlength="120" />
+        <input name="telefono" type="tel" placeholder="WhatsApp (10 dígitos)" required autocomplete="tel" inputmode="tel" aria-label="WhatsApp" maxlength="20" />
+        <input name="correo" type="email" placeholder="Email (opcional)" autocomplete="email" aria-label="Email" maxlength="160" />
+        <select name="perfil" required aria-label="¿Quién eres?"><option value="" disabled selected>¿Quién eres?</option>{PERFILES.map((p) => <option>{p}</option>)}</select>
+        <input name="empresa_cliente" placeholder="Despacho o empresa (opcional)" autocomplete="organization" aria-label="Despacho o empresa" maxlength="120" />
+        <textarea name="mensaje" rows="2" placeholder="Cuéntanos tu proyecto (opcional)" aria-label="Tu proyecto" maxlength="1000"></textarea>
+        <input name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
+        <label class="consent"><input type="checkbox" name="acepta_privacidad" required /> <span>Leí el <a href="/privacy-policy">aviso de privacidad</a>.</span></label>
+        <label class="consent"><input type="checkbox" name="acepta_whatsapp" /> <span>Acepto recibir seguimiento y promociones por WhatsApp.</span></label>
+        {turnstile && <div class="cf-turnstile" data-sitekey={turnstile} data-language="es" data-size="flexible"></div>}
+        <p class="form-msg" data-msg role="status" aria-live="polite"></p>
+        <button type="submit" class="pill act kit-send">Pedir mi cita <Icon name="right" /></button>
+      </div>
+    </div>
+  </form>
+
+  {turnstile && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <script is:inline define:vars={{ waBase: SITE.whatsapp, TIPOS, catalogo: Object.fromEntries(muestras.map((m) => [m.id, [m.modelo, m.color, m.codigo]])), MAX: MAX_MUESTRAS }}>
+    const form = document.querySelector('[data-agenda]');
+    const msg = form.querySelector('[data-msg]'), nota = form.querySelector('[data-nota]'), notaBase = nota.textContent;
+    const nombre = (id) => { const [m, c, k] = catalogo[id]; return `${m}${c ? ' · ' + c : ''}${k ? ' (' + k + ')' : ''}`; };
+    // Si ya había elegido muestras en /muestras, llegan marcadas (el kit guardado no se modifica)
+    let sel = [];
+    try { sel = (JSON.parse(localStorage.getItem('ishoka-muestras')) || []).filter((id) => catalogo[id]).slice(0, MAX); } catch { /* sin selección previa */ }
+
+    const pedido = new URLSearchParams(location.search).get('tipo');
+    if (Object.hasOwn(TIPOS, pedido || '')) form.elements.tipo.value = pedido;
+
+    // Los campos de la visita se desactivan en showroom: así no se exigen ni se envían
+    const pintarTipo = () => {
+      const visita = form.elements.tipo.value === 'visita';
+      form.querySelectorAll('[data-solo-visita]').forEach((s) => { s.hidden = !visita; s.querySelectorAll('input').forEach((i) => (i.disabled = !visita)); });
+    };
+    const pintarMuestras = () => {
+      form.querySelectorAll('[data-muestra]').forEach((b) => {
+        const i = sel.indexOf(b.dataset.muestra);
+        b.setAttribute('aria-pressed', i >= 0);
+        b.querySelector('[data-n]').textContent = i >= 0 ? String(i + 1).padStart(2, '0') : '';
+        b.classList.toggle('lleno', i < 0 && sel.length >= MAX);
+      });
+      form.querySelector('[data-count]').textContent = sel.length;
+      nota.textContent = sel.length ? `Llevamos: ${sel.map(nombre).join(', ')}.` : notaBase;
+    };
+    form.querySelectorAll('[name=tipo]').forEach((r) => r.addEventListener('change', pintarTipo));
+    form.querySelector('[data-grid]').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-muestra]'); if (!b) return;
+      const i = sel.indexOf(b.dataset.muestra);
+      if (i >= 0) sel.splice(i, 1);
+      else if (sel.length >= MAX) { nota.textContent = `Ya tienes ${MAX} muestras. Quita una para cambiarla.`; return; }
+      else sel.push(b.dataset.muestra);
+      pintarMuestras();
+    });
+    form.querySelectorAll('[data-filtro]').forEach((f) => f.addEventListener('click', () => {
+      form.querySelectorAll('[data-filtro]').forEach((x) => { x.classList.toggle('dark', x === f); x.setAttribute('aria-pressed', x === f); });
+      form.querySelectorAll('[data-grid] li').forEach((li) => (li.hidden = !!f.dataset.filtro && li.dataset.cat !== f.dataset.filtro));
+    }));
+
+    // Se agenda desde mañana (fecha de Monterrey)
+    const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Monterrey' }).format(new Date());
+    const manana = new Date(Date.parse(hoy) + 864e5).toISOString().slice(0, 10);
+    form.elements.fecha.min = form.elements.fecha_alterna.min = manana;
+    pintarTipo(); pintarMuestras();
+
+    const enLetra = (f) => new Date(f + 'T12:00:00').toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('[type=submit]');
+      btn.disabled = true; msg.textContent = 'Enviando…';
+      const body = Object.fromEntries(new FormData(form));
+      const visita = body.tipo === 'visita';
+      body.muestras = visita ? sel : [];
+      body.origen = window.Origen ? window.Origen.datos() : null;
+      try {
+        const r = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        if (!r.ok) throw new Error(String(r.status));
+        form.reset(); form.elements.tipo.value = body.tipo; sel = []; pintarTipo(); pintarMuestras();
+        msg.textContent = '¡Listo! Recibimos tu solicitud. Te confirmamos la hora por WhatsApp.';
+      } catch (err) {
+        const t = [`Hola, soy ${body.nombre}. Quiero agendar una ${TIPOS[body.tipo].pedir}.`,
+          `Día: ${enLetra(body.fecha)}, ${body.momento.toLowerCase()}${body.fecha_alterna ? ` (o ${enLetra(body.fecha_alterna)})` : ''}`,
+          visita && `Municipio: ${body.municipio}\nÁrea: ${body.m2} m² aprox.\nMuro: ${body.muro}\nInstalación: ${body.instalacion}`,
+          visita && `Muestras: ${sel.length ? '\n' + sel.map((id, i) => `${i + 1}. ${nombre(id)}`).join('\n') : 'por definir'}`,
+          `Perfil: ${body.perfil}${body.empresa_cliente ? ', ' + body.empresa_cliente : ''}`,
+          body.mensaje && `Proyecto: ${body.mensaje}`,
+          window.Origen && window.Origen.etiqueta && `\n(Ref: ${window.Origen.etiqueta()})`].filter(Boolean).join('\n');
+        msg.textContent = 'Te abrimos WhatsApp con tu solicitud. Solo falta que la envíes.';
+        location.href = `${waBase}?text=${encodeURIComponent(t)}`;
+      } finally {
+        btn.disabled = false;
+        window.turnstile && window.turnstile.reset();
+      }
+    });
+  </script>
+</Base>
