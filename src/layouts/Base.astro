@@ -1,12 +1,15 @@
 ---
 import { NAV, FOOTER, SITE } from '../data/site.js';
 import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import LogoSprite from '../components/LogoSprite.astro';
 import '../styles/global.css';
-const { title, description, image = '/img/QjZnt1DhOywrQwa4fIhL3BlhINw.webp', noindex = false, jsonld } = Astro.props;
-const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
+const { title, description, image = '/og-ishoka.webp', noindex = false, jsonld } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const canonical = new URL(path === '/index' ? '/' : path.replace(/\/index$/, ''), Astro.site);
 const org = {
   '@context': 'https://schema.org', '@type': 'Store', name: 'ISHOKA', url: Astro.site?.toString(),
-  email: SITE.email, telephone: SITE.phone, sameAs: [SITE.instagram], logo: new URL('/favicon.svg', Astro.site).toString(),
+  email: SITE.email, telephone: SITE.phone, sameAs: [SITE.instagram], logo: new URL('/logo/ishoka-logo-512.png', Astro.site).toString(), image: new URL('/logo/ishoka-logo-512.png', Astro.site).toString(),
   address: { '@type': 'PostalAddress', addressLocality: 'Monterrey', addressRegion: 'Nuevo León', addressCountry: 'MX' },
 };
 ---
@@ -27,7 +30,12 @@ const org = {
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={new URL(image, Astro.site)} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image:alt" content="ISHOKA, acabados arquitectónicos en Monterrey" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="preload" href="/fonts/UncutSans-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/UncutSans-Medium.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Navegación instantánea: precarga la página al pasar el cursor/tocar un enlace interno -->
@@ -38,12 +46,13 @@ const org = {
   <script is:inline src="/assets/origen.js" data-empresa="ISHOKA" defer></script>
 </head>
 <body>
+  <LogoSprite />
   <a class="skip" href="#main">Saltar al contenido</a>
   <header class="top">
     <button class="link" data-menu-open aria-controls="menu" aria-expanded="false">Menu</button>
-    <a href="/" class="logo" aria-label="ishōka, inicio">ishōka</a>
+    <a href="/" class="logo" aria-label="ISHOKA, inicio"><Logo variant="h" decorative /></a>
     <div class="top-r">
-      <a href="/store/all" aria-label="Buscar materiales" class="search"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg></a>
+      <a href="/store/all" aria-label="Buscar materiales" class="search" data-buscar-open><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg></a>
       <button class="link" data-cart-open aria-controls="cart">Carrito <span class="count" data-cart-count>0</span></button>
     </div>
   </header>
@@ -54,22 +63,26 @@ const org = {
     <div class="foot-news">
       <p>Forma parte de Ishōka y recibe 10% de descuento en tu primera compra.</p>
       <form class="sub" data-newsletter>
-        <input type="email" name="email" placeholder="Tu correo electrónico" required aria-label="Correo electrónico" />
+        <input type="email" name="correo" placeholder="Tu correo electrónico" required autocomplete="email" maxlength="160" aria-label="Correo electrónico" />
+        <input name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only" />
         <button class="pill dark">Suscribirse <Icon name="right" /></button>
+        <label class="sub-ok"><input type="checkbox" name="acepta" value="1" required /> <span>Acepto el <a href="/privacy-policy">aviso de privacidad</a> y recibir novedades y promociones por correo.</span></label>
       </form>
-      <p class="sub-msg" data-newsletter-msg role="status" hidden>¡Gracias! Te escribiremos pronto.</p>
+      <p class="sub-msg" data-newsletter-msg role="status" hidden></p>
     </div>
     <div class="foot-cols">
-      <div class="cell">© {new Date().getFullYear()}ishōka</div>
+      <div class="cell foot-brand"><a href="/" aria-label="ISHOKA, inicio"><Logo variant="symbol" decorative /></a><span>© {new Date().getFullYear()} ISHOKA</span></div>
       <div class="cell"><nav>{FOOTER.slice(0, 3).map((n) => <a href={n.href}>{n.label}</a>)}</nav></div>
-      <div class="cell"><nav><a href="/">ishōka</a><a href={SITE.instagram} rel="noopener">Instagram</a><a href={SITE.whatsapp} rel="noopener">WhatsApp</a><a href="/faq">Preguntas Frecuentes</a></nav></div>
+      <div class="cell"><nav><a href="/">Inicio</a><a href={SITE.instagram} rel="noopener">Instagram</a><a href={SITE.whatsapp} rel="noopener">WhatsApp</a><a href="/faq">Preguntas Frecuentes</a></nav></div>
     </div>
+    <a href="/" class="foot-word" aria-label="ISHOKA, inicio"><Logo variant="word" decorative /></a>
   </footer>
 
   <div class="scrim" data-scrim hidden></div>
   <aside class="drawer left" id="menu" data-menu hidden aria-label="Menú" role="dialog" aria-modal="true">
     <div class="drawer-head"><span>Menu</span><button class="link" data-close>Cerrar</button></div>
-    <nav class="drawer-nav">{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+    <nav class="drawer-nav">{NAV.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}</nav>
+    <Logo variant="symbol" class="drawer-mark" decorative />
     <nav class="drawer-legal">{FOOTER.slice(0, 3).map((n) => <a href={n.href}>{n.label}</a>)}</nav>
   </aside>
   <aside class="drawer right" id="cart" data-cart-drawer hidden aria-label="Carrito" role="dialog" aria-modal="true">
@@ -81,9 +94,23 @@ const org = {
     <a class="checkout" data-cart-checkout href="#">Finalizar compra <Icon name="right" size={18} /></a>
   </aside>
 
+  <dialog class="buscar" data-buscar aria-label="Buscar">
+    <div class="b-head">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="m11 11 3.5 3.5" /></svg>
+      <input type="search" placeholder="Ej. mármol negro, fachada, travertino" aria-label="Buscar materiales, modelos y guías" autocomplete="off" enterkeyhint="go" />
+      <button class="link" data-b-cerrar>Cerrar</button>
+    </div>
+    <p class="b-nota" data-b-nota role="status">Cargando…</p>
+    <ul data-b-lista></ul>
+  </dialog>
+  <div class="cursor" data-cursor aria-hidden="true"><div class="pill"><span>Ver</span><Icon name="right" /></div></div>
+
   <script>
     import '../scripts/cart.js';
     import '../scripts/ui.js';
+    import '../scripts/buscar.js';
+    import '../scripts/cursor.js';
+    import '../scripts/logo.js';
   </script>
 </body>
 </html>

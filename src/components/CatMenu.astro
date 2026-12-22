@@ -1,0 +1,64 @@
+---
+// Barra de la tienda, fija bajo la cabecera: materiales (con panel de fotos) y filtros
+import Icon from './Icon.astro';
+import { categories, products, img } from '../data/content.js';
+import { FILTROS, filtrosDe } from '../data/filtros.js';
+const { current = 'all', list = [] } = Astro.props;
+// Páginas de búsqueda de un solo material (p. ej. travertino): se marca ese material
+const cats = [...new Set(list.map((p) => p.category))];
+const active = current || (cats.length === 1 ? cats[0] : '');
+const mark = (slug) => (active === slug ? (current ? 'page' : 'true') : undefined);
+const items = categories.map((c) => ({ ...c, href: `/store/${c.slug}`, photo: products.find((p) => p.category === c.slug)?.images[0] }));
+const label = active === 'all' ? 'Materiales' : items.find((c) => c.slug === active)?.label || 'Materiales';
+// Solo se muestran los filtros que de verdad separan los modelos de esta página
+const valores = list.map(filtrosDe);
+const filtros = FILTROS.map((f) => ({ ...f, opciones: f.opciones.map((o) => ({ ...o, n: valores.filter((v) => v[f.id]?.includes(o.id)).length })).filter((o) => o.n) }))
+  .filter((f) => f.opciones.some((o) => o.n < list.length));
+// Nombres de todas las opciones: un filtro puede venir de otro material donde aquí no hay botón
+const nombres = Object.fromEntries(FILTROS.flatMap((f) => f.opciones.map((o) => [`${f.id}:${o.id}`, o.label])));
+const barra = filtros.filter((f) => f.barra);
+---
+<nav class="catbar" aria-label="Materiales y filtros" data-catbar data-nombres={JSON.stringify(nombres)}>
+  <details class="catmenu" data-catmenu>
+    <summary><span class="wide">Materiales</span><span class="narrow">{label}</span> <Icon name="down" /></summary>
+    <div class="catpanel">
+      {items.map((c) => (
+        <a href={c.href} aria-current={mark(c.slug)} data-cat>
+          <span class="catpic">{c.photo && <img src={img(c.photo, 800)} alt="" loading="lazy" decoding="async" width="800" height="500" />}</span>
+          <span class="catname"><span>{c.label}</span><span class="num">{c.count}</span></span>
+        </a>
+      ))}
+      <a class="catall" href="/store/all" aria-current={mark('all')} data-cat>Ver todos los materiales <span class="num">{products.length}</span></a>
+    </div>
+  </details>
+  <div class="catchips" data-catchips>
+    <a class="pill" href="/store/all" aria-current={mark('all')} data-cat>Todo <span class="num">{products.length}</span></a>
+    {items.map((c) => <a class="pill" href={c.href} aria-current={mark(c.slug)} data-cat>{c.label} <span class="num">{c.count}</span></a>)}
+  </div>
+  {list.length > 1 && (
+    <>
+      {barra.map((f) => <button type="button" class="f-open wide" data-f-open={f.id} aria-expanded="false" aria-controls="filtros">{f.label}<span class="f-n num" data-f-n={f.id}></span> <Icon name="down" /></button>)}
+      <button type="button" class="f-open wide" data-f-open="mas" aria-expanded="false" aria-controls="filtros">Más filtros<span class="f-n num" data-f-n="mas"></span> <Icon name="down" /></button>
+      <button type="button" class="f-open narrow" data-f-open="todo" aria-expanded="false" aria-controls="filtros">Filtros<span class="f-n num" data-f-n="todo"></span> <Icon name="down" /></button>
+      <div class="f-panel" id="filtros" data-f-panel hidden>
+        <div class="f-groups">
+          {filtros.map((f) => (
+            <div class:list={['f-group', { mas: !f.barra }]} role="group" aria-label={f.label} data-f-group={f.id}>
+              <p class="f-title">{f.label}{f.nota && list.length === products.length && <small> {f.nota}</small>}</p>
+              <div class="f-opts">
+                {f.opciones.map((o) => <button type="button" aria-pressed="false" data-f={f.id} data-v={o.id}>{o.color ? <i style={`background:${o.color}`}></i> : <i class="chk"></i>}<span>{o.label}</span><span class="num">{o.n}</span></button>)}
+              </div>
+            </div>
+          ))}
+          <div class="f-group mas" role="group" aria-label="Ordenar" data-f-group="orden">
+            <p class="f-title">Ordenar</p>
+            <div class="f-opts">
+              {[['', 'Destacados'], ['menor', 'Menor precio'], ['mayor', 'Mayor precio']].map(([v, t]) => <button type="button" aria-pressed={v ? 'false' : 'true'} data-orden={v}><i class="chk"></i><span>{t}</span></button>)}
+            </div>
+          </div>
+        </div>
+        <div class="f-foot"><button type="button" class="pill" data-f-clear hidden>Quitar filtros</button><button type="button" class="pill dark" data-f-done>Ver {list.length} modelos</button></div>
+      </div>
+    </>
+  )}
+</nav>

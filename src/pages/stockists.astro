@@ -5,11 +5,11 @@ import Pill from '../components/Pill.astro';
 import { pages, srcset } from '../data/content.js';
 const { meta } = pages.stockists;
 ---
-<Base title="Showroom en Monterrey y distribuidores | ISHOKA" description="Visita el showroom de ISHOKA en Monterrey, Nuevo León, para ver piedra flexible, panel WPC y paneles decorativos en persona. ¿Tienes tienda o estudio? Distribuye ISHOKA.">
+<Base title="Showroom en Monterrey y distribuidores | ISHOKA" description="Visita el showroom de ISHOKA en Monterrey para ver piedra flexible, panel WPC y paneles decorativos en persona. ¿Tienes tienda o estudio? Distribuye ISHOKA.">
   <PageHero title="Ubicaciones" />
   <div class="bar"><span>Exhibición ishōka</span><span class="pill dark">Todos</span></div>
   <section class="stock">
-    <div class="cell card"><p>Showroom</p><img src="/img/PVxX4HtwlPT9bdfXRRb1zoCpI.webp" srcset={srcset('/img/PVxX4HtwlPT9bdfXRRb1zoCpI.webp')} sizes="(max-width: 810px) 100vw, 33vw" decoding="async" alt="Showroom ISHOKA en Monterrey" loading="lazy" /><p>Monterrey Nuevo Leon</p><Pill href="https://maps.google.com/?q=ISHOKA+Monterrey" rel="noopener">¿Cómo llegar?</Pill></div>
+    <div class="cell card"><p>Showroom</p><img src="/img/PVxX4HtwlPT9bdfXRRb1zoCpI.webp" srcset={srcset('/img/PVxX4HtwlPT9bdfXRRb1zoCpI.webp')} sizes="(max-width: 810px) 100vw, 33vw" decoding="async" alt="Showroom ISHOKA en Monterrey" loading="lazy" /><p>Monterrey Nuevo Leon</p><div class="pills-row"><Pill href="/agenda?tipo=showroom" act>Agenda tu visita</Pill><Pill href="https://maps.google.com/?q=ISHOKA+Monterrey" rel="noopener">¿Cómo llegar?</Pill></div></div>
     <div></div>
   </section>
   <section class="split">

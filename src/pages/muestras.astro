@@ -1,0 +1,158 @@
+---
+// Kit de muestras: el cliente elige hasta 5 modelos/colores de todo el catálogo y deja sus datos.
+// /api/muestras → n8n → HubSpot (pipeline Proyectos). Si el servicio no responde, se abre WhatsApp con la lista.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { img } from '../data/content.js';
+import { categories } from '../data/content.js';
+import { muestras, MAX_MUESTRAS, PRECIO_KIT } from '../data/muestras.js';
+import { SITE } from '../data/site.js';
+const turnstile = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
+const cats = categories.filter((c) => muestras.some((m) => m.categoria === c.slug))
+  .sort((a, b) => muestras.filter((m) => m.categoria === b.slug).length - muestras.filter((m) => m.categoria === a.slug).length);
+const slots = Array.from({ length: MAX_MUESTRAS }, (_, i) => i);
+const PERFILES = ['Arquitecto o interiorista', 'Constructora o desarrolladora', 'Contratista o instalador', 'Dueño de casa o local', 'Distribuidor'];
+---
+<Base title="Kit de muestras: elige 5 acabados | ISHOKA" description={`Elige 5 muestras de piedra flexible, panel WPC, PU, aluminio, acrílico y más por $${PRECIO_KIT} con envío incluido y te lo descontamos en tu primera compra.`} jsonld={{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Kit de muestras ISHOKA' }}>
+  <section class="page-hero kit-hero">
+    <div>
+      <p class="num kit-step">KIT DE MUESTRAS · {MAX_MUESTRAS} PIEZAS DE 10 × 5 CM</p>
+      <h1>Elige {MAX_MUESTRAS} muestras</h1>
+      <p class="kit-lead">Toca los acabados que quieres ver y tocar en persona. <span class="num">${PRECIO_KIT} MXN</span> con envío incluido a todo México, y te los descontamos completos en tu primera compra.</p>
+    </div>
+  </section>
+
+  <div class="bar kit-filters" role="toolbar" aria-label="Filtrar por material">
+    <span class="num">01 · ELIGE</span>
+    <div class="pills"><button type="button" class="pill dark" data-filtro="" aria-pressed="true">Todos</button>{cats.map((c) => <button type="button" class="pill" data-filtro={c.slug} aria-pressed="false">{c.label}</button>)}</div>
+  </div>
+
+  <ul class="kit-grid" data-kit-grid>
+    {muestras.map((m) => (
+      <li data-cat={m.categoria}>
+        <button type="button" class="kit-tile" data-muestra={m.id} aria-pressed="false" aria-label={`${m.modelo}${m.color ? ', ' + m.color : ''}`}>
+          <span class="kit-img"><img src={img(m.foto, 400)} alt={`Muestra ${m.modelo}${m.color ? " " + m.color : ""}`} loading="lazy" decoding="async" width="400" height="400" /><span class="kit-n num" data-n></span></span>
+          <span class="kit-meta"><span>{m.modelo}</span><span class="num">{[m.color, m.codigo].filter(Boolean).join(' · ') || m.material}</span></span>
+        </button>
+      </li>
+    ))}
+  </ul>
+
+  <section class="kit-form" id="datos">
+    <div class="cell kit-side">
+      <p class="num">02 · TU KIT</p>
+      <ol class="kit-slots" data-slots>{slots.map((i) => <li><span class="num">{String(i + 1).padStart(2, '0')}</span><span class="kit-slot-name">Vacío</span></li>)}</ol>
+      <p class="kit-note">Elegiste <span class="num" data-count>0</span> de {MAX_MUESTRAS}. Puedes quitar una muestra tocándola otra vez.</p>
+      <ul class="kit-facts">
+        <li>Una pieza de <span class="num">10 × 5 cm</span> por modelo y color, para ver textura, color y acabado real.</li>
+        <li>Kit de <span class="num">${PRECIO_KIT} MXN</span> IVA incluido, con envío a todo México. Te lo descontamos completo en tu primera compra.</li>
+        <li>Te escribimos por WhatsApp para confirmar tu dirección y mandarte el link de pago.</li>
+        <li>¿Arquitecto o interiorista? Dinos tu despacho: tienes muestras sin costo en nuestro programa.</li>
+      </ul>
+    </div>
+    <form class="cell kit-fields" action="/api/muestras" method="post" data-kit-form data-formulario="ISHOKA-web-muestras">
+      <p class="num">03 · ¿A DÓNDE LAS MANDAMOS?</p>
+      <input name="nombre" placeholder="Nombre" required autocomplete="name" aria-label="Nombre" maxlength="120" />
+      <input name="telefono" type="tel" placeholder="WhatsApp (10 dígitos)" required autocomplete="tel" inputmode="tel" aria-label="WhatsApp" maxlength="20" />
+      <input name="correo" type="email" placeholder="Email (opcional)" autocomplete="email" aria-label="Email" maxlength="160" />
+      <select name="perfil" required aria-label="¿Quién eres?">
+        <option value="" disabled selected>¿Quién eres?</option>
+        {PERFILES.map((p) => <option>{p}</option>)}
+      </select>
+      <input name="empresa_cliente" placeholder="Despacho o empresa (opcional)" autocomplete="organization" aria-label="Despacho o empresa" maxlength="120" />
+      <div class="kit-two">
+        <input name="ciudad" placeholder="Ciudad" required autocomplete="address-level2" aria-label="Ciudad" maxlength="80" />
+        <input name="cp" placeholder="C.P." required inputmode="numeric" pattern="[0-9]{5}" autocomplete="postal-code" aria-label="Código postal" maxlength="5" />
+      </div>
+      <textarea name="mensaje" rows="2" placeholder="Tu proyecto (opcional): tipo de obra, m² y fecha" aria-label="Tu proyecto" maxlength="1000"></textarea>
+      <input name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
+      <label class="consent"><input type="checkbox" name="acepta_privacidad" required /> <span>Leí el <a href="/privacy-policy">aviso de privacidad</a>.</span></label>
+      <label class="consent"><input type="checkbox" name="acepta_whatsapp" /> <span>Acepto recibir seguimiento y promociones por WhatsApp.</span></label>
+      {turnstile && <div class="cf-turnstile" data-sitekey={turnstile} data-language="es" data-size="flexible"></div>}
+      <p class="form-msg" data-msg role="status" aria-live="polite"></p>
+      <button type="submit" class="pill act kit-send">Pedir mi kit · <span class="num">${PRECIO_KIT}</span> <Icon name="right" /></button>
+    </form>
+  </section>
+
+  <div class="kit-tray" data-tray hidden>
+    <span class="kit-tray-dots" aria-hidden="true">{slots.map(() => <i></i>)}</span>
+    <span><span class="num" data-count>0</span>/{MAX_MUESTRAS} muestras</span>
+    <a class="pill act" href="#datos">Continuar <Icon name="down" /></a>
+  </div>
+
+  {turnstile && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <script is:inline define:vars={{ waBase: SITE.whatsapp, PRECIO: PRECIO_KIT, catalogo: Object.fromEntries(muestras.map((m) => [m.id, [m.modelo, m.color, m.codigo, m.foto]])), MAX: MAX_MUESTRAS }}>
+    // Selección (se guarda en el navegador para no perderla), filtros, bandeja y envío del formulario.
+    const KEY = 'ishoka-muestras';
+    const leer = () => { try { return (JSON.parse(localStorage.getItem(KEY)) || []).filter((id) => catalogo[id]).slice(0, MAX); } catch { return []; } };
+    let sel = leer();
+    const nombre = (id) => { const [m, c, k] = catalogo[id]; return `${m}${c ? ' · ' + c : ''}${k ? ' (' + k + ')' : ''}`; };
+    const msg = document.querySelector('[data-msg]');
+    const pintar = () => {
+      localStorage.setItem(KEY, JSON.stringify(sel));
+      document.querySelectorAll('[data-muestra]').forEach((b) => {
+        const i = sel.indexOf(b.dataset.muestra);
+        b.setAttribute('aria-pressed', i >= 0);
+        b.querySelector('[data-n]').textContent = i >= 0 ? String(i + 1).padStart(2, '0') : '';
+        b.classList.toggle('lleno', i < 0 && sel.length >= MAX);
+      });
+      document.querySelectorAll('[data-count]').forEach((n) => (n.textContent = sel.length));
+      document.querySelectorAll('[data-slots] li').forEach((li, i) => {
+        const id = sel[i]; li.classList.toggle('on', !!id);
+        li.querySelector('.kit-slot-name').textContent = id ? nombre(id) : 'Vacío';
+      });
+      document.querySelectorAll('.kit-tray-dots i').forEach((d, i) => d.classList.toggle('on', i < sel.length));
+      document.querySelector('[data-tray]').hidden = sel.length === 0 || formVisible;
+    };
+    document.querySelector('[data-kit-grid]').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-muestra]'); if (!b) return;
+      const id = b.dataset.muestra, i = sel.indexOf(id);
+      if (i >= 0) sel.splice(i, 1);
+      else if (sel.length >= MAX) { msg.textContent = `Ya tienes ${MAX} muestras. Quita una para cambiarla.`; document.querySelector('[data-slots]').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      else sel.push(id);
+      msg.textContent = '';
+      pintar();
+    });
+    document.querySelectorAll('[data-filtro]').forEach((f) => f.addEventListener('click', () => {
+      document.querySelectorAll('[data-filtro]').forEach((x) => { x.classList.toggle('dark', x === f); x.setAttribute('aria-pressed', x === f); });
+      document.querySelectorAll('[data-kit-grid] li').forEach((li) => (li.hidden = !!f.dataset.filtro && li.dataset.cat !== f.dataset.filtro));
+    }));
+    // Quitar desde la lista del kit
+    document.querySelector('[data-slots]').addEventListener('click', (e) => {
+      const li = e.target.closest('li.on'); if (!li) return;
+      sel.splice([...li.parentElement.children].indexOf(li), 1); pintar();
+    });
+    // La bandeja se esconde cuando ya estás en el formulario
+    let formVisible = false;
+    new IntersectionObserver(([x]) => { formVisible = x.isIntersecting; pintar(); }).observe(document.querySelector('#datos'));
+    pintar();
+
+    const form = document.querySelector('[data-kit-form]');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!sel.length) { msg.textContent = 'Elige al menos una muestra arriba.'; return; }
+      window.Origen && window.Origen.llenar && window.Origen.llenar(form);
+      const btn = form.querySelector('[type=submit]');
+      btn.disabled = true; msg.textContent = 'Enviando…';
+      const body = Object.fromEntries(new FormData(form));
+      body.formulario = form.dataset.formulario;
+      body.muestras = sel;
+      body.origen = window.Origen ? window.Origen.datos() : null;
+      try {
+        const r = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        if (!r.ok) throw new Error(String(r.status));
+        sel = []; pintar(); form.reset();
+        msg.textContent = '¡Listo! Recibimos tu kit. Te escribimos por WhatsApp para confirmar tu dirección y mandarte el link de pago.';
+      } catch (err) {
+        const lista = sel.map((id, i) => `${i + 1}. ${nombre(id)}`).join('\n');
+        const t = `Hola, soy ${body.nombre}. Quiero un kit de muestras ($${PRECIO}):\n${lista}\nEnvío a ${body.ciudad}, C.P. ${body.cp}.${body.mensaje ? '\nProyecto: ' + body.mensaje : ''}`;
+        const ref = window.Origen && window.Origen.etiqueta ? `\n\n(Ref: ${window.Origen.etiqueta()})` : '';
+        msg.textContent = 'No pudimos enviar el formulario. Te abrimos WhatsApp con tu kit.';
+        location.href = `${waBase}?text=${encodeURIComponent(t + ref)}`;
+      } finally {
+        btn.disabled = false;
+        window.turnstile && window.turnstile.reset();
+      }
+    });
+  </script>
+</Base>

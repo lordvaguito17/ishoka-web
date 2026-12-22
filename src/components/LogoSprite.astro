@@ -1,0 +1,8 @@
+---
+// Define una sola vez el anillo y la palabra ISHOKA; <Logo> los reutiliza con <use>.
+import { SYMBOL, WORD } from '../data/logo.js';
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ishoka-symbol" viewBox={SYMBOL.viewBox}><path fill-rule="evenodd" d={SYMBOL.d} /></symbol>
+  <symbol id="ishoka-word" viewBox={WORD.viewBox}><path d={WORD.d} /></symbol>
+</svg>

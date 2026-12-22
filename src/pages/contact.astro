@@ -28,7 +28,7 @@ const turnstile = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
         {turnstile && <div class="cf-turnstile" data-sitekey={turnstile} data-language="es" data-size="flexible"></div>}
         <p class="form-msg" data-msg role="status" aria-live="polite"></p>
       </div>
-      <Pill type="submit">Enviar</Pill>
+      <Pill type="submit" act>Enviar</Pill>
     </form>
   </section>
   <div class="wide-img"><video src="/media/montana.mp4" autoplay muted loop playsinline preload="metadata"></video></div>

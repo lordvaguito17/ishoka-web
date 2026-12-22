@@ -25,7 +25,7 @@ if (kind === 'product') {
   const dup = products.some((x) => x.name === p.name && x.slug !== p.slug);
   title = `${p.name}${dup && p.code ? ' ' + p.code : ''} · ${kw} | ISHOKA`;
   const first = (p.description.match(/^[^.]+\./) || [p.description])[0];
-  desc = `${kw} ${p.name}: ${first.charAt(0).toLowerCase()}${first.slice(1)}`.slice(0, 98).replace(/\s\S*$/, '') + (p.price > 0 ? ` Desde ${money(p.price)}/m².` : '.') + ' Envío desde Monterrey a todo México.';
+  const lead = `${kw} ${p.name}: ${first.charAt(0).toLowerCase()}${first.slice(1)}`;
   alt = `${p.name}, ${kw.toLowerCase()} ISHOKA`;
   cover = p.images[0];
   // Rendimiento por pieza para la calculadora (de "(3 m²)" o de las medidas en cm)
@@ -38,6 +38,11 @@ if (kind === 'product') {
   const sheets = p.presentation.match(/Caja \((\d+) paneles\)/);
   if (sheets) perUnit = Math.round(parseInt(sheets[1]) * 0.72 * 100) / 100;
   if (p.category === 'rattan' || p.category === 'celosias') perUnit = 0; // se venden por rollo / pieza decorativa
+  // Meta descripción: precio por m² solo cuando se vende por caja (el precio de Shopify es el de la caja); en lo demás, precio sin unidad.
+  const boxed = unit === 'caja' && perUnit > 0 && p.price > 0;
+  const priceText = p.price > 0 ? ` ${boxed ? `${money(p.price > 5000 ? p.price / perUnit : p.price)} por m²` : `Precio: ${money(p.price)}`}, IVA incluido.` : '';
+  const short = lead.length <= 90 ? lead.replace(/\.$/, '') : lead.slice(0, 90).replace(/\s\S*$/, '').replace(/[,;:]?(\s(y|e|o|con|de|del|la|el|los|las|que|un|una|en|para|por|su|a))*$/i, '');
+  desc = `${short}.${priceText} Envío desde Monterrey a todo México.`;
   const offer = p.price > 0 ? { '@type': 'Offer', priceCurrency: 'MXN', price: v.price, availability: v.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', itemCondition: 'https://schema.org/NewCondition', url: url(`/store/${p.slug}`), seller: { '@type': 'Organization', name: 'ISHOKA' } } : undefined;
   jsonld = [
     { '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.code || undefined, mpn: p.code || undefined, category: kw, description: p.description,
@@ -47,7 +52,11 @@ if (kind === 'product') {
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ['Materiales', '/store/all'], [catLabel(p.category), `/store/${p.category}`], [p.name, `/store/${p.slug}`]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: url(u) })) },
   ];
 }
-const related = p ? products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 3) : [];
+// Relacionados: los modelos que siguen en el catálogo (así cada ficha enseña otros), en filas completas de 3
+const hermanos = p ? products.filter((x) => x.category === p.category) : [];
+const pos = hermanos.indexOf(p);
+const siguientes = [...hermanos.slice(pos + 1), ...hermanos.slice(0, Math.max(pos, 0))];
+const related = siguientes.slice(0, siguientes.length >= 6 ? 6 : 3);
 const v0 = p?.shopify.variants[0];
 const canBuy = p && p.price > 0 && v0.available;
 // Precio: Shopify cobra por unidad de venta (caja o pieza). Piedra flexible se vende por caja completa (redondeo hacia arriba).
@@ -73,17 +82,17 @@ const crumbs = cat === 'all' ? [['Materiales', '/store/all']] : [['Materiales', 
           <dl class="specs">
             <dt>Tipo</dt><dd><a href={`/store/${p.category}`} style="text-decoration:underline">{CATEGORY_KW[p.category] || catLabel(p.category)}</a></dd>
             {p.presentation && <><dt>Presentación</dt><dd>{p.presentation}</dd></>}
-            {p.size ? <><dt>Medidas</dt><dd>{p.size}</dd></> : p.category === 'piedra-flexible' && <><dt>Medidas</dt><dd>Hoja 120 × 60 cm (0.72 m²)</dd></>}
-            {unit === 'caja' && perUnit > 0 && <><dt>Rendimiento</dt><dd>{perUnit} m² por caja</dd></>}
-            {p.code && <><dt>Código</dt><dd>{p.code}</dd></>}
+            {p.size ? <><dt>Medidas</dt><dd class="num">{p.size}</dd></> : p.category === 'piedra-flexible' && <><dt>Medidas</dt><dd class="num">Hoja 120 × 60 cm (0.72 m²)</dd></>}
+            {unit === 'caja' && perUnit > 0 && <><dt>Rendimiento</dt><dd class="num">{perUnit} m² por caja</dd></>}
+            {p.code && <><dt>Código</dt><dd class="num">{p.code}</dd></>}
           </dl>
           {FICHAS[p.category] && <a class="pill" style="margin-top:14px" href={FICHAS[p.category]} download>Descargar ficha técnica <Icon name="out" /></a>}
           </div></details>
         {p.price > 0 && isBox && <>
-          <div class="row"><span>Precio x m² <small>IVA incl.</small></span><span>{money(m2Price)}</span></div>
-          <div class="row"><span>Caja ({sheetsPerBox} hojas · {perUnit} m²)</span><span>{money(boxPrice)}</span></div>
+          <div class="row"><span>Precio x m² <small>IVA incl.</small></span><span class="num">{money(m2Price)}</span></div>
+          <div class="row"><span>Caja ({sheetsPerBox} hojas · {perUnit} m²)</span><span class="num">{money(boxPrice)}</span></div>
         </>}
-        {p.price > 0 && !isBox && <div class="row"><span>Precio <small>IVA incl.</small></span><span>{money(unitPrice)}</span></div>}
+        {p.price > 0 && !isBox && <div class="row"><span>Precio <small>IVA incl.</small></span><span class="num">{money(unitPrice)}</span></div>}
         {p.price <= 0 && <div class="row"><span>Precio</span><span>Bajo cotización</span></div>}
         {canBuy && variants.length > 1 && (
           <div class="row variants" role="radiogroup" aria-label="Color"><span>Color</span><span class="vpills">{variants.map((v, i) => <button type="button" class="pill" class:list={{ dark: i === 0 }} role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-pick={v.id}>{v.title}</button>)}</span></div>
@@ -98,18 +107,20 @@ const crumbs = cat === 'all' ? [['Materiales', '/store/all']] : [['Materiales', 
         {canBuy ? (<>
           <div class="row buy" data-buy data-price={boxPrice} data-per={perUnit} data-unit={unit}>
             <span class="stepper"><button data-step="-1" aria-label="Menos"><Icon name="minus" size={18} /></button><input data-qty type="number" min="1" max="999" value="1" aria-label={isBox ? 'Cajas' : 'Piezas'} /><button data-step="1" aria-label="Más"><Icon name="plus" size={18} /></button><span data-qty-label>{unit}</span></span>
-            <span>Total <strong data-total>{money(boxPrice)}</strong></span>
+            <span>Total <strong class="num" data-total>{money(boxPrice)}</strong></span>
           </div>
           <div class="row buy actions">
             <button class="pill" data-add-to-cart data-variant={variants[0]?.id || v0.id}>Añadir al carrito</button>
-            <button class="pill dark" data-buy-now data-variant={variants[0]?.id || v0.id}>Comprar ahora <Icon name="right" /></button>
+            <button class="pill act" data-buy-now data-variant={variants[0]?.id || v0.id}>Comprar ahora <Icon name="right" /></button>
           </div>
+          <a class="row help" href="/muestras" data-muestra-add data-variant={variants[0]?.id || v0.id}><span>Pedir muestra de este acabado</span><Icon name="plus" /></a>
           <a class="row help" href={wa(`Hola, tengo una duda sobre ${p.name}${p.code ? ' (' + p.code + ')' : ''}.`)} rel="noopener"><span>¿Dudas? Escríbenos por WhatsApp</span><Icon name="out" /></a>
         </>) : (
           <div class="row buy">
             <span>{p.price > 0 ? 'Agotado' : 'Precio por proyecto'}</span>
-            <a class="pill dark" href={wa(`Hola, quiero cotizar ${p.name}${p.code ? ' (' + p.code + ')' : ''}.`)} rel="noopener">Cotizar por WhatsApp <Icon name="out" /></a>
+            <a class="pill act" href={wa(`Hola, quiero cotizar ${p.name}${p.code ? ' (' + p.code + ')' : ''}.`)} rel="noopener">Cotizar por WhatsApp <Icon name="out" /></a>
           </div>
+          <a class="row help" href="/muestras" data-muestra-add data-variant={v0.id}><span>Pedir muestra de este acabado</span><Icon name="plus" /></a>
         )}
       </div>
       <div class="slider" data-slider>

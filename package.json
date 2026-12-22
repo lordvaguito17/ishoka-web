@@ -7,7 +7,8 @@
     "webp": "node scripts/webp.mjs",
     "prebuild": "node scripts/webp.mjs",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "brand": "node scripts/brand-assets.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14",
