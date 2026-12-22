@@ -25,11 +25,15 @@ export function origenDe(o) {
   return { ultimo: pick(u), primero: pick(p), pagina: limpio(o && o.pagina, 200) };
 }
 
+export const origenValido = (request) => {
+  const origin = request.headers.get('origin');
+  return !origin || /^https:\/\/(www\.)?ishoka\.mx$/.test(origin) || origin.includes('localhost');
+};
+
 /** Método, origen y secretos: devuelve la respuesta de error, o null si se puede seguir. */
 export function revisarEntrada(request, env) {
   if (request.method !== 'POST') return json({ ok: false, error: 'metodo' }, 405);
-  const origin = request.headers.get('origin');
-  if (origin && !/^https:\/\/(www\.)?ishoka\.mx$/.test(origin) && !origin.includes('localhost')) return json({ ok: false, error: 'origen' }, 403);
+  if (!origenValido(request)) return json({ ok: false, error: 'origen' }, 403);
   if (!env.TURNSTILE_SECRET || !env.N8N_WEBHOOK_URL || !env.N8N_WEBHOOK_TOKEN) return json({ ok: false, error: 'no_configurado' }, 503);
   return null;
 }

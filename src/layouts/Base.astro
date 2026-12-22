@@ -61,10 +61,12 @@ const org = {
     <div class="foot-news">
       <p>Forma parte de Ishōka y recibe 10% de descuento en tu primera compra.</p>
       <form class="sub" data-newsletter>
-        <input type="email" name="email" placeholder="Tu correo electrónico" required aria-label="Correo electrónico" />
+        <input type="email" name="correo" placeholder="Tu correo electrónico" required autocomplete="email" maxlength="160" aria-label="Correo electrónico" />
+        <input name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only" />
         <button class="pill dark">Suscribirse <Icon name="right" /></button>
+        <label class="sub-ok"><input type="checkbox" name="acepta" value="1" required /> <span>Acepto el <a href="/privacy-policy">aviso de privacidad</a> y recibir novedades y promociones por correo.</span></label>
       </form>
-      <p class="sub-msg" data-newsletter-msg role="status" hidden>¡Gracias! Te escribiremos pronto.</p>
+      <p class="sub-msg" data-newsletter-msg role="status" hidden></p>
     </div>
     <div class="foot-cols">
       <div class="cell foot-brand"><a href="/" aria-label="ISHOKA, inicio"><Logo variant="symbol" decorative /></a><span>© {new Date().getFullYear()} ISHOKA</span></div>

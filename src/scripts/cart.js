@@ -1,4 +1,5 @@
 // Carrito con Shopify Storefront API (sin dependencias).
+import { wa } from '../data/site.js';
 const DOMAIN = import.meta.env.PUBLIC_SHOPIFY_DOMAIN;
 const TOKEN = import.meta.env.PUBLIC_SHOPIFY_STOREFRONT_TOKEN;
 const VERSION = import.meta.env.PUBLIC_SHOPIFY_API_VERSION || '2026-07';
@@ -95,8 +96,19 @@ document.addEventListener('click', async (e) => {
     }
   } catch (err) { console.error(err); alert('No se pudo actualizar el carrito. Intenta de nuevo.'); }
 });
-document.querySelector('[data-newsletter]')?.addEventListener('submit', (e) => {
-  e.preventDefault(); // TODO: conectar a Shopify Customer (newsletter) o servicio de email
-  e.target.hidden = true; document.querySelector('[data-newsletter-msg]').hidden = false;
+// 10% de descuento: el correo se guarda en HubSpot (/api/suscripcion). Solo da las gracias si de verdad se guardó.
+document.querySelector('[data-newsletter]')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target, msg = document.querySelector('[data-newsletter-msg]'), btn = form.querySelector('button');
+  const datos = Object.fromEntries(new FormData(form));
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/suscripcion', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...datos, pagina: location.href }) });
+    if (!r.ok) throw new Error(r.status);
+    form.hidden = true; msg.textContent = '¡Gracias! Ya quedó registrado tu correo.';
+  } catch {
+    const a = Object.assign(document.createElement('a'), { href: wa(`Hola, quiero mi 10% de descuento. Mi correo es ${datos.correo}`), rel: 'noopener', textContent: 'Pídelo por WhatsApp' });
+    msg.replaceChildren('No pudimos guardar tu correo. ', a);
+  } finally { btn.disabled = false; msg.hidden = false; }
 });
 getCart().then(render).catch(() => render(null));

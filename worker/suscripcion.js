@@ -1,0 +1,35 @@
+// POST /api/suscripcion · formulario "10% de descuento" del pie de página
+// Manda el correo directo a un formulario de HubSpot (Forms API: no lleva llaves secretas), sin pasar por n8n.
+// En HubSpot el contacto queda con "ISHOKA-web-suscripcion" como formulario y con la página y UTM de donde vino.
+import { limpio, json, origenValido } from './comun.js';
+
+const PORTAL = '52458220';
+const TEXTO = 'Acepto el aviso de privacidad y recibir por correo novedades y promociones de ISHOKA.';
+
+export async function suscripcion(request, env) {
+  if (request.method !== 'POST') return json({ ok: false, error: 'metodo' }, 405);
+  if (!origenValido(request)) return json({ ok: false, error: 'origen' }, 403);
+  let b;
+  try { b = await request.json(); } catch { return json({ ok: false, error: 'json' }, 400); }
+  if (limpio(b?.sitio_web)) return json({ ok: true }); // trampa para bots
+  const correo = limpio(b?.correo, 160).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return json({ ok: false, error: 'correo' }, 400);
+  if (!b.acepta) return json({ ok: false, error: 'aviso_privacidad' }, 400);
+  if (!env.HUBSPOT_FORM_SUSCRIPCION) return json({ ok: false, error: 'no_configurado' }, 503);
+
+  // Solo se acepta una dirección de este sitio como página de origen
+  let pagina = 'https://ishoka.mx/';
+  try { const u = new URL(limpio(b.pagina, 1000)); if (/^(www\.)?ishoka\.mx$/.test(u.hostname)) pagina = u.href; } catch {}
+  const r = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${PORTAL}/${env.HUBSPOT_FORM_SUSCRIPCION}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      fields: [{ objectTypeId: '0-1', name: 'email', value: correo }],
+      context: { pageUri: pagina, pageName: 'ISHOKA · Suscripción 10%', ipAddress: request.headers.get('cf-connecting-ip') || undefined },
+      legalConsentOptions: { consent: { consentToProcess: true, text: TEXTO } },
+    }),
+  }).catch(() => null);
+  if (r && r.ok) return json({ ok: true });
+  console.error('HubSpot suscripcion', r ? `${r.status} ${(await r.text()).replaceAll(correo, '[correo]').slice(0, 500)}` : 'sin respuesta');
+  return json({ ok: false, error: 'hubspot' }, 502);
+}
