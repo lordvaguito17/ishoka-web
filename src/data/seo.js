@@ -154,6 +154,27 @@ export const LOCAL = [
     ],
   },
   {
+    slug: 'piedra-flexible-travertino',
+    cats: ['piedra-flexible'],
+    match: /travertino/i,
+    title: 'Piedra flexible tipo travertino: modelos y precio | ISHOKA',
+    description: 'Piedra flexible tipo travertino en beige, marfil, blanco, negro y terracota. Compara 10 modelos con precio por m², para interior y exterior. Pide tu muestra.',
+    h1: 'Piedra flexible tipo travertino',
+    links: [['Cuánto cuesta la piedra flexible por m²', '/news/piedra-flexible-precio-m2'], ['Ver toda la piedra flexible', '/store/piedra-flexible'], ['Cómo usar travertino en un proyecto', '/news/case-study-soft-stone'], ['Piedra flexible para exterior', '/news/piedra-flexible-exterior-fachadas'], ['Pedir muestras', '/muestras']],
+    intro: [
+      'La piedra flexible tipo travertino reproduce las vetas y el poro del travertino natural en una hoja ligera que se corta con herramienta común y se curva sobre columnas y esquinas redondeadas. Aquí están todos los modelos de ISHOKA con su precio por m², IVA incluido.',
+      'Para un muro sereno, empieza por Travertino Luz, Niebla o Lino, de vetas finas. Travertino Miel y Almendra tienen veta vertical y tono cálido. Si buscas más movimiento, mira Fosilizado y Lunar. Travertino Solido viene en beige, blanco, negro y terracota, y es el de menor precio de la familia.',
+      'Cada hoja mide 120 × 60 cm (0.72 m²) y se vende por caja de 11 hojas, que cubre 7.92 m². El tono en pantalla puede variar, así que conviene pedir la muestra antes de comprar.',
+    ],
+    faq: [
+      ['¿La piedra flexible tipo travertino es travertino natural?', 'No es una placa cortada de travertino. Es una lámina delgada de material mineral modificado (MCM) que reproduce su color, veta y textura con mucho menos peso.'],
+      ['¿Se puede usar en fachadas?', 'Sí, la piedra flexible se usa en interior y exterior. El muro debe estar firme, seco y nivelado, y el adhesivo debe ser apto para exterior.'],
+      ['¿Sirve para columnas y muros curvos?', 'Sí. La hoja se curva, por lo que puede cubrir columnas y esquinas redondeadas. Mándanos el diámetro o una foto y te decimos qué modelo conviene.'],
+      ['¿Cuántas cajas necesito?', 'Mide el muro, resta puertas y ventanas, suma 10% por cortes y divide entre 7.92 m². Redondea hacia arriba, porque se vende por caja completa.'],
+      ['¿Puedo ver el material antes de comprar?', 'Sí. Puedes elegir 5 muestras en ishoka.mx/muestras o agendar una visita al showroom de Monterrey en ishoka.mx/agenda.'],
+    ],
+  },
+  {
     slug: 'paneles-decorativos-monterrey',
     cats: ['charcoal', 'flexible', 'pu', 'aluminio', 'acrilicos'],
     title: 'Paneles decorativos para pared en Monterrey | ISHOKA',

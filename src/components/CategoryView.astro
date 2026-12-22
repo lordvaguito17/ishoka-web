@@ -7,7 +7,7 @@ import Pill from './Pill.astro';
 import { categories } from '../data/content.js';
 const { current = 'all', list, seo, path, crumbs = [] } = Astro.props;
 const LINKS = {
-  'piedra-flexible': [['Piedra flexible en Monterrey', '/piedra-flexible-monterrey'], ['Cómo usar travertino en piedra flexible', '/news/case-study-soft-stone'], ['Piedra flexible para exterior y fachadas', '/news/piedra-flexible-exterior-fachadas']],
+  'piedra-flexible': [['Piedra flexible en Monterrey', '/piedra-flexible-monterrey'], ['Piedra flexible tipo travertino', '/piedra-flexible-travertino'], ['Cuánto cuesta por m²', '/news/piedra-flexible-precio-m2'], ['Cómo usar travertino en piedra flexible', '/news/case-study-soft-stone'], ['Piedra flexible para exterior y fachadas', '/news/piedra-flexible-exterior-fachadas']],
   charcoal: [['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey'], ['Ideas de muros decorativos', '/news/muros-decorativos-materiales'], ['Lambrín en Monterrey', '/lambrin-monterrey']],
   flexible: [['Lambrín en Monterrey', '/lambrin-monterrey'], ['Lambrín WPC vs. madera', '/news/lambrin-wpc-vs-madera'], ['Ideas de muros decorativos', '/news/muros-decorativos-materiales'], ['Panel WPC imitación mármol', '/store/charcoal'], ['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey']],
   celosias: [['Ideas de muros decorativos', '/news/muros-decorativos-materiales']],
@@ -18,7 +18,7 @@ const LINKS = {
   all: [['Piedra flexible en Monterrey', '/piedra-flexible-monterrey'], ['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey'], ['Ideas de muros decorativos', '/news/muros-decorativos-materiales']],
   '': [['Ver toda la piedra flexible', '/store/piedra-flexible'], ['Ver todos los materiales', '/store/all'], ['Visitar el showroom', '/stockists']],
 };
-const links = LINKS[current] || [];
+const links = seo.links || LINKS[current] || [];
 const fillers = ['/img/QjZnt1DhOywrQwa4fIhL3BlhINw.webp', '/img/z9dG5NEMOdcn37ASjAHIHjULs.webp'];
 const url = (p) => new URL(p, Astro.site).toString();
 const jsonld = [
