@@ -4,6 +4,8 @@ const DOMAIN = import.meta.env.PUBLIC_SHOPIFY_DOMAIN;
 const TOKEN = import.meta.env.PUBLIC_SHOPIFY_STOREFRONT_TOKEN;
 const VERSION = import.meta.env.PUBLIC_SHOPIFY_API_VERSION || '2026-07';
 const KEY = 'ishoka_cart_id';
+const CODE = 'ishoka_codigo'; // código del 10% que recibió al suscribirse; se manda al pago de Shopify
+const codes = () => (localStorage.getItem(CODE) ? [localStorage.getItem(CODE)] : []);
 const fmt = (a) => new Intl.NumberFormat('es-MX', { style: 'currency', currency: a?.currencyCode || 'MXN' }).format(Number(a?.amount || 0));
 const $ = (s) => document.querySelector(s);
 
@@ -40,11 +42,17 @@ async function add(variantId, quantity) {
     cart = d.cartLinesAdd.cart;
   }
   if (!cart) {
-    const d = await gql(`mutation($lines: [CartLineInput!]!) { cartCreate(input: { lines: $lines }) { cart { ${CART} } userErrors { message } } }`, { lines });
+    const d = await gql(`mutation($lines: [CartLineInput!]!, $codes: [String!]) { cartCreate(input: { lines: $lines, discountCodes: $codes }) { cart { ${CART} } userErrors { message } } }`, { lines, codes: codes() });
     cart = d.cartCreate.cart;
     if (cart) localStorage.setItem(KEY, cart.id);
   }
   return cart;
+}
+async function applyCode(codigo) {
+  localStorage.setItem(CODE, codigo);
+  const id = localStorage.getItem(KEY);
+  if (!id) return;
+  await gql(`mutation($id: ID!, $codes: [String!]!) { cartDiscountCodesUpdate(cartId: $id, discountCodes: $codes) { userErrors { message } } }`, { id, codes: [codigo] });
 }
 async function remove(lineId) {
   const d = await gql(`mutation($id: ID!, $ids: [ID!]!) { cartLinesRemove(cartId: $id, lineIds: $ids) { cart { ${CART} } } }`, { id: localStorage.getItem(KEY), ids: [lineId] });
@@ -84,7 +92,7 @@ document.addEventListener('click', async (e) => {
       // Compra directa: carrito nuevo solo con este producto y directo al pago de Shopify
       const q = Number(document.querySelector('[data-qty]')?.value || 1);
       const label = t.innerHTML; t.disabled = true; t.textContent = 'Abriendo pago…';
-      const d = await gql(`mutation($lines: [CartLineInput!]!) { cartCreate(input: { lines: $lines }) { cart { checkoutUrl } userErrors { message } } }`, { lines: [{ merchandiseId: gid(t.dataset.variant), quantity: q }] }).catch((err) => { t.disabled = false; t.innerHTML = label; throw err; });
+      const d = await gql(`mutation($lines: [CartLineInput!]!, $codes: [String!]) { cartCreate(input: { lines: $lines, discountCodes: $codes }) { cart { checkoutUrl } userErrors { message } } }`, { lines: [{ merchandiseId: gid(t.dataset.variant), quantity: q }], codes: codes() }).catch((err) => { t.disabled = false; t.innerHTML = label; throw err; });
       const u = d.cartCreate.cart?.checkoutUrl;
       if (!u) throw new Error(d.cartCreate.userErrors?.map((x) => x.message).join('; ') || 'sin checkout');
       location.href = u; return;
@@ -105,7 +113,13 @@ document.querySelector('[data-newsletter]')?.addEventListener('submit', async (e
   try {
     const r = await fetch('/api/suscripcion', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...datos, pagina: location.href }) });
     if (!r.ok) throw new Error(r.status);
-    form.hidden = true; msg.textContent = '¡Gracias! Ya quedó registrado tu correo.';
+    const { codigo } = await r.json();
+    form.hidden = true;
+    if (codigo) {
+      const c = Object.assign(document.createElement('strong'), { className: 'codigo', textContent: codigo });
+      msg.replaceChildren('¡Gracias! Tu código de 10% es ', c, '. Se aplica solo al pagar tu primera compra.');
+      applyCode(codigo).catch(console.error);
+    } else msg.textContent = '¡Gracias! Ya quedó registrado tu correo.';
   } catch {
     const a = Object.assign(document.createElement('a'), { href: wa(`Hola, quiero mi 10% de descuento. Mi correo es ${datos.correo}`), rel: 'noopener', textContent: 'Pídelo por WhatsApp' });
     msg.replaceChildren('No pudimos guardar tu correo. ', a);
