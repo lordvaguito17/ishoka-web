@@ -25,7 +25,7 @@ if (kind === 'product') {
   const dup = products.some((x) => x.name === p.name && x.slug !== p.slug);
   title = `${p.name}${dup && p.code ? ' ' + p.code : ''} · ${kw} | ISHOKA`;
   const first = (p.description.match(/^[^.]+\./) || [p.description])[0];
-  desc = `${kw} ${p.name}: ${first.charAt(0).toLowerCase()}${first.slice(1)}`.slice(0, 98).replace(/\s\S*$/, '') + (p.price > 0 ? ` Desde ${money(p.price)}/m².` : '.') + ' Envío desde Monterrey a todo México.';
+  const lead = `${kw} ${p.name}: ${first.charAt(0).toLowerCase()}${first.slice(1)}`;
   alt = `${p.name}, ${kw.toLowerCase()} ISHOKA`;
   cover = p.images[0];
   // Rendimiento por pieza para la calculadora (de "(3 m²)" o de las medidas en cm)
@@ -38,6 +38,11 @@ if (kind === 'product') {
   const sheets = p.presentation.match(/Caja \((\d+) paneles\)/);
   if (sheets) perUnit = Math.round(parseInt(sheets[1]) * 0.72 * 100) / 100;
   if (p.category === 'rattan' || p.category === 'celosias') perUnit = 0; // se venden por rollo / pieza decorativa
+  // Meta descripción: precio por m² solo cuando se vende por caja (el precio de Shopify es el de la caja); en lo demás, precio sin unidad.
+  const boxed = unit === 'caja' && perUnit > 0 && p.price > 0;
+  const priceText = p.price > 0 ? ` ${boxed ? `${money(p.price > 5000 ? p.price / perUnit : p.price)} por m²` : `Precio: ${money(p.price)}`}, IVA incluido.` : '';
+  const short = lead.length <= 90 ? lead.replace(/\.$/, '') : lead.slice(0, 90).replace(/\s\S*$/, '').replace(/[,;:]?(\s(y|e|o|con|de|del|la|el|los|las|que|un|una|en|para|por|su|a))*$/i, '');
+  desc = `${short}.${priceText} Envío desde Monterrey a todo México.`;
   const offer = p.price > 0 ? { '@type': 'Offer', priceCurrency: 'MXN', price: v.price, availability: v.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', itemCondition: 'https://schema.org/NewCondition', url: url(`/store/${p.slug}`), seller: { '@type': 'Organization', name: 'ISHOKA' } } : undefined;
   jsonld = [
     { '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.code || undefined, mpn: p.code || undefined, category: kw, description: p.description,
