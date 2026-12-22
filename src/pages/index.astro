@@ -24,7 +24,7 @@ const I = (n) => `/img/${n}`;
       <button class="badge" data-scroll-news aria-label="10% de descuento al suscribirte">10%</button>
     </div>
   </section>
-  <Marquee text="EXPLORA LA COLECCIÓN" />
+  <Marquee items={['Explora la colección', 'Envíos a todo México', 'Kit de 5 muestras a elegir', 'Precios con IVA incluido', 'Showroom en Monterrey']} />
   <h2 class="sr-only">Acabados arquitectónicos ISHOKA</h2>
   <section class="big-text">
     <img src={I('B3BJhlaorkpbIXwhJOQUwxBx8.webp')} srcset={srcset(I('B3BJhlaorkpbIXwhJOQUwxBx8.webp'))} sizes="100vw" decoding="async" alt="" loading="lazy" />
@@ -32,7 +32,7 @@ const I = (n) => `/img/${n}`;
   </section>
   <h2 class="sr-only">Materiales destacados</h2>
   <ProductGrid list={products.filter((x) => x.slug !== 'cuarcita-plata-1').slice(3, 14)} fillers={[I('XOlX48nc1sSLdj4JgOO1mIR4ZA.webp')]} eager={0} />
-  <div class="wide-img"><img src={I('RIP2Jnzrcrs4umG53Zdrgzroyg.webp')} srcset={srcset(I('RIP2Jnzrcrs4umG53Zdrgzroyg.webp'))} sizes="100vw" decoding="async" alt="Baño con panel PU 3D ISHOKA en muro y tina" loading="lazy" /></div>
+  <a class="wide-img" href="/store/pu" aria-label="Explorar Panel PU"><img src={I('RIP2Jnzrcrs4umG53Zdrgzroyg.webp')} srcset={srcset(I('RIP2Jnzrcrs4umG53Zdrgzroyg.webp'))} sizes="100vw" decoding="async" alt="Baño con panel PU 3D ISHOKA en muro y tina" loading="lazy" /></a>
   <section class="split">
     <div class="media"><img src={I('NYPbXArgag1p07OwIGv5GqYNg.webp')} srcset={srcset(I('NYPbXArgag1p07OwIGv5GqYNg.webp'))} sizes="(max-width: 810px) 100vw, 50vw" decoding="async" alt="Celosía de cemento ISHOKA" loading="lazy" /></div>
     <div class="center-copy">
