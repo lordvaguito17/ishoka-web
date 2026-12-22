@@ -1,5 +1,39 @@
 // Artículos de Guías & Diseño (reemplazan el texto de relleno de Framer). Cada bloque: ['h', texto] o ['p', texto].
+import products from './products.json';
+import { money } from './site.js';
+
+// Guía de precios: los importes salen de products.json (precio por caja ÷ 7.92 m²), así se actualizan con la sincronización de Shopify.
+const CAJA_M2 = 7.92;
+const PIEDRA = products.filter((p) => p.category === 'piedra-flexible' && p.price > 5000)
+  .map((p) => ({ name: p.name, box: p.price, m2: p.price / CAJA_M2 })).sort((a, b) => a.m2 - b.m2);
+const barata = PIEDRA[0], cara = PIEDRA[PIEDRA.length - 1];
+const rango = (min, max) => PIEDRA.filter((p) => p.m2 >= min && p.m2 < max);
+const nombres = (l) => new Intl.ListFormat('es-MX').format([...new Set(l.map((p) => p.name))]);
+const deA = (l) => (money(l[0].m2) === money(l[l.length - 1].m2) ? money(l[0].m2) : `${money(l[0].m2)} a ${money(l[l.length - 1].m2)}`);
+const TRAMOS = [['Los más accesibles', rango(0, 1200)], ['Precio intermedio', rango(1200, 1660)], ['El resto de la colección', rango(1660, Infinity)]]
+  .filter(([, l]) => l.length).map(([t, l]) => ['p', `${t}, ${deA(l)} por m²: ${nombres(l)}.`]);
+
 export const ARTICLES = {
+  'piedra-flexible-precio-m2': {
+    title: '¿Cuánto cuesta la piedra flexible por m²?',
+    description: `Precio de la piedra flexible en México: en ISHOKA va de ${money(barata.m2)} a ${money(cara.m2)} por m², IVA incluido. Precio por caja, ejemplo y qué más sumar.`,
+    related: ['piedra-flexible'],
+    body: [
+      ['p', `En ISHOKA la piedra flexible cuesta de ${money(barata.m2)} a ${money(cara.m2)} por m², con IVA incluido. Se vende por caja completa de 11 hojas de 120 × 60 cm, que cubre ${CAJA_M2} m², así que la caja va de ${money(barata.box)} a ${money(cara.box)}. El envío y la instalación se cotizan aparte.`],
+      ['h', 'Precio por modelo'],
+      ...TRAMOS,
+      ['h', 'Cómo comparar precios sin equivocarte'],
+      ['p', 'Hay tiendas que publican el precio por hoja, otras por caja y otras por m². Para compararlos, divide el precio entre los m² que cubre. Una hoja de 120 × 60 cm cubre 0.72 m², de modo que su precio por m² es el precio de la hoja dividido entre 0.72. Revisa también si incluye IVA y cuántas hojas trae la caja.'],
+      ['h', 'Ejemplo: un muro de 3 × 2.5 m'],
+      ['p', `El muro mide 7.5 m². Con 10% extra por cortes necesitas 8.25 m², es decir 2 cajas (15.84 m²). Con ${barata.name} serían ${money(barata.box * 2)} de material, IVA incluido. Las hojas que sobran sirven como repuesto o para otro muro.`],
+      ['h', 'Qué más hay que sumar'],
+      ['p', 'Al material agrégale el adhesivo, la preparación del muro si no está firme y nivelado, el envío y la mano de obra. El envío depende de cada compra y la instalación de cada proyecto: altura, curvas, esquinas y estado de la base.'],
+      ['h', '¿Por qué unos modelos cuestan más?'],
+      ['p', 'El precio cambia según el modelo y su acabado. Si el presupuesto manda, empieza por los del primer grupo y usa los demás en el muro que quieres destacar.'],
+      ['h', 'Cotiza tu proyecto'],
+      ['p', 'La calculadora de cada producto convierte tus m² en cajas. Si prefieres que lo hagamos nosotros, mándanos medidas y fotos por WhatsApp. También puedes pedir 5 muestras en ishoka.mx/muestras antes de decidir.'],
+    ],
+  },
   'lambrin-wpc-vs-madera': {
     title: 'Lambrín WPC vs. lambrín de madera: cuál elegir',
     description: 'Diferencias entre lambrín WPC y lambrín de madera: humedad, mantenimiento, instalación, apariencia y dónde conviene cada uno en muros y plafones.',
