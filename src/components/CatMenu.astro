@@ -1,0 +1,8 @@
+---
+import { categories } from '../data/content.js';
+const { current } = Astro.props;
+---
+<nav class="catbig" aria-label="Categorías">
+  <a href="/store/all" aria-current={current === 'all' ? 'page' : undefined}>Mostrar todo</a>
+  {categories.map((c) => <a href={`/store/${c.slug}`} class:list={{ off: c.count === 0 }} aria-current={current === c.slug ? 'page' : undefined}>{c.label}</a>)}
+</nav>

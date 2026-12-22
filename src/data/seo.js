@@ -6,7 +6,7 @@ export const CATEGORY_SEO = {
     description: 'Recubrimientos para pared: piedra flexible, lambrín WPC, panel tipo mármol, paneles 3D, acero, acrílicos y celosías. Envío desde Monterrey.',
     h1: 'Materiales arquitectónicos',
     intro: [
-      'Superficies para muros, fachadas, plafones y mobiliario que se instalan rápido y pesan una fracción de la piedra, el mármol o el metal que imitan. Todos los precios están por m² y puedes comprar en línea o pedir una cotización por proyecto.',
+      'Superficies para muros, fachadas, plafones y mobiliario que se instalan rápido y pesan una fracción de la piedra, el mármol o el metal que imitan. La piedra flexible muestra su precio por m². Puedes comprar en línea o pedir una cotización por proyecto.',
     ],
   },
   'piedra-flexible': {
