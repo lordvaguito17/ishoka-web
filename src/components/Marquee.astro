@@ -1,5 +1,6 @@
 ---
-const { text } = Astro.props;
-const items = Array.from({ length: 12 }, () => text);
+// text: una frase repetida; items: varias frases que se alternan
+const { text, items = [text] } = Astro.props;
+const vuelta = Array.from({ length: Math.ceil(12 / items.length) }, () => items).flat();
 ---
-<div class="marquee" aria-hidden="true"><div class="track">{items.map((t) => <span>{t}</span>)}{items.map((t) => <span>{t}</span>)}</div></div>
+<div class="marquee" aria-hidden="true"><div class="track">{[...vuelta, ...vuelta].map((t) => <span>{t}</span>)}</div></div>

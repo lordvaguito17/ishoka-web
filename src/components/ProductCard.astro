@@ -9,9 +9,10 @@ const box = /Caja \((\d+) paneles\)/.exec(p.presentation || '');
 const m2 = box && p.price > 5000 ? p.price / (Number(box[1]) * 0.72) : p.price;
 // Para los filtros: valores del modelo y foto de cada color (al filtrar por color, la tarjeta enseña ese color)
 const colores = coloresDe(p).filter((c) => c.tono && c.image).map((c) => ({ ...c, image: img(c.image, 800) }));
+const nColores = coloresDe(p).length;
 const datos = JSON.stringify({ f: filtrosDe(p), colores, m2: precioM2(p), precio: p.price });
 ---
 <a class="cell pcard" href={`/store/${p.slug}`} data-filtros={filtrar ? datos : undefined}>
   <div class="pimg"><img src={img(p.images[0], 800)} srcset={srcset(p.images[0])} sizes="(max-width: 810px) 50vw, 33vw" alt={`${p.name}, ${(CATEGORY_KW[p.category] || catLabel(p.category)).toLowerCase()} ISHOKA`} loading={eager ? 'eager' : 'lazy'} decoding="async" width="800" height="800" /></div>
-  <div class="pmeta"><div><span data-name>{p.name}</span><span class="num">{p.price > 0 ? money(m2) + (box ? ' /m²' : '') : 'Cotizar'}</span></div><span class="tag">New</span></div>
+  <div class="pmeta"><div><span data-name>{p.name}</span><span class="num">{p.price > 0 ? money(m2) + (box ? ' /m²' : '') : 'Cotizar'}</span></div>{nColores > 1 && <span class="tag">{nColores} colores</span>}</div>
 </a>

@@ -52,7 +52,11 @@ if (kind === 'product') {
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ['Materiales', '/store/all'], [catLabel(p.category), `/store/${p.category}`], [p.name, `/store/${p.slug}`]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: url(u) })) },
   ];
 }
-const related = p ? products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 3) : [];
+// Relacionados: los modelos que siguen en el catálogo (así cada ficha enseña otros), en filas completas de 3
+const hermanos = p ? products.filter((x) => x.category === p.category) : [];
+const pos = hermanos.indexOf(p);
+const siguientes = [...hermanos.slice(pos + 1), ...hermanos.slice(0, Math.max(pos, 0))];
+const related = siguientes.slice(0, siguientes.length >= 6 ? 6 : 3);
 const v0 = p?.shopify.variants[0];
 const canBuy = p && p.price > 0 && v0.available;
 // Precio: Shopify cobra por unidad de venta (caja o pieza). Piedra flexible se vende por caja completa (redondeo hacia arriba).
