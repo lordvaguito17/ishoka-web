@@ -10,13 +10,15 @@ import { news, img, srcset } from '../data/content.js';
 import { wa } from '../data/site.js';
 import { WORD } from '../data/logo.js';
 import { PRECIO_KIT, MAX_MUESTRAS } from '../data/muestras.js';
-import { HOJAS, MODELOS, MATERIALES, ESPACIOS, FAQ, DESDE, cuantos } from '../data/portada.js';
+import { HOJAS, TEXTURAS, MODELOS, MATERIALES, ESPACIOS, FAQ, DESDE, cuantos } from '../data/portada.js';
 const portada = '/img/Rfp8hNNHTEIaiaCXGLptWWSEAY.webp';
 const estudio = '/img/eQQHVQ7R0yxxfChmXoFC6T7WcE.webp';
 const guias = ['piedra-flexible-precio-m2', 'piedra-flexible-exterior-fachadas', 'case-study-soft-stone'].map((s) => news.find((n) => n.slug === s));
 // La palabra ISHOKA letra por letra: la O y la A llevan dos trazos (contorno y hueco)
 const t = WORD.d.split(/(?=M)/);
 const letras = [t[0], t[1], t[2], t[3] + t[4], t[5], t[6] + t[7]];
+// La misma palabra como máscara para rellenarla con la textura de cada material
+const mascara = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='3 11 ${WORD.w} ${WORD.h}' preserveAspectRatio='none'><path d='${WORD.d}'/></svg>`)}")`;
 const render = wa('Hola, quiero un render de mi espacio con materiales ISHOKA. Les mando la foto, las medidas aproximadas y el material que me gusta.');
 const despacho = wa('Hola, soy arquitecto o interiorista y quiero registrar mi despacho con ISHOKA.');
 const jsonld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
@@ -42,7 +44,19 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
       <button class="badge" data-scroll-news aria-label="10% de descuento al suscribirte">10%</button>
     </div>
   </section>
-  <div class="p-palabra" aria-hidden="true"><svg viewBox={`3 11 ${WORD.w} ${WORD.h}`} fill="currentColor">{letras.map((d, i) => <path d={d} style={`--i:${i}`} />)}</svg></div>
+  <section class="p-palabra" aria-label="Materiales ISHOKA" data-palabra>
+    <div class="p-letras" aria-hidden="true">
+      <svg viewBox={`3 11 ${WORD.w} ${WORD.h}`} fill="currentColor">{letras.map((d, i) => <path d={d} style={`--i:${i}`} />)}</svg>
+      <div class="p-textura" style={{ maskImage: mascara, WebkitMaskImage: mascara }}>{TEXTURAS.map((x) => <img data-src={x.foto} data-srcset={srcset(x.foto)} sizes="100vw" alt="" width="1600" height="348" decoding="async" />)}</div>
+    </div>
+    <div class="p-pick">
+      <a href={`/store/${TEXTURAS[0].slug}`} data-textura><span data-textura-n>{TEXTURAS[0].nombre}</span><span class="num" data-textura-m>{TEXTURAS[0].material}</span></a>
+      <div class="p-tonos" role="group" aria-label="Cambia el material de la palabra">
+        {TEXTURAS.map((x) => <button type="button" aria-pressed="false" aria-label={`${x.nombre}, ${x.material}`} data-nombre={x.nombre} data-material={x.material} data-href={`/store/${x.slug}`}><img src={img(x.foto, 800)} alt="" loading="lazy" decoding="async" width="48" height="48" /></button>)}
+        <button type="button" class="p-pausa" data-pausa aria-label="Pausar el cambio de material"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="i-pausa" d="M4 3h3v10H4zM9 3h3v10H9z" /><path class="i-sigue" d="M5 3l8 5-8 5z" /></svg></button>
+      </div>
+    </div>
+  </section>
   <Marquee items={['Showroom en Monterrey', 'Envíos a todo México', `Kit de ${MAX_MUESTRAS} muestras a elegir`, 'Precios con IVA incluido', 'Garantía de 1 año']} />
 
   <section class="big-para p-frase"><p class="reveal">El carácter de la piedra, el mármol y el metal, en hojas y paneles ligeros que se instalan sin obra pesada.</p></section>
@@ -126,5 +140,37 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
       liga.querySelector('[data-hoja-n]').textContent = b.dataset.nombre;
       liga.querySelector('[data-hoja-p]').textContent = b.dataset.precio;
     }));
+    // ISHOKA rellena de un material a la vez. Cambia sola mientras se ve; elegir uno o pausar la detiene. Con animaciones reducidas se queda en negro hasta que alguien elija.
+    const palabra = document.querySelector('[data-palabra]'), pausa = palabra.querySelector('[data-pausa]'), modelo = palabra.querySelector('[data-textura]');
+    const texturas = [...palabra.querySelectorAll('.p-textura img')], opciones = [...palabra.querySelectorAll('[aria-pressed]')];
+    const quieta = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let actual = -1, turno = 0, corre = !quieta, visible = false, encima = false, reloj;
+    const carga = (f) => { if (!f.src) { f.srcset = f.dataset.srcset; f.src = f.dataset.src; } return f.decode(); };
+    const pon = async (i) => {
+      const mio = ++turno;
+      try { await carga(texturas[i]); } catch { return; }
+      if (mio !== turno || i === actual) return;
+      texturas.forEach((f, j) => { f.classList.toggle('sale', j === actual); f.classList.toggle('on', j === i); });
+      actual = i;
+      palabra.classList.add('llena');
+      opciones.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+      const d = opciones[i].dataset;
+      modelo.setAttribute('href', d.href);
+      modelo.querySelector('[data-textura-n]').textContent = d.nombre;
+      modelo.querySelector('[data-textura-m]').textContent = d.material;
+    };
+    const programa = (ms = 4000) => {
+      clearTimeout(reloj);
+      if (corre && visible && !encima) reloj = setTimeout(async () => { await pon((actual + 1) % texturas.length); programa(); }, ms);
+    };
+    const marcha = (si) => { corre = si; pausa.classList.toggle('parada', !si); pausa.setAttribute('aria-label', si ? 'Pausar el cambio de material' : 'Reanudar el cambio de material'); programa(si && actual >= 0 ? 600 : undefined); };
+    marcha(corre);
+    opciones.forEach((b, i) => b.addEventListener('click', () => { marcha(false); pon(i); }));
+    pausa.addEventListener('click', () => marcha(!corre));
+    // La liga no cambia mientras alguien la está señalando
+    const detiene = (si) => () => { encima = si; programa(); };
+    modelo.addEventListener('pointerenter', detiene(true)); modelo.addEventListener('pointerleave', detiene(false));
+    modelo.addEventListener('focus', detiene(true)); modelo.addEventListener('blur', detiene(false));
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; programa(actual < 0 ? 1300 : undefined); }, { threshold: .3 }).observe(palabra);
   </script>
 </Base>
