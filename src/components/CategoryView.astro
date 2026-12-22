@@ -1,5 +1,5 @@
 ---
-// Título, texto y enlaces arriba; después los modelos, las preguntas frecuentes y el menú de categorías
+// Barra de materiales y filtros; título, texto y enlaces; modelos y preguntas frecuentes
 import Base from '../layouts/Base.astro';
 import ProductGrid from './ProductGrid.astro';
 import Icon from './Icon.astro';
@@ -29,6 +29,7 @@ const jsonld = [
 ];
 ---
 <Base title={seo.title} description={seo.description} noindex={list.length === 0} jsonld={jsonld} image={list[0]?.images[0]}>
+  <CatMenu current={current} list={list} />
   <section class="landing" aria-labelledby="titulo">
     <div class="lead"><h1 id="titulo">{seo.h1}</h1>{list.length > 0 && <Pill href="#modelos" icon="down" dark>{`Ver ${list.length} ${list.length === 1 ? 'modelo' : 'modelos'}`}</Pill>}</div>
     <div class="text">
@@ -37,7 +38,8 @@ const jsonld = [
     </div>
   </section>
   <div id="modelos">
-    {list.length ? <ProductGrid list={list} fillers={fillers} /> : <p class="cell" style="padding:60px 15px;text-align:center">Próximamente. <a href="/contact" style="text-decoration:underline">Escríbenos para cotizar.</a></p>}
+    <div class="f-msg" data-f-msg hidden><span role="status" data-f-status></span><span class="f-activos" data-f-activos></span></div>
+    {list.length ? <ProductGrid list={list} fillers={fillers} filtrar /> : <p class="cell" style="padding:60px 15px;text-align:center">Próximamente. <a href="/contact" style="text-decoration:underline">Escríbenos para cotizar.</a></p>}
   </div>
   {seo.faq?.length > 0 && (
     <section class="faq" aria-label="Preguntas frecuentes">
@@ -45,5 +47,4 @@ const jsonld = [
       {seo.faq.map(([q, a]) => <details><summary>{q}<Icon name="down" /></summary><div class="ans"><p>{a}</p></div></details>)}
     </section>
   )}
-  <CatMenu current={current} />
 </Base>
