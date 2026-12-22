@@ -1,6 +1,7 @@
 // POST /api/suscripcion · formulario "10% de descuento" del pie de página
 // Manda el correo directo a un formulario de HubSpot (Forms API: no lleva llaves secretas), sin pasar por n8n.
-// En HubSpot el contacto queda con "ISHOKA-web-suscripcion" como formulario y con la página y UTM de donde vino.
+// La página de origen va en pageName y NO en pageUri: mientras ishoka.mx no esté dado de alta como dominio del sitio
+// en HubSpot, un envío con pageUri responde 200 pero cae en spam ("Unregistered Site Domain") y no crea el contacto.
 import { limpio, json, origenValido } from './comun.js';
 
 const PORTAL = '52458220';
@@ -18,14 +19,14 @@ export async function suscripcion(request, env) {
   if (!env.HUBSPOT_FORM_SUSCRIPCION) return json({ ok: false, error: 'no_configurado' }, 503);
 
   // Solo se acepta una dirección de este sitio como página de origen
-  let pagina = 'https://ishoka.mx/';
-  try { const u = new URL(limpio(b.pagina, 1000)); if (/^(www\.)?ishoka\.mx$/.test(u.hostname)) pagina = u.href; } catch {}
+  let pagina = '/';
+  try { const u = new URL(limpio(b.pagina, 1000)); if (/^(www\.)?ishoka\.mx$/.test(u.hostname)) pagina = (u.pathname + u.search).slice(0, 180); } catch {}
   const r = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${PORTAL}/${env.HUBSPOT_FORM_SUSCRIPCION}`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
       fields: [{ objectTypeId: '0-1', name: 'email', value: correo }],
-      context: { pageUri: pagina, pageName: 'ISHOKA · Suscripción 10%', ipAddress: request.headers.get('cf-connecting-ip') || undefined },
+      context: { pageName: `ISHOKA · Suscripción 10% · ${pagina}`, ipAddress: request.headers.get('cf-connecting-ip') || undefined },
       legalConsentOptions: { consent: { consentToProcess: true, text: TEXTO } },
     }),
   }).catch(() => null);
