@@ -12,6 +12,8 @@
   },
   // Vistas previas de ramas/PR (npx wrangler preview); vacío = mismas opciones que producción
   "previews": {},
+  // Formulario "10% de descuento" en HubSpot (identificador público, no es secreto)
+  "vars": { "HUBSPOT_FORM_SUSCRIPCION": "dba82fed-175e-4e45-92ff-8a59222992ba" },
   "routes": [
     { "pattern": "ishoka.mx", "custom_domain": true },
     { "pattern": "www.ishoka.mx", "custom_domain": true }
