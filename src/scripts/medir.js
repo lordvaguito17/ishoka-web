@@ -9,7 +9,7 @@ const activa = location.hostname === 'ishoka.mx' && !navigator.globalPrivacyCont
 
 // Evento del sitio → evento estándar de Meta (los que no están aquí van solo a Analytics)
 const META = {
-  solicitud_muestras: 'Lead', solicitud_cita: 'Schedule', suscripcion: 'CompleteRegistration', clic_whatsapp: 'Contact', clic_telefono: 'Contact', clic_correo: 'Contact',
+  solicitud_muestras: 'Lead', solicitud_cita: 'Schedule', solicitud_contacto: 'Lead', suscripcion: 'CompleteRegistration', clic_whatsapp: 'Contact', clic_telefono: 'Contact', clic_correo: 'Contact',
   view_item: 'ViewContent', add_to_cart: 'AddToCart', begin_checkout: 'InitiateCheckout',
 };
 

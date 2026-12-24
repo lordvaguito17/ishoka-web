@@ -59,12 +59,14 @@ const turnstile = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
       try {
         const r = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
         if (!r.ok) throw new Error(String(r.status));
+        window.medir?.('solicitud_contacto', { via: 'formulario' });
         form.reset();
         msg.textContent = '¡Gracias! Te escribimos en unos minutos en horario de oficina.';
       } catch (err) {
         const t = `Hola, soy ${body.nombre}. ${body.mensaje}`;
         const ref = window.Origen ? `\n\n(Ref: ${window.Origen.etiqueta()})` : '';
         msg.textContent = 'No pudimos enviar el formulario. Te abrimos WhatsApp con tu mensaje.';
+        window.medir?.('solicitud_contacto', { via: 'whatsapp' });
         location.href = `${waBase}?text=${encodeURIComponent(t + ref)}`;
       } finally {
         btn.disabled = false;
