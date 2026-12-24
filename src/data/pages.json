@@ -257,7 +257,7 @@
    },
    {
     "t": "p",
-    "x": "Usamos Google Analytics para saber cuántas personas visitan el sitio, cómo llegaron y qué páginas y acciones les resultan útiles, y el píxel de Meta para medir nuestros anuncios y mostrarlos en Facebook e Instagram a quienes nos visitaron. Estas herramientas reciben datos de navegación, como dirección IP, tipo de dispositivo, páginas vistas y productos consultados. No les enviamos tu nombre, correo, teléfono ni el contenido de tus mensajes."
+    "x": "Usamos Google Analytics para saber cuántas personas visitan el sitio, cómo llegaron y qué páginas y acciones les resultan útiles. Google recibe datos de navegación, como dirección IP, tipo de dispositivo, páginas vistas y productos consultados. No le enviamos tu nombre, correo, teléfono ni el contenido de tus mensajes."
    },
    {
     "t": "p",
@@ -265,7 +265,7 @@
    },
    {
     "t": "p",
-    "x": "Puedes desactivar Google Analytics y el píxel de Meta en este navegador cuando quieras:"
+    "x": "Puedes desactivar Google Analytics en este navegador cuando quieras:"
    },
    {
     "t": "medicion",
