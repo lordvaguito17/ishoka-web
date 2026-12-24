@@ -549,3 +549,15 @@ main:has(.p-palabra) ~ .foot .foot-word { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .p-palabra path, .p-textura .on { animation: none; } .llena .p-letras svg { transition: none; } .split .p-hoja img { transition: none; } }
 @media (max-width: 380px) { .top-r { gap: 12px; } .top-r .link { white-space: nowrap; } .logo .brand { height: 21px; } .top .logo { --u: calc(21px / 67); } }
+
+/* Cita rápida en el showroom */
+.p-intro p a { text-decoration: underline; text-underline-offset: 3px; }
+.cita { display: grid; gap: 12px; justify-items: start; padding-top: 16px; border-top: 1px solid var(--line); }
+.p-intro .cita > p:first-child { font-size: 20px; font-weight: 600; }
+.cita-op { display: grid; gap: 8px; }
+.cita-op[hidden] { display: none; }
+.cita .ag-op .pill { padding: 8px 12px; }
+.cita .ag-op input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cita > .act { padding: 11px 18px; }
+.p-intro .cita-nota { font-size: 14px; color: var(--muted); }
+.ag-perfil { padding-top: 0; }

@@ -7,6 +7,8 @@ export const SITE = {
   whatsapp: 'https://wa.me/528115386256',
   city: 'Monterrey, Nuevo León',
 };
+/** Qué es ISHOKA en una frase: datos estructurados y versión Markdown de la portada. */
+export const DESCRIPCION = 'Tienda de piedra flexible y acabados arquitectónicos en Monterrey, Nuevo León: panel WPC, lambrín, panel PU, aluminio, acero inoxidable, acrílicos, concreto óptico, celosías y ratán. Venta en línea con envío a todo México, showroom con cita y cotización por proyecto.';
 export const wa = (text) => `${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 export const NAV = [
   { href: '/store/all', label: 'Materiales' },
