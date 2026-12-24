@@ -59,5 +59,8 @@ export async function servirSitio(request, env) {
       headers: { 'content-type': TIPO, vary: 'Accept', 'cache-control': 'public, max-age=0, must-revalidate', 'x-robots-tag': 'noindex' },
     });
   }
-  return lectura && (url.pathname === '/' || r.status === 404) ? conVary(r) : r;
+  // Un 404 nunca se guarda: public/_headers marca /img y /fonts por un año, y mientras se publica un cambio
+  // un archivo nuevo puede dar 404 unos segundos. Sin esto el navegador recordaría ese error todo el año.
+  if (r.status === 404) return conVary(r, { 'cache-control': 'no-store' });
+  return lectura && url.pathname === '/' ? conVary(r) : r;
 }

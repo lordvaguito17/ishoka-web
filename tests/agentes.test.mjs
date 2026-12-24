@@ -124,3 +124,17 @@ test('JSON-LD Store: descripción y términos de producto que se leen en la port
   const visible = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').toLowerCase();
   for (const t of store.knowsAbout) assert.ok(visible.includes(t.toLowerCase()), t);
 });
+
+test('404: ningún navegador guarda el error, tampoco en /img', async () => {
+  const env = { ASSETS: { fetch: async () => new Response('no', { status: 404, headers: { 'content-type': 'text/html', 'cache-control': 'public, max-age=31536000, immutable' } }) } };
+  const r = await worker.fetch(new Request('https://ishoka.mx/img/nueva.webp', { headers: { accept: 'image/webp,*/*' } }), env);
+  assert.equal(r.status, 404);
+  assert.equal(r.headers.get('cache-control'), 'no-store');
+});
+
+test('imágenes que sí existen conservan su caché de un año', async () => {
+  const cache = 'public, max-age=31536000, immutable';
+  const env = { ASSETS: { fetch: async () => new Response('ok', { headers: { 'content-type': 'image/webp', 'cache-control': cache } }) } };
+  const r = await worker.fetch(new Request('https://ishoka.mx/img/foto.webp'), env);
+  assert.equal(r.headers.get('cache-control'), cache);
+});
