@@ -205,3 +205,17 @@ export const LOCAL = [
     ],
   },
 ];
+
+// Enlaces internos por categoría (páginas locales y guías). Los usan las categorías y las fichas de producto.
+export const CATEGORY_LINKS = {
+  'piedra-flexible': [['Piedra flexible en Monterrey', '/piedra-flexible-monterrey'], ['Piedra flexible tipo travertino', '/piedra-flexible-travertino'], ['Cuánto cuesta por m²', '/news/piedra-flexible-precio-m2'], ['Cómo usar travertino en piedra flexible', '/news/case-study-soft-stone'], ['Piedra flexible para exterior y fachadas', '/news/piedra-flexible-exterior-fachadas']],
+  charcoal: [['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey'], ['Ideas de muros decorativos', '/news/muros-decorativos-materiales'], ['Lambrín en Monterrey', '/lambrin-monterrey']],
+  flexible: [['Lambrín en Monterrey', '/lambrin-monterrey'], ['Lambrín WPC vs. madera', '/news/lambrin-wpc-vs-madera'], ['Ideas de muros decorativos', '/news/muros-decorativos-materiales'], ['Panel WPC imitación mármol', '/store/charcoal'], ['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey']],
+  celosias: [['Ideas de muros decorativos', '/news/muros-decorativos-materiales']],
+  pu: [['Guía de instalación de paneles PU', '/news/guia-de-instalacion-piedra-pu'], ['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey']],
+  aluminio: [['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey']],
+  acrilicos: [['Nuevos acrílicos translúcidos', '/news/nuevos-acrilicos']],
+  optico: [['Estudio de material: concreto óptico', '/news/case-study-bamboo-charcoal']],
+  all: [['Piedra flexible en Monterrey', '/piedra-flexible-monterrey'], ['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey'], ['Ideas de muros decorativos', '/news/muros-decorativos-materiales']],
+  '': [['Ver toda la piedra flexible', '/store/piedra-flexible'], ['Ver todos los materiales', '/store/all'], ['Visitar el showroom', '/stockists']],
+};
