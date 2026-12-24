@@ -41,6 +41,14 @@ const turnstile = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
       e.preventDefault();
       const fd = new FormData(form);
       if (!fd.get('telefono') && !fd.get('correo')) { msg.textContent = 'Déjanos tu WhatsApp o tu email para responderte.'; return; }
+      // Sin la verificación de Turnstile el envío se rechaza: se avisa una vez. Si insiste (no cargó o falló), sigue y abre WhatsApp.
+      const verif = form.querySelector('[name="cf-turnstile-response"]');
+      if (verif && !verif.value && !form.dataset.avisado) {
+        form.dataset.avisado = '1';
+        msg.textContent = 'Marca la casilla "Verifique que es un ser humano", espera la palomita verde y vuelve a enviar.';
+        return;
+      }
+      delete form.dataset.avisado;
       window.Origen && window.Origen.llenar(form);
       const btn = form.querySelector('[type=submit]');
       btn.disabled = true; msg.textContent = 'Enviando…';
