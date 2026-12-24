@@ -53,7 +53,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
     <div class="p-pick">
       <a href={`/store/${TEXTURAS[0].slug}`} data-textura><span data-textura-n>{TEXTURAS[0].nombre}</span><span class="num" data-textura-m>{TEXTURAS[0].material}</span></a>
       <div class="p-tonos" role="group" aria-label="Cambia el material de la palabra">
-        {TEXTURAS.map((x) => <button type="button" aria-pressed="false" aria-label={`${x.nombre}, ${x.material}`} data-nombre={x.nombre} data-material={x.material} data-href={`/store/${x.slug}`}><img src={img(x.foto, 800)} alt="" loading="lazy" decoding="async" width="48" height="48" /></button>)}
+        {TEXTURAS.map((x) => <button type="button" aria-pressed="false" aria-label={`${x.nombre}, ${x.material}`} data-nombre={x.nombre} data-material={x.material} data-href={`/store/${x.slug}`}><img src={x.mini} alt="" loading="lazy" decoding="async" width="48" height="48" /></button>)}
         <button type="button" class="p-pausa" data-pausa aria-label="Pausar el cambio de material"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="i-pausa" d="M4 3h3v10H4zM9 3h3v10H9z" /><path class="i-sigue" d="M5 3l8 5-8 5z" /></svg></button>
       </div>
     </div>

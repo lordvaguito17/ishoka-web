@@ -83,20 +83,20 @@ const org = {
   </footer>
 
   <div class="scrim" data-scrim hidden></div>
-  <aside class="drawer left" id="menu" data-menu hidden aria-label="Menú" role="dialog" aria-modal="true">
+  <div class="drawer left" id="menu" data-menu hidden aria-label="Menú" role="dialog" aria-modal="true">
     <div class="drawer-head"><span>Menu</span><button class="link" data-close>Cerrar</button></div>
     <nav class="drawer-nav">{NAV.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}</nav>
     <Logo variant="symbol" class="drawer-mark" decorative />
     <nav class="drawer-legal">{FOOTER.slice(0, 3).map((n) => <a href={n.href}>{n.label}</a>)}</nav>
-  </aside>
-  <aside class="drawer right" id="cart" data-cart-drawer hidden aria-label="Carrito" role="dialog" aria-modal="true">
+  </div>
+  <div class="drawer right" id="cart" data-cart-drawer hidden aria-label="Carrito" role="dialog" aria-modal="true">
     <div class="drawer-head"><span>Carrito <span class="count" data-cart-count>0</span></span><button class="link" data-close>Cerrar</button></div>
     <ul class="lines" data-cart-lines></ul>
     <p class="empty" data-cart-empty role="status">Tu carrito está vacío.</p>
     <p class="cart-note">Los impuestos y los gastos de envío se calculan al finalizar la compra. Los costes finales se mostrarán antes de la compra.</p>
     <div class="cart-total"><span>Total</span><span data-cart-subtotal>$0.00</span></div>
     <a class="checkout" data-cart-checkout href="#">Finalizar compra <Icon name="right" size={18} /></a>
-  </aside>
+  </div>
 
   <dialog class="buscar" data-buscar aria-label="Buscar">
     <div class="b-head">
