@@ -13,9 +13,9 @@ export const cuantos = (slug) => categories.find((c) => c.slug === slug)?.count;
 export const HOJAS = ['travertino-miel', 'terra-jaspe', 'cuarcita-grafito', 'concreto-aparente', 'granito-claro']
   .map(modelo).map((p) => ({ slug: p.slug, nombre: p.name, foto: p.images[1], precio: money(precioM2(p)) }));
 
-/** Materiales que rellenan la palabra ISHOKA. Las texturas salen de la foto de cada hoja, en espejo: /img/palabra-{slug}.webp */
+/** Materiales que rellenan la palabra ISHOKA. Las texturas salen de la foto de cada hoja, en espejo: /img/palabra-{slug}.webp. Los botones usan un recorte chico, /img/mini/, que crea scripts/webp.mjs */
 export const TEXTURAS = ['terra-jaspe', 'hibiki-1', 'travertino-almendra', 'bamboo-charcoal-panel-5', 'concreto-aparente']
-  .map(modelo).map((p) => ({ slug: p.slug, nombre: p.name, material: categories.find((c) => c.slug === p.category).label, foto: `/img/palabra-${p.slug}.webp` }));
+  .map(modelo).map((p) => ({ slug: p.slug, nombre: p.name, material: categories.find((c) => c.slug === p.category).label, foto: `/img/palabra-${p.slug}.webp`, mini: `/img/mini/palabra-${p.slug}.webp` }));
 
 /** Modelos con precio debajo de la explicación. */
 export const MODELOS = ['travertino-solido', 'granito-rugoso', 'piedra-laja', 'travertino-almendra', 'cuarcita-plata', 'terra-arcilla'].map(modelo);
