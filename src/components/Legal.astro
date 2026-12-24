@@ -13,6 +13,7 @@ for (const b of blocks) { if (b.t === 'li') { const last = groups.at(-1); if (la
     <div class="side"></div>
     <div class="mid">
       {groups.map((g) => g.t === 'ul' ? <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+        : g.t === 'medicion' ? <button type="button" class="pill" style="justify-self:start" data-medicion hidden>Desactivar la medición</button>
         : g.x.includes('@') && !g.x.includes(' ') ? <Pill href={`mailto:${g.x}`} icon="out" style="justify-self:start">{g.x}</Pill>
         : g.t === 'h' ? <h2>{g.x}</h2> : <p>{g.x}</p>)}
     </div>

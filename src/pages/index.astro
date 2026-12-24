@@ -110,7 +110,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   <div class="cols-3 p-pasos bt bb">
     <div class="cell"><h3>Visita el showroom</h3><p>Ve y toca los acabados en Cumbres 1er Sector, Monterrey. Atendemos solo con cita. También podemos ir a medir a tu obra.</p><Pill href="/agenda" act>Agenda tu cita</Pill></div>
     <div class="cell"><h3>Recibe {MAX_MUESTRAS} muestras</h3><p>Tú eliges los modelos. El kit cuesta <span class="num">${PRECIO_KIT}</span> con envío a todo México, y te lo descontamos completo en tu primera compra.</p><Pill href="/muestras">Elige tus muestras</Pill></div>
-    <div class="cell"><h3>Mira tu espacio en render</h3><p>Mándanos una foto, las medidas aproximadas y el material que te gusta. El render no tiene costo y te ayuda a decidir antes de comprar.</p><Pill href={render} rel="noopener" icon="out">Manda tu foto por WhatsApp</Pill></div>
+    <div class="cell"><h3>Mira tu espacio en render</h3><p>Mándanos una foto, las medidas aproximadas y el material que te gusta. El render no tiene costo y te ayuda a decidir antes de comprar.</p><Pill href={render} data-motivo="render" rel="noopener" icon="out">Manda tu foto por WhatsApp</Pill></div>
   </div>
 
   <section class="split p-arq">
@@ -118,7 +118,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
     <div class="p-texto">
       <h2>Para arquitectos e interioristas</h2>
       <div class="p-copy"><p>Registra tu despacho y pide muestras sin costo. Cotizamos por proyecto y cada material tiene su ficha técnica en PDF para tus especificaciones.</p></div>
-      <div class="p-acciones"><Pill href={despacho} rel="noopener" icon="out" dark>Registra tu despacho</Pill><Pill href="/stockists">Quiero ser distribuidor</Pill></div>
+      <div class="p-acciones"><Pill href={despacho} data-motivo="arquitectos" rel="noopener" icon="out" dark>Registra tu despacho</Pill><Pill href="/stockists">Quiero ser distribuidor</Pill></div>
     </div>
   </section>
 
