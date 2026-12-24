@@ -5,7 +5,7 @@ import ProductGrid from '../../components/ProductGrid.astro';
 import Icon from '../../components/Icon.astro';
 import { products, categories, img, srcset, catLabel } from '../../data/content.js';
 import { money, SITE, wa } from '../../data/site.js';
-import { CATEGORY_SEO, CATEGORY_KW } from '../../data/seo.js';
+import { CATEGORY_SEO, CATEGORY_KW, CATEGORY_LINKS } from '../../data/seo.js';
 import FICHAS from '../../data/fichas.json';
 export function getStaticPaths() {
   return [
@@ -52,6 +52,22 @@ if (kind === 'product') {
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ['Materiales', '/store/all'], [catLabel(p.category), `/store/${p.category}`], [p.name, `/store/${p.slug}`]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: url(u) })) },
   ];
 }
+// Párrafo propio de cada ficha con sus datos (código, formato, rendimiento y precio) para que no sea una página genérica
+let ficha = '', guias = [];
+if (kind === 'product') {
+  const kw = CATEGORY_KW[p.category] || catLabel(p.category);
+  const partes = [`${kw} ${p.name}${p.code ? `, código ${p.code}` : ''}.`];
+  const sh = p.presentation.match(/Caja \((\d+) paneles\)/);
+  if (sh && perUnit > 0) partes.push(`Se vende por caja de ${sh[1]} hojas de 120 × 60 cm que cubren ${perUnit} m².`);
+  else if (p.size) partes.push(`Medidas: ${p.size}${p.presentation ? `, presentación ${p.presentation.toLowerCase()}` : ''}.`);
+  if (p.price > 0) {
+    const box = unit === 'caja' && perUnit > 0;
+    partes.push(box ? `Precio: ${money(p.price > 5000 ? p.price / perUnit : p.price)} por m², IVA incluido.` : `Precio: ${money(p.price)}, IVA incluido.`);
+  } else partes.push('Se cotiza por proyecto.');
+  partes.push('Puedes verlo en nuestro showroom de Cumbres, Monterrey, o pedirlo en tu kit de 5 muestras.');
+  ficha = partes.join(' ');
+  guias = [[`Todo ${catLabel(p.category).toLowerCase()}`, `/store/${p.category}`], ...(CATEGORY_LINKS[p.category] || [])].slice(0, 5);
+}
 // Relacionados: los modelos que siguen en el catálogo (así cada ficha enseña otros), en filas completas de 3
 const hermanos = p ? products.filter((x) => x.category === p.category) : [];
 const pos = hermanos.indexOf(p);
@@ -77,7 +93,7 @@ const crumbs = cat === 'all' ? [['Materiales', '/store/all']] : [['Materiales', 
       <div class="info">
         <a class="back" href={`/store/${p.category}`}><Icon name="left" /> Atras</a>
         <h1>{p.name}</h1>
-        <details class="acc"><summary>Descripción <Icon name="down" /></summary><div class="body"><p>{p.description}</p></div></details>
+        <details class="acc" open><summary>Descripción <Icon name="down" /></summary><div class="body"><p>{p.description}</p><p>{ficha}</p></div></details>
         <details class="acc"><summary>Material <Icon name="down" /></summary><div class="body">
           <dl class="specs">
             <dt>Tipo</dt><dd><a href={`/store/${p.category}`} style="text-decoration:underline">{CATEGORY_KW[p.category] || catLabel(p.category)}</a></dd>
@@ -128,6 +144,7 @@ const crumbs = cat === 'all' ? [['Materiales', '/store/all']] : [['Materiales', 
         {p.images.length > 1 && <div class="nav"><button data-prev aria-label="Imagen anterior"><Icon name="left" /></button><span data-idx>1/{p.images.length}</span><button data-next aria-label="Imagen siguiente"><Icon name="right" /></button></div>}
       </div>
     </section>
+    {guias.length > 0 && <nav class="bar" aria-label="Guías relacionadas"><span>Guías y más</span><span class="pills">{guias.map(([n, u]) => <a class="pill" href={u}>{n}</a>)}</span></nav>}
     {related.length > 0 && <><h2 class="sr-only">Más {catLabel(p.category).toLowerCase()}</h2><ProductGrid list={related} eager={0} /></>}
   </Base>
 )}
