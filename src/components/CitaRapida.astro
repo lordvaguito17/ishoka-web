@@ -1,0 +1,45 @@
+---
+// Cita rápida en el showroom: el cliente toca día y momento, y WhatsApp se abre con la solicitud escrita. No pide ni guarda datos.
+// Sin JavaScript, el botón lleva a la agenda completa.
+import Icon from './Icon.astro';
+import { MOMENTOS, CUANDO } from '../data/agenda.js';
+import { SITE } from '../data/site.js';
+---
+<form class="cita" data-cita data-wa={SITE.whatsapp} aria-labelledby="cita-t">
+  <p id="cita-t">Visita nuestro showroom en Cumbres, Monterrey</p>
+  <div class="cita-op" data-cita-op hidden>
+    <div class="ag-op" role="radiogroup" aria-label="Día" data-dias></div>
+    <div class="ag-op" role="radiogroup" aria-label="Momento del día">{MOMENTOS.map((m) => <label class="pill"><input type="radio" name="momento" value={CUANDO[m]} />{m}</label>)}</div>
+  </div>
+  <a class="pill act" href="/agenda?tipo=showroom" data-cita-ir data-motivo="cita_showroom" rel="noopener">Agenda tu visita <Icon name="right" /></a>
+  <p class="cita-nota">Atendemos solo con cita. Te confirmamos la hora por WhatsApp.</p>
+</form>
+<script>
+  const DIAS = 4;
+  document.querySelectorAll<HTMLFormElement>('[data-cita]').forEach((f) => {
+    const dias = f.querySelector('[data-dias]')!, ir = f.querySelector<HTMLAnchorElement>('[data-cita-ir]')!;
+    // Próximos días desde mañana, con la fecha de Monterrey
+    const hoy = Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Monterrey' }).format(new Date()) + 'T12:00:00Z');
+    const letra = (d: Date, o: Intl.DateTimeFormatOptions) => d.toLocaleDateString('es-MX', { timeZone: 'UTC', ...o });
+    for (let i = 1; i <= DIAS; i++) {
+      const d = new Date(hoy + i * 864e5), l = document.createElement('label'), r = document.createElement('input');
+      r.type = 'radio'; r.name = 'dia'; r.value = letra(d, { weekday: 'long', day: 'numeric', month: 'long' });
+      l.className = 'pill';
+      l.append(r, `${letra(d, { weekday: 'short' }).replace('.', '')} ${d.getUTCDate()}`);
+      dias.append(l);
+    }
+    const otro = document.createElement('a');
+    otro.className = 'pill'; otro.href = '/agenda?tipo=showroom'; otro.textContent = 'Otro día';
+    dias.append(otro);
+    const pinta = () => {
+      const x = new FormData(f), dia = x.get('dia'), momento = x.get('momento');
+      const cuando = [dia && `el ${dia}`, momento].filter(Boolean).join(' ');
+      const t = `Hola, quiero visitar el showroom${cuando ? ` ${cuando}. ¿A qué hora me pueden recibir?` : '. ¿Qué días y horas tienen?'}`;
+      ir.href = `${f.dataset.wa}?text=${encodeURIComponent(t)}`;
+    };
+    f.addEventListener('change', pinta);
+    f.addEventListener('submit', (e) => e.preventDefault());
+    f.querySelector<HTMLElement>('[data-cita-op]')!.hidden = false;
+    f.reset(); pinta();
+  });
+</script>

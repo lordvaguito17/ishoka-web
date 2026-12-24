@@ -1,16 +1,19 @@
 ---
-import { NAV, FOOTER, SITE } from '../data/site.js';
+import { NAV, FOOTER, SITE, DESCRIPCION } from '../data/site.js';
+import { categories } from '../data/content.js';
 import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
 import LogoSprite from '../components/LogoSprite.astro';
 import '../styles/global.css';
-const { title, description, image = '/og-ishoka.webp', noindex = false, jsonld } = Astro.props;
+const { title, description, image = '/og-ishoka.webp', noindex = false, jsonld, markdown } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '');
 const canonical = new URL(path === '/index' ? '/' : path.replace(/\/index$/, ''), Astro.site);
 const org = {
-  '@context': 'https://schema.org', '@type': 'Store', name: 'ISHOKA', url: Astro.site?.toString(),
+  '@context': 'https://schema.org', '@type': 'Store', name: 'ISHOKA', alternateName: 'Ishōka', description: DESCRIPCION, url: Astro.site?.toString(),
   email: SITE.email, telephone: SITE.phone, sameAs: [SITE.instagram], logo: new URL('/logo/ishoka-logo-512.png', Astro.site).toString(), image: new URL('/logo/ishoka-logo-512.png', Astro.site).toString(),
-  address: { '@type': 'PostalAddress', addressLocality: 'Monterrey', addressRegion: 'Nuevo León', addressCountry: 'MX' },
+  address: { '@type': 'PostalAddress', streetAddress: SITE.street, postalCode: SITE.postalCode, addressLocality: 'Monterrey', addressRegion: 'Nuevo León', addressCountry: 'MX' }, hasMap: SITE.maps,
+  // Lo que vende, con los mismos nombres que se leen en la portada; primero el material principal
+  knowsAbout: [...new Set(['Piedra flexible', 'Paneles decorativos', ...categories.filter((c) => c.slug !== 'piedra-flexible').map((c) => c.label)])],
 };
 ---
 <!doctype html>
@@ -21,6 +24,7 @@ const org = {
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {markdown && <link rel="alternate" type="text/markdown" href={new URL(markdown, Astro.site)} />}
   {noindex && <meta name="robots" content="noindex" />}
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_MX" />
@@ -71,7 +75,7 @@ const org = {
       <p class="sub-msg" data-newsletter-msg role="status" hidden></p>
     </div>
     <div class="foot-cols">
-      <div class="cell foot-brand"><a href="/" aria-label="ISHOKA, inicio"><Logo variant="symbol" decorative /></a><span>© {new Date().getFullYear()} ISHOKA</span></div>
+      <div class="cell foot-brand"><a href="/" aria-label="ISHOKA, inicio"><Logo variant="symbol" decorative /></a><span>© {new Date().getFullYear()} ISHOKA</span><a href={SITE.maps} rel="noopener">Showroom: {SITE.address}</a></div>
       <div class="cell"><nav>{FOOTER.slice(0, 3).map((n) => <a href={n.href}>{n.label}</a>)}</nav></div>
       <div class="cell"><nav><a href="/">Inicio</a><a href={SITE.instagram} rel="noopener">Instagram</a><a href={SITE.whatsapp} rel="noopener">WhatsApp</a><a href="/faq">Preguntas Frecuentes</a></nav></div>
     </div>

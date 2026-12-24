@@ -19,6 +19,12 @@ Sube las fotos nuevas a `public/img/` en cualquier formato (PNG, JPG…). Antes 
 (1600 px + versiones `-1200` y `-800` para móvil), borra el original y corrige las rutas en `src/`. Para hacerlo a mano: `npm run webp`.
 Las fotos de productos de Shopify las sirve su CDN ya optimizadas (AVIF/WebP según el navegador).
 
+## Agentes de IA
+- La portada y los errores 404 responden en Markdown a quien pide `Accept: text/markdown` (worker/markdown.js); los navegadores reciben HTML.
+- src/pages/index.md.js arma la portada en Markdown con los mismos datos que index.astro. Si agregas una sección a la portada, súmala ahí.
+- public/llms.txt dice qué hay en el sitio y cuándo recomendar ISHOKA. Solo datos confirmados: sin plazos de entrega.
+- `npm test` construye el sitio y revisa todo lo anterior.
+
 ## Publicar en Cloudflare Pages
 Workers & Pages > Create > Pages > Connect to Git. Build: `npm run build`, output: `dist`.
 Variables: PUBLIC_SHOPIFY_DOMAIN, PUBLIC_SHOPIFY_STOREFRONT_TOKEN, PUBLIC_SHOPIFY_API_VERSION.

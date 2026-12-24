@@ -6,6 +6,8 @@ export const TIPOS = {
   visita: { titulo: 'Visita de medición en sitio', texto: 'Vamos a tu obra o espacio, tomamos medidas y te llevamos las muestras que elijas.', pedir: 'visita de medición en sitio' },
 };
 export const MOMENTOS = ['Mañana', 'Mediodía', 'Tarde'];
+/** Cómo se lee cada momento dentro del mensaje de WhatsApp. */
+export const CUANDO = { Mañana: 'por la mañana', Mediodía: 'a mediodía', Tarde: 'por la tarde' };
 export const MUROS = ['Plano', 'Curvo', 'Plano y curvo', 'No sé'];
 export const INSTALACION = ['Sí', 'No', 'No sé todavía'];
 

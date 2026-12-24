@@ -6,7 +6,14 @@ export const SITE = {
   phoneLabel: '81 1538 6256',
   whatsapp: 'https://wa.me/528115386256',
   city: 'Monterrey, Nuevo León',
+  // Showroom (confirmado por Diego 24-dic-2026; misma dirección que la ficha de Google Maps)
+  street: 'Ramos Arizpe 109, Cumbres 1º Sector',
+  postalCode: '64390',
+  address: 'Ramos Arizpe 109, Cumbres 1º Sector, 64390 Monterrey, N.L.',
+  maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('iShoka Ramos Arizpe 109, Cumbres 1º Sector, 64390 Monterrey, N.L.'),
 };
+/** Qué es ISHOKA en una frase: datos estructurados y versión Markdown de la portada. */
+export const DESCRIPCION = 'Tienda de piedra flexible y acabados arquitectónicos en Monterrey, Nuevo León: panel WPC, lambrín, panel PU, aluminio, acero inoxidable, acrílicos, concreto óptico, celosías y ratán. Venta en línea con envío a todo México, showroom con cita y cotización por proyecto.';
 export const wa = (text) => `${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 export const NAV = [
   { href: '/store/all', label: 'Materiales' },

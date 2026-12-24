@@ -131,6 +131,14 @@ const PERFILES = ['Arquitecto o interiorista', 'Constructora o desarrolladora', 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!sel.length) { msg.textContent = 'Elige al menos una muestra arriba.'; return; }
+      // Sin la verificación de Turnstile el envío se rechaza: se avisa una vez. Si insiste (no cargó o falló), sigue y abre WhatsApp.
+      const verif = form.querySelector('[name="cf-turnstile-response"]');
+      if (verif && !verif.value && !form.dataset.avisado) {
+        form.dataset.avisado = '1';
+        msg.textContent = 'Marca la casilla "Verifique que es un ser humano", espera la palomita verde y vuelve a enviar.';
+        return;
+      }
+      delete form.dataset.avisado;
       window.Origen && window.Origen.llenar && window.Origen.llenar(form);
       const btn = form.querySelector('[type=submit]');
       btn.disabled = true; msg.textContent = 'Enviando…';

@@ -68,9 +68,11 @@ const cats = categories.filter((c) => muestras.some((m) => m.categoria === c.slu
         <p class="num">TUS DATOS</p>
         <input name="nombre" placeholder="Nombre" required autocomplete="name" aria-label="Nombre" maxlength="120" />
         <input name="telefono" type="tel" placeholder="WhatsApp (10 dígitos)" required autocomplete="tel" inputmode="tel" aria-label="WhatsApp" maxlength="20" />
+        <div class="ag-visita ag-perfil" data-solo-visita hidden>
         <input name="correo" type="email" placeholder="Email (opcional)" autocomplete="email" aria-label="Email" maxlength="160" />
         <select name="perfil" required aria-label="¿Quién eres?"><option value="" disabled selected>¿Quién eres?</option>{PERFILES.map((p) => <option>{p}</option>)}</select>
         <input name="empresa_cliente" placeholder="Despacho o empresa (opcional)" autocomplete="organization" aria-label="Despacho o empresa" maxlength="120" />
+        </div>
         <textarea name="mensaje" rows="2" placeholder="Cuéntanos tu proyecto (opcional)" aria-label="Tu proyecto" maxlength="1000"></textarea>
         <input name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
         <label class="consent"><input type="checkbox" name="acepta_privacidad" required /> <span>Leí el <a href="/privacy-policy">aviso de privacidad</a>.</span></label>
@@ -97,7 +99,7 @@ const cats = categories.filter((c) => muestras.some((m) => m.categoria === c.slu
     // Los campos de la visita se desactivan en showroom: así no se exigen ni se envían
     const pintarTipo = () => {
       const visita = form.elements.tipo.value === 'visita';
-      form.querySelectorAll('[data-solo-visita]').forEach((s) => { s.hidden = !visita; s.querySelectorAll('input').forEach((i) => (i.disabled = !visita)); });
+      form.querySelectorAll('[data-solo-visita]').forEach((s) => { s.hidden = !visita; s.querySelectorAll('input, select').forEach((i) => (i.disabled = !visita)); });
     };
     const pintarMuestras = () => {
       form.querySelectorAll('[data-muestra]').forEach((b) => {
@@ -132,6 +134,14 @@ const cats = categories.filter((c) => muestras.some((m) => m.categoria === c.slu
     const enLetra = (f) => new Date(f + 'T12:00:00').toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      // Sin la verificación de Turnstile el envío se rechaza: se avisa una vez. Si insiste (no cargó o falló), sigue y abre WhatsApp.
+      const verif = form.querySelector('[name="cf-turnstile-response"]');
+      if (verif && !verif.value && !form.dataset.avisado) {
+        form.dataset.avisado = '1';
+        msg.textContent = 'Marca la casilla "Verifique que es un ser humano", espera la palomita verde y vuelve a enviar.';
+        return;
+      }
+      delete form.dataset.avisado;
       const btn = form.querySelector('[type=submit]');
       btn.disabled = true; msg.textContent = 'Enviando…';
       const body = Object.fromEntries(new FormData(form));
@@ -149,7 +159,7 @@ const cats = categories.filter((c) => muestras.some((m) => m.categoria === c.slu
           `Día: ${enLetra(body.fecha)}, ${body.momento.toLowerCase()}${body.fecha_alterna ? ` (o ${enLetra(body.fecha_alterna)})` : ''}`,
           visita && `Municipio: ${body.municipio}\nÁrea: ${body.m2} m² aprox.\nMuro: ${body.muro}\nInstalación: ${body.instalacion}`,
           visita && `Muestras: ${sel.length ? '\n' + sel.map((id, i) => `${i + 1}. ${nombre(id)}`).join('\n') : 'por definir'}`,
-          `Perfil: ${body.perfil}${body.empresa_cliente ? ', ' + body.empresa_cliente : ''}`,
+          body.perfil && `Perfil: ${body.perfil}${body.empresa_cliente ? ', ' + body.empresa_cliente : ''}`,
           body.mensaje && `Proyecto: ${body.mensaje}`,
           window.Origen && window.Origen.etiqueta && `\n(Ref: ${window.Origen.etiqueta()})`].filter(Boolean).join('\n');
         window.medir?.('solicitud_cita', { via: 'whatsapp', tipo: body.tipo });

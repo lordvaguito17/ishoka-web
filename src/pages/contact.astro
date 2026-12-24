@@ -4,6 +4,7 @@ import Pill from '../components/Pill.astro';
 import { pages } from '../data/content.js';
 import { SITE } from '../data/site.js';
 const { meta } = pages.contact;
+const turnstile = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
 ---
 <Base title="Contacto y cotizaciones | ISHOKA Monterrey" description="Cotiza piedra flexible, panel WPC y paneles decorativos en Monterrey. Escríbenos para cotizaciones, muestras o alianzas; envíos a todo México." jsonld={{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contacto ISHOKA" }}>
   <h1 class="sr-only">Contacto</h1>
@@ -11,17 +12,64 @@ const { meta } = pages.contact;
     <div class="col">
       <p>Contacto</p>
       <p class="big reveal">ishōka<br />Monterrey<br />Nuevo Leon</p>
+      <p><a href={SITE.maps} rel="noopener">Showroom: {SITE.address}</a></p>
       <div class="pills-row"><Pill href={`mailto:${SITE.email}`} icon="out">Email</Pill><Pill href={SITE.instagram} icon="out" rel="noopener">Insta</Pill><Pill href={SITE.whatsapp} icon="out" rel="noopener">WhatsApp</Pill><Pill href={`tel:${SITE.phone}`} icon="out">Llamar</Pill></div>
     </div>
-    <form class="col" action={`mailto:${SITE.email}`} method="post" enctype="text/plain">
+    <!-- Formulario estándar CENTRAL-web-formulario v1: /api/contacto → n8n → HubSpot -->
+    <form class="col" action="/api/contacto" method="post" data-origen data-contacto data-formulario="ISHOKA-web-contacto">
       <p>Mensaje</p>
       <div style="display:grid;gap:18px;width:min(380px,100%)">
-        <input name="Nombre" placeholder="Nombre" required aria-label="Nombre" />
-        <input name="Email" type="email" placeholder="Email" required aria-label="Email" />
-        <textarea name="Mensaje" rows="2" placeholder="Mensaje" required aria-label="Mensaje"></textarea>
+        <input name="nombre" placeholder="Nombre" required autocomplete="name" aria-label="Nombre" maxlength="120" />
+        <input name="telefono" type="tel" placeholder="WhatsApp (10 dígitos)" autocomplete="tel" inputmode="tel" aria-label="WhatsApp" maxlength="20" />
+        <input name="correo" type="email" placeholder="Email" autocomplete="email" aria-label="Email" maxlength="160" />
+        <textarea name="mensaje" rows="2" placeholder="¿Qué proyecto tienes? Material, m² y ciudad" required aria-label="Mensaje" maxlength="2000"></textarea>
+        <input name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
+        <label class="consent"><input type="checkbox" name="acepta_privacidad" required /> <span>Leí el <a href="/privacy-policy">aviso de privacidad</a>.</span></label>
+        <label class="consent"><input type="checkbox" name="acepta_whatsapp" /> <span>Acepto recibir seguimiento y promociones por WhatsApp.</span></label>
+        {turnstile && <div class="cf-turnstile" data-sitekey={turnstile} data-language="es" data-size="flexible"></div>}
+        <p class="form-msg" data-msg role="status" aria-live="polite"></p>
       </div>
       <Pill type="submit" act>Enviar</Pill>
     </form>
   </section>
   <div class="wide-img"><video src="/media/montana.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+  {turnstile && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <script is:inline define:vars={{ waBase: SITE.whatsapp }}>
+    // Envía el formulario a /api/contacto. Si el servicio no responde, abre WhatsApp con el mensaje para no perder al prospecto.
+    const form = document.querySelector('form[data-contacto]');
+    const msg = form.querySelector('[data-msg]');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      if (!fd.get('telefono') && !fd.get('correo')) { msg.textContent = 'Déjanos tu WhatsApp o tu email para responderte.'; return; }
+      // Sin la verificación de Turnstile el envío se rechaza: se avisa una vez. Si insiste (no cargó o falló), sigue y abre WhatsApp.
+      const verif = form.querySelector('[name="cf-turnstile-response"]');
+      if (verif && !verif.value && !form.dataset.avisado) {
+        form.dataset.avisado = '1';
+        msg.textContent = 'Marca la casilla "Verifique que es un ser humano", espera la palomita verde y vuelve a enviar.';
+        return;
+      }
+      delete form.dataset.avisado;
+      window.Origen && window.Origen.llenar(form);
+      const btn = form.querySelector('[type=submit]');
+      btn.disabled = true; msg.textContent = 'Enviando…';
+      const body = Object.fromEntries(new FormData(form));
+      body.formulario = form.dataset.formulario;
+      body.origen = window.Origen ? window.Origen.datos() : null;
+      try {
+        const r = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        if (!r.ok) throw new Error(String(r.status));
+        form.reset();
+        msg.textContent = '¡Gracias! Te escribimos en unos minutos en horario de oficina.';
+      } catch (err) {
+        const t = `Hola, soy ${body.nombre}. ${body.mensaje}`;
+        const ref = window.Origen ? `\n\n(Ref: ${window.Origen.etiqueta()})` : '';
+        msg.textContent = 'No pudimos enviar el formulario. Te abrimos WhatsApp con tu mensaje.';
+        location.href = `${waBase}?text=${encodeURIComponent(t + ref)}`;
+      } finally {
+        btn.disabled = false;
+        window.turnstile && window.turnstile.reset();
+      }
+    });
+  </script>
 </Base>

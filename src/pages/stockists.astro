@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Pill from '../components/Pill.astro';
+import { SITE } from '../data/site.js';
 import { pages, srcset } from '../data/content.js';
 const { meta } = pages.stockists;
 ---
@@ -9,7 +10,7 @@ const { meta } = pages.stockists;
   <PageHero title="Ubicaciones" />
   <div class="bar"><span>Exhibición ishōka</span><span class="pill dark">Todos</span></div>
   <section class="stock">
-    <div class="cell card"><p>Showroom</p><img src="/img/PVxX4HtwlPT9bdfXRRb1zoCpI.webp" srcset={srcset('/img/PVxX4HtwlPT9bdfXRRb1zoCpI.webp')} sizes="(max-width: 810px) 100vw, 33vw" decoding="async" alt="Showroom ISHOKA en Monterrey" loading="lazy" /><p>Monterrey Nuevo Leon</p><div class="pills-row"><Pill href="/agenda?tipo=showroom" act>Agenda tu visita</Pill><Pill href="https://maps.google.com/?q=ISHOKA+Monterrey" rel="noopener">¿Cómo llegar?</Pill></div></div>
+    <div class="cell card"><p>Showroom</p><img src="/img/PVxX4HtwlPT9bdfXRRb1zoCpI.webp" srcset={srcset('/img/PVxX4HtwlPT9bdfXRRb1zoCpI.webp')} sizes="(max-width: 810px) 100vw, 33vw" decoding="async" alt="Showroom ISHOKA en Monterrey" loading="lazy" /><p>{SITE.address}</p><div class="pills-row"><Pill href="/agenda?tipo=showroom" act>Agenda tu visita</Pill><Pill href={SITE.maps} rel="noopener">¿Cómo llegar?</Pill></div></div>
     <div></div>
   </section>
   <section class="split">
