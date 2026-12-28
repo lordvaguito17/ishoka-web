@@ -67,7 +67,8 @@ const PERFILES = ['Arquitecto o interiorista', 'Constructora o desarrolladora', 
       <textarea name="mensaje" rows="2" placeholder="Tu proyecto (opcional): tipo de obra, m² y fecha" aria-label="Tu proyecto" maxlength="1000"></textarea>
       <input name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
       <label class="consent"><input type="checkbox" name="acepta_privacidad" required /> <span>Leí el <a href="/privacy-policy">aviso de privacidad</a>.</span></label>
-      <label class="consent"><input type="checkbox" name="acepta_whatsapp" /> <span>Acepto recibir seguimiento y promociones por WhatsApp.</span></label>
+      <label class="consent"><input type="checkbox" name="acepta_whatsapp" /> <span>Quiero recibir promociones de Ishōka por WhatsApp (opcional).</span></label>
+      <p class="consent">Al enviar, aceptas que Ishōka te responda por WhatsApp sobre tu solicitud.</p>
       {turnstile && <div class="cf-turnstile" data-sitekey={turnstile} data-language="es" data-size="flexible"></div>}
       <p class="form-msg" data-msg role="status" aria-live="polite"></p>
       <button type="submit" class="pill act kit-send">Pedir mi kit · <span class="num">${PRECIO_KIT}</span> <Icon name="right" /></button>
