@@ -30,7 +30,7 @@ export async function contacto(request, env) {
     nombre, telefono, correo,
     mensaje: otroTel ? `${texto} (Teléfono: ${otroTel})` : texto,
     fuente: origenDe(b.origen),
-    consentimiento: { aviso_privacidad: true, marketing_whatsapp: !!b.acepta_whatsapp, fecha: ahora },
+    consentimiento: { aviso_privacidad: true, respuesta_whatsapp: !!telefono, marketing_whatsapp: !!b.acepta_whatsapp, fecha: ahora },
     meta: metaDe(request, ahora),
   });
 }

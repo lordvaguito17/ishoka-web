@@ -54,7 +54,7 @@ export async function agenda(request, env) {
     visita,
     proyecto,
     fuente: origenDe(b.origen),
-    consentimiento: { aviso_privacidad: true, marketing_whatsapp: !!b.acepta_whatsapp, fecha: ahora },
+    consentimiento: { aviso_privacidad: true, respuesta_whatsapp: !!telefono, marketing_whatsapp: !!b.acepta_whatsapp, fecha: ahora },
     meta: metaDe(request, ahora),
   });
 }

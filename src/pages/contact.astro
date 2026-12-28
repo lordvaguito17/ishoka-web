@@ -25,7 +25,8 @@ const turnstile = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
         <textarea name="mensaje" rows="2" placeholder="¿Qué proyecto tienes? Material, m² y ciudad" required aria-label="Mensaje" maxlength="2000"></textarea>
         <input name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
         <label class="consent"><input type="checkbox" name="acepta_privacidad" required /> <span>Leí el <a href="/privacy-policy">aviso de privacidad</a>.</span></label>
-        <label class="consent"><input type="checkbox" name="acepta_whatsapp" /> <span>Acepto recibir seguimiento y promociones por WhatsApp.</span></label>
+        <label class="consent"><input type="checkbox" name="acepta_whatsapp" /> <span>Quiero recibir promociones de Ishōka por WhatsApp (opcional).</span></label>
+        <p class="consent">Al enviar, aceptas que Ishōka te responda por WhatsApp sobre tu solicitud.</p>
         {turnstile && <div class="cf-turnstile" data-sitekey={turnstile} data-language="es" data-size="flexible"></div>}
         <p class="form-msg" data-msg role="status" aria-live="polite"></p>
       </div>
