@@ -66,7 +66,7 @@ if (kind === 'product') {
   } else partes.push('Se cotiza por proyecto.');
   partes.push('Puedes verlo en nuestro showroom de Cumbres, Monterrey, o pedirlo en tu kit de 5 muestras.');
   ficha = partes.join(' ');
-  guias = [[`Todo ${catLabel(p.category).toLowerCase()}`, `/store/${p.category}`], ...(CATEGORY_LINKS[p.category] || [])].slice(0, 5);
+  guias = [[`Todo ${catLabel(p.category).toLowerCase()}`, `/store/${p.category}`], ...(CATEGORY_LINKS[p.category] || [])].slice(0, 6);
 }
 // Relacionados: los modelos que siguen en el catálogo (así cada ficha enseña otros), en filas completas de 3
 const hermanos = p ? products.filter((x) => x.category === p.category) : [];
