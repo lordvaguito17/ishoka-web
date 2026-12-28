@@ -1,5 +1,5 @@
 // Genera los archivos de marca a partir del logotipo oficial (src/data/logo.js):
-// favicon.svg/ico, apple-touch-icon, íconos de la app (manifest), logos SVG/PNG y la imagen para compartir (OG).
+// favicon.svg/ico, apple-touch-icon, íconos de la app (manifest), logos SVG/PNG, el logo para correos y la imagen para compartir (OG).
 // Uso: `npm run brand` (solo hace falta si cambia el logotipo).
 import { writeFile, mkdir } from 'node:fs/promises';
 import sharp from 'sharp';
@@ -24,6 +24,13 @@ await writeFile('public/logo/ishoka-logo-blanco.svg', vertical('#fff'));
 await writeFile('public/logo/ishoka-logo-horizontal.svg', horizontal('#000'));
 await writeFile('public/logo/ishoka-simbolo.svg', square(100, '#000', null, 0));
 await png(vertical('#000', BG).replace(`viewBox="0 0 ${TW} ${VH}"`, `viewBox="-20 -20 ${TW + 40} ${TW + 40}"`).replace(/width="[\d.]+" height="[\d.]+">/, `width="${TW + 40}" height="${TW + 40}">`), 'public/logo/ishoka-logo-512.png', 512);
+
+// Logo para los correos automáticos (n8n, flujo ISHOKA-web-formulario): Gmail y Outlook no muestran SVG, así que va en PNG.
+// Es el horizontal a 36 px de alto sobre fondo blanco (para que se lea en modo oscuro), con 3 px de aire a la izquierda
+// y 8 px en los demás lados, a 3× para pantallas de alta densidad. En el correo se muestra a 149 × 52 px.
+// No renombrar ni borrar: los correos ya enviados lo cargan desde https://ishoka.mx/logo/ishoka-logo-correo.png
+const correo = () => { const sw = (40 * SYMBOL.w) / SYMBOL.h, w = sw + 11 + (17 * WORD.w) / WORD.h; return svg(149, 52, `<svg x="3" y="8" width="${(36 * w) / 40}" height="36" viewBox="0 0 ${w} 40">${sym('#000', 0, 0, 40) + word('#000', sw + 11, 11.5, 17)}</svg>`, '#fff'); };
+await sharp(Buffer.from(correo()), { density: 300 }).resize({ width: 447 }).flatten({ background: '#fff' }).toColourspace('b-w').png({ compressionLevel: 9 }).toFile('public/logo/ishoka-logo-correo.png');
 
 // Favicon SVG: negro en pestañas claras, blanco en modo oscuro.
 const fav = square(100, '#000', null, 0.04).replace('<svg x=', '<style>path{fill:#000}@media (prefers-color-scheme:dark){path{fill:#fff}}</style><svg x=').replace(/ fill="#000"/g, '');

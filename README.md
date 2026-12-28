@@ -19,6 +19,10 @@ Sube las fotos nuevas a `public/img/` en cualquier formato (PNG, JPG…). Antes 
 (1600 px + versiones `-1200` y `-800` para móvil), borra el original y corrige las rutas en `src/`. Para hacerlo a mano: `npm run webp`.
 Las fotos de productos de Shopify las sirve su CDN ya optimizadas (AVIF/WebP según el navegador).
 
+## Logo para correos
+`public/logo/ishoka-logo-correo.png` es el logo que llevan los correos automáticos (n8n, flujo ISHOKA-web-formulario). Lo genera `npm run brand`.
+No lo renombres ni lo borres: los correos ya enviados lo cargan desde https://ishoka.mx/logo/ishoka-logo-correo.png.
+
 ## Agentes de IA
 - La portada y los errores 404 responden en Markdown a quien pide `Accept: text/markdown` (worker/markdown.js); los navegadores reciben HTML.
 - src/pages/index.md.js arma la portada en Markdown con los mismos datos que index.astro. Si agregas una sección a la portada, súmala ahí.
