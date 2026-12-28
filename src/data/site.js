@@ -2,9 +2,9 @@ export const SITE = {
   name: 'ishōka',
   email: 'contacto@ishoka.mx',
   instagram: 'https://www.instagram.com/ishoka.mex',
-  phone: '+528115386256',
-  phoneLabel: '81 1538 6256',
-  whatsapp: 'https://wa.me/528115386256',
+  phone: '+528134060801',
+  phoneLabel: '81 3406 0801',
+  whatsapp: 'https://wa.me/528134060801',
   city: 'Monterrey, Nuevo León',
   // Showroom (confirmado por Diego 24-dic-2026; misma dirección que la ficha de Google Maps)
   street: 'Ramos Arizpe 109, Cumbres 1º Sector',

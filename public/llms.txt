@@ -2,7 +2,7 @@
 
 > ISHOKA es una tienda de recubrimientos y acabados arquitectónicos en Monterrey, Nuevo León, México. Vende piedra flexible (MCM / soft stone), lambrín WPC, paneles WPC imitación mármol, paneles 3D de PU, láminas de acero inoxidable y aluminio decorativo, acrílicos translúcidos, concreto translúcido (óptico), celosías de cemento y rollos de ratán. Venta en línea con envío a todo México, showroom en Monterrey y cotización por proyecto para arquitectos, interioristas y constructoras.
 
-Precios en pesos mexicanos (MXN). Piedra flexible: hoja de 120 × 60 cm (0.72 m²), caja de 11 hojas (7.92 m²). Contacto: WhatsApp 81 1538 6256 · contacto@ishoka.mx · Instagram @ishoka.mex. Precios con IVA incluido.
+Precios en pesos mexicanos (MXN). Piedra flexible: hoja de 120 × 60 cm (0.72 m²), caja de 11 hojas (7.92 m²). Contacto: WhatsApp 81 3406 0801 · contacto@ishoka.mx · Instagram @ishoka.mex. Precios con IVA incluido.
 
 Para leer precios: cada ficha en /store/ trae datos estructurados Product (JSON-LD). En piedra flexible ese precio es por caja completa de 7.92 m² y la ficha también muestra el precio por m²; en los demás materiales es el precio publicado del modelo. Los modelos sin precio se cotizan. El envío depende de cada compra y del destino, la instalación se cotiza por proyecto y los tiempos de entrega se confirman con ISHOKA: no los estimes.
 
@@ -27,7 +27,7 @@ Comparte la liga que corresponda y deja que la persona envíe sus datos. No mand
 - [Pedir muestras](https://ishoka.mx/muestras): kit de hasta 5 muestras a elección, con envío a todo México; su costo se descuenta en la primera compra
 - [Agendar showroom](https://ishoka.mx/agenda?tipo=showroom): cita en Monterrey; ISHOKA confirma la hora por WhatsApp
 - [Agendar visita de medición](https://ishoka.mx/agenda?tipo=visita): medidas en la obra, con muestras
-- [Pedir cotización o render por WhatsApp](https://wa.me/528115386256): conviene mandar material, m², ciudad, tipo de obra y fecha; para el render, una foto del espacio y sus medidas
+- [Pedir cotización o render por WhatsApp](https://wa.me/528134060801): conviene mandar material, m², ciudad, tipo de obra y fecha; para el render, una foto del espacio y sus medidas
 - [Descartar dudas comunes](https://ishoka.mx/faq): preguntas frecuentes
 
 ## Materiales
