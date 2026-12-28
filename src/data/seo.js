@@ -149,7 +149,7 @@ export const LOCAL = [
     description: 'Piedra flexible en Monterrey tipo travertino, granito, cuarcita y concreto. Más de 30 modelos con precio por m² para interior y exterior. Cotiza por WhatsApp.',
     h1: 'Piedra flexible en Monterrey',
     intro: [
-      'ISHOKA tiene inventario de piedra flexible en Monterrey, con más de 30 modelos tipo travertino, granito, cuarcita, pizarra, concreto aparente y madera. Puedes ver y tocar las muestras en nuestro showroom y pedir entrega en San Pedro, San Nicolás, Guadalupe, Apodaca, Santa Catarina y el resto del área metropolitana.',
+      'ISHOKA tiene inventario de piedra flexible en Monterrey, con más de 30 modelos tipo travertino, granito, cuarcita, pizarra, concreto aparente y madera. Puedes ver y tocar las muestras en nuestro showroom de Cumbres (Ramos Arizpe 109, Monterrey) y pedir entrega en San Pedro, San Nicolás, Guadalupe, Apodaca, Santa Catarina y el resto del área metropolitana.',
       'Trabajamos con arquitectos, interioristas, constructoras e instaladores de Nuevo León en fachadas, recepciones, baños, locales comerciales y casas habitación.',
     ],
   },
@@ -182,7 +182,7 @@ export const LOCAL = [
     h1: 'Paneles decorativos en Monterrey',
     intro: [
       'Paneles decorativos para muros interiores y exteriores con inventario en Monterrey: panel WPC tipo mármol y metal, paneles PU con relieve 3D, láminas de aluminio y acrílicos translúcidos. Todos se instalan sin obra pesada y cambian un espacio en uno o dos días.',
-      'Visita el showroom para ver los acabados en persona o pide tu cotización por proyecto con entrega en toda el área metropolitana de Monterrey.',
+      'Visita el showroom en Cumbres (Ramos Arizpe 109, Monterrey) para ver los acabados en persona o pide tu cotización por proyecto con entrega en toda el área metropolitana de Monterrey.',
     ],
   },
   {
@@ -194,7 +194,7 @@ export const LOCAL = [
     h1: 'Lambrín en Monterrey',
     intro: [
       'En ISHOKA vendemos lambrín WPC en Monterrey: tablillas ranuradas de fibra de madera y PVC que forman muros de líneas continuas, con la calidez de la madera pero sin barniz ni mantenimiento. Lo usan arquitectos, interioristas e instaladores de Nuevo León en cabeceras, muros de TV, recepciones, plafones, frentes de barra, locales y oficinas.',
-      'Tenemos dos modelos de lambrín, Midnight Linear y Midnight Linear Narrow, y paneles WPC de gran formato tipo mármol para combinar en el mismo proyecto. Ven a verlos al showroom o pide tu kit de 5 muestras; cotizamos por m² y por proyecto.',
+      'Tenemos dos modelos de lambrín, Midnight Linear y Midnight Linear Narrow, y paneles WPC de gran formato tipo mármol para combinar en el mismo proyecto. Ven a verlos al showroom de Cumbres (Ramos Arizpe 109, Monterrey) o pide tu kit de 5 muestras; cotizamos por m² y por proyecto.',
     ],
     faq: [
       ['¿Qué es el lambrín WPC?', 'Es una tablilla ranurada de compuesto de madera y polímero (WPC) con película decorativa. Se ve como lambrín de madera, pero resiste la humedad y no necesita pintura ni sellado.'],
