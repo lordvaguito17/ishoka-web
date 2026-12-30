@@ -25,17 +25,18 @@ export const CATEGORY_SEO = {
     ],
   },
   charcoal: {
-    title: 'Panel WPC imitación mármol para pared | Monterrey | ISHOKA',
-    description: 'Paneles WPC de gran formato imitación mármol, ónix, piedra y madera para pared. Alternativa rígida al panel de PVC, resiste humedad. Envío desde Monterrey.',
+    title: 'Láminas tipo mármol para pared: panel WPC | Monterrey | ISHOKA',
+    description: 'Láminas tipo mármol para pared en panel WPC: alternativa más rígida a la lámina de PVC tipo mármol. Mármol, ónix y piedra, resiste humedad. Desde Monterrey.',
     h1: 'Panel WPC',
     intro: [
       'El panel WPC (wood plastic composite) es una lámina de gran formato hecha de fibra de madera y polímero, con acabado impreso tipo mármol, ónix, piedra o metal. Es la forma más rápida de forrar un muro completo con apariencia de mármol sin el costo, el peso ni el mantenimiento de una placa de piedra.',
+      'Si buscas láminas de PVC tipo mármol, el panel WPC es la opción más rígida: se ve igual de continuo, pero su núcleo de fibra de madera y polímero le da más rigidez, por lo que se ve plano en muros completos y marca menos las imperfecciones del muro.',
       'No absorbe humedad como la madera, no requiere pintura ni sellado, y se instala con adhesivo sobre muro o tablaroca. Es ideal para recepciones, baños, cabeceras, locales comerciales y muros de acento.',
     ],
     faq: [
       ['¿Qué es un panel WPC?', 'Es un compuesto de fibra de madera y polímero (wood plastic composite) en lámina de gran formato con acabado decorativo, por ejemplo tipo mármol o metal.'],
       ['¿El panel WPC sirve para baños?', 'Sí, resiste la humedad mejor que la madera o el MDF, por eso se usa en baños y cocinas. Evita el contacto directo y constante con agua, como dentro de la regadera.'],
-      ['¿Qué diferencia hay con el mármol PVC?', 'Ambos imitan mármol en lámina. El WPC tiene fibra de madera en su núcleo, lo que le da más rigidez y una sensación más sólida al tacto.'],
+      ['¿Qué diferencia hay con la lámina de PVC tipo mármol?', 'Ambas imitan mármol en lámina de gran formato. El WPC tiene fibra de madera en su núcleo, lo que le da más rigidez y una sensación más sólida al tacto. Lo comparamos a detalle en la guía Panel WPC vs. mármol PVC.'],
     ],
   },
   pu: {
