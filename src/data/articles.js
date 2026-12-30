@@ -10,6 +10,10 @@ const barata = PIEDRA[0], cara = PIEDRA[PIEDRA.length - 1];
 const rango = (min, max) => PIEDRA.filter((p) => p.m2 >= min && p.m2 < max);
 const nombres = (l) => new Intl.ListFormat('es-MX').format([...new Set(l.map((p) => p.name))]);
 const deA = (l) => (money(l[0].m2) === money(l[l.length - 1].m2) ? money(l[0].m2) : `${money(l[0].m2)} a ${money(l[l.length - 1].m2)}`);
+const WPC = products.filter((p) => p.category === 'charcoal' && Number(p.price) > 0 && /(280|244)/.test(p.size || ''))
+  .map((p) => ({ ...p, area: /280/.test(p.size) ? 3.42 : 2.98, pz: Number(p.price) }))
+  .map((p) => ({ ...p, m2: p.pz / p.area })).sort((a, b) => a.m2 - b.m2);
+const wpcMin = WPC[0], wpcMax = WPC[WPC.length - 1];
 const TRAMOS = [['Los más accesibles', rango(0, 1200)], ['Precio intermedio', rango(1200, 1660)], ['El resto de la colección', rango(1660, Infinity)]]
   .filter(([, l]) => l.length).map(([t, l]) => ['p', `${t}, ${deA(l)} por m²: ${nombres(l)}.`]);
 
@@ -239,6 +243,33 @@ export const ARTICLES = {
       ['p', 'Calcula el área de la columna (perímetro por altura) y suma 15% por cortes, porque las curvas y esquinas generan más merma. Cada caja trae 11 hojas de 120 × 60 cm y cubre 7.92 m².'],
       ['h', 'Antes de decidir'],
       ['p', 'Pide hasta 5 muestras en ishoka.mx/muestras para probar el doblez y el tono, o visita el showroom de Cumbres en Monterrey. Para proyectos con muchas columnas, mándanos el plano por WhatsApp y te ayudamos a calcular.'],
+    ],
+  },
+  'panel-wpc': {
+    title: 'Panel WPC: qué es, tipos, medidas y precio por m²',
+    description: 'Qué es el panel WPC para pared, de qué está hecho, tipos de acabado, medidas, dónde usarlo, cómo se instala y cuánto cuesta por m² en ISHOKA.',
+    related: ['charcoal', 'flexible'],
+    pdf: ['Ficha técnica del panel WPC (PDF)', '/fichas/ishoka-ficha-tecnica-panel-wpc.pdf'],
+    body: [
+      ['p', 'El panel WPC se ha vuelto una de las formas más rápidas de cambiar un muro: una sola pieza de gran formato cubre casi 3.5 m² con apariencia de mármol, ónix, piedra o metal, sin obra pesada. Esto es lo que conviene saber antes de comprarlo.'],
+      ['h', 'Qué es el panel WPC'],
+      ['p', 'WPC significa wood plastic composite: un compuesto de fibra de madera o bambú, PVC y aditivos. En el panel decorativo, ese núcleo lleva encima una película impresa (tipo mármol, ónix, piedra o metal) y una capa protectora. La fibra le da cuerpo y rigidez; el polímero hace que resista la humedad mejor que la madera o el MDF.'],
+      ['h', 'Tipos de panel WPC'],
+      ['p', 'Hay dos familias. La primera es el panel liso de gran formato, que imita mármol, ónix, piedra o metal y forra el muro como si fuera una sola placa. En ISHOKA hay modelos como Mármol Alba D\'Oro, Ónix, Onix Ambar, Gris Continental, Mármol Nébula Gris, Black Aurora y Obsidiana Pura. La segunda es el lambrín WPC: tablillas con relieve de líneas que dan ritmo y sombra, como Midnight Linear y Midnight Linear Narrow.'],
+      ['h', 'Medidas y espesor'],
+      ['p', 'El panel WPC de ISHOKA viene en dos formatos, según el modelo: 122 × 280 cm (3.42 m²) y 122 × 244 cm (2.98 m²), con 5 mm de espesor. Se vende por pieza. El peso de referencia del mercado es de 6 a 8 kg/m², mucho menos que una placa de piedra.'],
+      ['h', 'Dónde usarlo'],
+      ['p', 'Es para interior, en muros y plafones: muros de acento en salas y recámaras, cabeceras, recepciones, oficinas, locales comerciales y mobiliario. En baños y cocinas funciona fuera del contacto directo con agua; no va dentro de la regadera ni a sol directo, porque la película puede decolorarse.'],
+      ['h', 'Cómo se instala'],
+      ['p', 'Deja los paneles 24 horas en el lugar para que se adapten a la temperatura. El muro debe estar seco, firme y plano (tolerancia de 2 mm por metro); si no lo está, coloca primero un bastidor o una base de MDF. Corta con sierra circular o caladora de dientes finos, aplica adhesivo de montaje MS polímero o poliuretano en cordones verticales cada 20 a 30 cm con cinta doble cara para la sujeción inicial, presenta el panel a plomo y deja 2 a 3 mm de dilatación en los perímetros. Las uniones se rematan con perfiles de aluminio o sellador del color del panel.'],
+      ['h', 'Precio por m²'],
+      ['p', `En la tienda de ISHOKA el panel WPC va de ${money(wpcMin.pz)} a ${money(wpcMax.pz)} por pieza, IVA incluido. Dividido entre el área de cada pieza, sale de unos ${money(wpcMin.m2)} por m² (${wpcMin.name}) a ${money(wpcMax.m2)} por m² (${wpcMax.name}). Algunos modelos se cotizan por WhatsApp. El envío y la instalación se cotizan aparte.`],
+      ['h', 'Cuántas piezas necesitas'],
+      ['p', 'Mide el muro (largo por alto), resta puertas y ventanas y divide entre el área de la pieza: 3.42 m² en el formato de 280 cm o 2.98 m² en el de 244 cm. Suma 10% por cortes y redondea hacia arriba. Un muro de 3 × 2.6 m (7.8 m²) con piezas de 280 cm necesita 7.8 × 1.1 ÷ 3.42 = 2.5, es decir 3 piezas. Si la altura del muro es de 2.8 m o menos, con el formato de 280 cm cubres de piso a techo sin uniones horizontales.'],
+      ['h', 'Mantenimiento'],
+      ['p', 'Limpia con un paño de microfibra húmedo y jabón neutro. No uses solventes, acetona, fibras abrasivas ni limpiadores con cloro. Retira la película protectora de fábrica hasta que terminen todos los trabajos de la obra.'],
+      ['h', 'Panel WPC o lámina de PVC tipo mármol'],
+      ['p', 'Las dos imitan mármol en lámina. El WPC tiene fibra de madera en el núcleo, así que es más rígido y se ve plano en muros completos; la lámina de PVC suele ser más delgada y flexible. Lo comparamos a detalle en la guía de panel WPC vs. mármol PVC.'],
     ],
   },
   'panel-wpc-vs-marmol-pvc': {
