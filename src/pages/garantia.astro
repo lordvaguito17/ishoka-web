@@ -1,0 +1,27 @@
+---
+// Garantía ISHOKA (confirmada por Diego 30-dic-2026: 1 año contra defectos de fábrica; no cubre instalación ni producto mal instalado)
+import Legal from '../components/Legal.astro';
+import { SITE } from '../data/site.js';
+const meta = {
+  title: 'Garantía ISHOKA: 1 año contra defectos de fábrica',
+  description: 'Garantía de 1 año en piedra flexible, paneles y acabados ISHOKA contra defectos de fábrica. Qué cubre, qué no cubre y cómo hacerla válida.',
+};
+const blocks = [
+  { t: 'p', x: 'Todos los materiales ISHOKA tienen garantía de 1 año a partir de la fecha de compra contra defectos de fábrica del producto.' },
+  { t: 'h', x: 'Qué cubre' },
+  { t: 'li', x: 'Defectos de fabricación del material, como piezas que lleguen deformadas, con fallas en el acabado o con defectos que no se deban a su manejo o instalación.' },
+  { t: 'li', x: 'Aplica a piedra flexible, panel WPC, lambrín WPC, panel PU, aluminio, acero inoxidable, acrílicos, concreto óptico, celosías y ratán.' },
+  { t: 'h', x: 'Qué no cubre' },
+  { t: 'li', x: 'La instalación ni la mano de obra.' },
+  { t: 'li', x: 'Producto mal instalado o instalado de forma distinta a la ficha técnica de su categoría, por ejemplo piedra flexible dentro de la regadera o sobre un muro húmedo o sin preparar.' },
+  { t: 'li', x: 'Golpes, cortes o daños durante el manejo, el almacenaje o la obra.' },
+  { t: 'li', x: 'Usos que no indica la ficha técnica, como pisos, inmersión en agua o sol directo en materiales solo para interior.' },
+  { t: 'li', x: 'Daños por limpiadores agresivos (ácidos, cloro, solventes) o por hidrolavadora a alta presión.' },
+  { t: 'h', x: 'Cómo hacerla válida' },
+  { t: 'p', x: `Escríbenos por WhatsApp al ${SITE.phoneLabel} o a ${SITE.email} con tu número de pedido o comprobante de compra, fotos del material y una descripción del problema. Revisamos cada caso y te respondemos con la solución.` },
+  { t: 'h', x: 'Antes de instalar' },
+  { t: 'p', x: 'Revisa el material al recibirlo y antes de colocarlo. Cada categoría tiene su ficha técnica con el paso a paso de instalación, mantenimiento y almacenaje; seguirla es lo que hace válida la garantía.' },
+  { t: 'p', x: 'Esta garantía forma parte de los Términos y Condiciones de ISHOKA.' },
+];
+---
+<Legal meta={meta} blocks={blocks} heading="Garantía" />

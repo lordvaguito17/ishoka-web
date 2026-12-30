@@ -32,7 +32,10 @@ let k = 1;
           {t === 'p' && i > 2 && i % 4 === 0 && imgs[k] && <img src={img(imgs[k], 1600)} srcset={srcset(imgs[k])} sizes="50vw" alt="" loading="lazy" data-k={k++} />}
         </>
       ))}
-      <Pill href={`/store/${a.related[0]}`} dark style="justify-self:start">Ver materiales</Pill>
+      <div class="pills-row" style="justify-content:flex-start">
+        <Pill href={`/store/${a.related[0]}`} dark>Ver materiales</Pill>
+        {a.pdf && <Pill href={a.pdf[1]} icon="out">{a.pdf[0]}</Pill>}
+      </div>
     </div>
     <div class="side"></div>
   </article>

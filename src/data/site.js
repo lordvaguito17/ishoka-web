@@ -27,6 +27,7 @@ export const NAV = [
 export const FOOTER = [
   { href: '/terms', label: 'Términos y Condiciones' },
   { href: '/shipping', label: 'Envíos y Devoluciones' },
+  { href: '/garantia', label: 'Garantía' },
   { href: '/privacy-policy', label: 'Política de Privacidad' },
   { href: '/faq', label: 'Preguntas Frecuentes' },
 ];
