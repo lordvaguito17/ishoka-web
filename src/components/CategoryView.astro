@@ -6,6 +6,7 @@ import Icon from './Icon.astro';
 import Pill from './Pill.astro';
 import CatMenu from './CatMenu.astro';
 import { CATEGORY_LINKS as LINKS } from '../data/seo.js';
+import FICHAS from '../data/fichas.json';
 const { current = 'all', list, seo, path, crumbs = [] } = Astro.props;
 const links = seo.links || LINKS[current] || [];
 const fillers = ['/img/QjZnt1DhOywrQwa4fIhL3BlhINw.webp', '/img/z9dG5NEMOdcn37ASjAHIHjULs.webp'];
@@ -23,7 +24,7 @@ const jsonld = [
     <div class="lead"><h1 id="titulo">{seo.h1}</h1>{list.length > 0 && <Pill href="#modelos" icon="down" dark>{`Ver ${list.length} ${list.length === 1 ? 'modelo' : 'modelos'}`}</Pill>}</div>
     <div class="text">
       {seo.intro.map((p) => <p>{p}</p>)}
-      {links.length > 0 && <div class="pills-row" style="justify-content:flex-start">{links.map(([t, h]) => <Pill href={h}>{t}</Pill>)}</div>}
+      {(links.length > 0 || FICHAS[current]) && <div class="pills-row" style="justify-content:flex-start">{links.map(([t, h]) => <Pill href={h}>{t}</Pill>)}{FICHAS[current] && <Pill href={FICHAS[current]} icon="out">Ficha técnica (PDF)</Pill>}</div>}
     </div>
   </section>
   <div id="modelos">
