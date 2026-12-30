@@ -208,8 +208,8 @@ export const LOCAL = [
 
 // Enlaces internos por categoría (páginas locales y guías). Los usan las categorías y las fichas de producto.
 export const CATEGORY_LINKS = {
-  'piedra-flexible': [['Piedra flexible en Monterrey', '/piedra-flexible-monterrey'], ['Piedra flexible tipo travertino', '/piedra-flexible-travertino'], ['Cuánto cuesta por m²', '/news/piedra-flexible-precio-m2'], ['Cómo usar travertino en piedra flexible', '/news/case-study-soft-stone'], ['Piedra flexible para exterior y fachadas', '/news/piedra-flexible-exterior-fachadas']],
-  charcoal: [['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey'], ['Ideas de muros decorativos', '/news/muros-decorativos-materiales'], ['Lambrín en Monterrey', '/lambrin-monterrey']],
+  'piedra-flexible': [['Piedra flexible en Monterrey', '/piedra-flexible-monterrey'], ['Cómo instalar piedra flexible', '/news/como-instalar-piedra-flexible'], ['Muros curvos y columnas', '/news/piedra-flexible-muros-curvos'], ['Piedra flexible tipo travertino', '/piedra-flexible-travertino'], ['Cuánto cuesta por m²', '/news/piedra-flexible-precio-m2'], ['Cómo usar travertino en piedra flexible', '/news/case-study-soft-stone'], ['Piedra flexible para exterior y fachadas', '/news/piedra-flexible-exterior-fachadas']],
+  charcoal: [['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey'], ['Panel WPC vs. mármol PVC', '/news/panel-wpc-vs-marmol-pvc'], ['Ideas de muros decorativos', '/news/muros-decorativos-materiales'], ['Lambrín en Monterrey', '/lambrin-monterrey']],
   flexible: [['Lambrín en Monterrey', '/lambrin-monterrey'], ['Lambrín WPC vs. madera', '/news/lambrin-wpc-vs-madera'], ['Ideas de muros decorativos', '/news/muros-decorativos-materiales'], ['Panel WPC imitación mármol', '/store/charcoal'], ['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey']],
   celosias: [['Ideas de muros decorativos', '/news/muros-decorativos-materiales']],
   pu: [['Guía de instalación de paneles PU', '/news/guia-de-instalacion-piedra-pu'], ['Paneles decorativos en Monterrey', '/paneles-decorativos-monterrey']],
