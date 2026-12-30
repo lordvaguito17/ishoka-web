@@ -182,6 +182,8 @@ export const ARTICLES = {
       ['p', 'Concreto con fibras que conducen la luz: la pieza se ilumina cuando hay luz del otro lado. Es un material poco común en México que se usa en muros de acento y recepciones que buscan sorprender.'],
       ['h', '8. Celosías de cemento'],
       ['p', 'Piezas modulares que se apilan para formar muros que dejan pasar luz y aire. Perfectas para separar ambientes, cubrir patios o crear fachadas ventiladas con carácter de arquitectura mexicana.'],
+      ['h', 'Materiales para muros interiores de casa'],
+      ['p', 'En una casa, los materiales para muros que mejor funcionan son los ligeros y de instalación en seco: piedra flexible en la sala o la fachada, lambrín WPC en cabeceras y muros de TV, panel WPC tipo mármol en baños y recibidores, y paneles 3D de PU para un muro de acento. Todos se colocan sobre el muro existente sin demoler y cambian el acabado en uno o dos días. Si buscas materiales para decorar paredes de un local o una oficina, los mismos acabados aplican; en zonas de mucho tránsito conviene elegir texturas que disimulen golpes y polvo.'],
       ['h', 'Cómo elegir'],
       ['p', 'Piensa primero en el lugar (interior, exterior o zona húmeda), luego en el efecto que buscas (textura, relieve, brillo o luz) y al final en el tiempo de instalación. Si tienes dudas, visita el showroom en Monterrey o escríbenos con fotos y medidas del muro para recomendarte el material y calcular los m².'],
     ],
