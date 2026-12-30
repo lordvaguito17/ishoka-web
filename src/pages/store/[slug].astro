@@ -44,13 +44,14 @@ if (kind === 'product') {
   const short = lead.length <= 90 ? lead.replace(/\.$/, '') : lead.slice(0, 90).replace(/\s\S*$/, '').replace(/[,;:]?(\s(y|e|o|con|de|del|la|el|los|las|que|un|una|en|para|por|su|a))*$/i, '');
   desc = `${short}.${priceText} Envío desde Monterrey a todo México.`;
   const offer = p.price > 0 ? { '@type': 'Offer', priceCurrency: 'MXN', price: v.price, availability: v.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', itemCondition: 'https://schema.org/NewCondition', url: url(`/store/${p.slug}`), seller: { '@type': 'Organization', name: 'ISHOKA' } } : undefined;
+  // Sin precio ("Cotizar") no se marca como Product: Google exige offers, review o aggregateRating. Al ponerle precio en Shopify vuelve solo.
   jsonld = [
-    { '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.code || undefined, mpn: p.code || undefined, category: kw, description: p.description,
+    offer && { '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.code || undefined, mpn: p.code || undefined, category: kw, description: p.description,
       image: p.images.map((s) => (s.startsWith('http') ? s : url(s))), brand: { '@type': 'Brand', name: 'ISHOKA' },
       additionalProperty: [p.size && { '@type': 'PropertyValue', name: 'Medidas', value: p.size }, p.presentation && { '@type': 'PropertyValue', name: 'Presentación', value: p.presentation }].filter(Boolean),
       ...(offer ? { offers: offer } : {}) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ['Materiales', '/store/all'], [catLabel(p.category), `/store/${p.category}`], [p.name, `/store/${p.slug}`]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: url(u) })) },
-  ];
+  ].filter(Boolean);
 }
 // Párrafo propio de cada ficha con sus datos (código, formato, rendimiento y precio) para que no sea una página genérica
 let ficha = '', guias = [];
