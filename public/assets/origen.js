@@ -1,5 +1,5 @@
 /*
- * origen.js · CENTRAL-web-origen v1
+ * origen.js · CENTRAL-web-origen v1.1
  * Guarda de dónde llegó cada visita (UTM, clic de anuncio o sitio de procedencia)
  * y lo pega a los enlaces de WhatsApp y a los formularios del sitio.
  *
@@ -111,6 +111,8 @@
       var txt = u.searchParams.get('text') || '';
       txt = txt.replace(/\s*\(Ref: [^)]*\)\s*$/, '');
       u.searchParams.set('text', (txt ? txt + '\n\n' : '') + '(Ref: ' + etiqueta() + ')');
+      // espacios como %20: no todas las versiones de WhatsApp leen "+" como espacio
+      u.search = u.search.replace(/\+/g, '%20');
       a.href = u.toString();
     } catch (err) {}
   }, true);
